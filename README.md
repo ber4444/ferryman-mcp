@@ -66,7 +66,7 @@ command passes on `main`.
 
 | Capability | Status | Proof command |
 |---|---|---|
-| Build, lint, test | done | `./gradlew build` (37 Kotlin tests, ktlint, detekt) |
+| Build, lint, test | done | `./gradlew build` (44 Kotlin tests, ktlint, detekt) |
 | CLI launcher | done | `./gradlew installDist` → `build/install/ferry/bin/ferry` |
 | Provider routing (3 providers) | done | `ferry providers list` — zai-glm, gemini, hf-llama |
 | Skills enumerable | done | `ferry skills list` — company-role-research, hello-repo, chess-opening-coach, nl2sql |
@@ -442,9 +442,27 @@ flowchart LR
   configured providers route through the same abstraction. Retries 429/503,
   timeouts, and connection errors with backoff (up to 3 attempts). Parses the
   `usage` block so token counts (and thus cost) are real, not estimated.
-- **MCP host** (`host/`) — connects stdio servers, aggregates tools into a
-  namespaced registry (`<server>.<tool>`). Two servers configured: filesystem
+- **MCP host** (`host/`) — connects stdio **and** Streamable HTTP servers,
+  aggregates tools into a namespaced registry (`<server>.<tool>`). Transport is
+  pluggable via `ServerSpec`; aggregation and dispatch are transport-agnostic.
+  Two servers configured: filesystem
   (`@modelcontextprotocol/server-filesystem`) and fetch (`mcp-server-fetch`).
+  HTTP servers are configured the same way — see `.mcp.json` below.
+  ```json
+  {
+    "mcpServers": {
+      "remote": {
+        "type": "http",
+        "url": "https://example.com/mcp",
+        "headers": { "Authorization": "Bearer ${REMOTE_MCP_TOKEN}" }
+      }
+    }
+  }
+  ```
+  (`"type": "streamable-http"` is accepted as an alias.) `url` and `headers`
+  expand `${VAR}` and `${VAR:-default}` from the environment, as Claude Code
+  does, so tokens stay out of the committed `.mcp.json`; a server whose
+  variable is unset is skipped with a warning.
 - **Skills** (`skills/`) — scans `skills/*/SKILL.md` (Agent Skills open
   standard). Four skills: `company-role-research` (fit summaries + eval
   target), `hello-repo` (repo summarizer), `chess-opening-coach`
@@ -472,7 +490,8 @@ Adding an OpenAI-compatible provider is a config-only change — edit
 
 ## Roadmap (not yet built)
 
-- Streamable HTTP transport for the MCP host (stdio only for now).
+- Legacy HTTP+SSE transport for the MCP host, if real-world servers still need
+  it (stdio and Streamable HTTP are done).
 - More channels: Telegram, Slack (HTTP is the MVP second channel).
 
 ## License
