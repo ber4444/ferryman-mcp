@@ -6,6 +6,9 @@ Usage:
     python -m eval_harness.run_scorecard --judge               # add the LLM judge layer
     python -m eval_harness.run_scorecard --all-providers       # run once per configured provider
     python -m eval_harness.run_scorecard --provider anthropic  # single provider override
+    python -m eval_harness.run_scorecard --skill nl2sql --split hillclimb --tag baseline
+                                                              # one split, snapshot kept as
+                                                              # scorecard-nl2sql.baseline.{md,json}
 
 Output:
     eval_harness/scorecard.md  — human-readable scorecard
@@ -18,7 +21,9 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import os
+import re
 import sys
 import time
 from dataclasses import asdict, dataclass, field
@@ -30,13 +35,106 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
     from eval_harness import invoke as invoke_mod
     from eval_harness import rule_scorers
+    from eval_harness import chess_scorers
+    from eval_harness import nl2sql_scorers
 else:
     from . import invoke as invoke_mod
     from . import rule_scorers
+    from . import chess_scorers
+    from . import nl2sql_scorers
 
-GOLDEN_PATH = Path(__file__).resolve().parent / "golden" / "golden_set.json"
+_GOLDEN_DIR = Path(__file__).resolve().parent / "golden"
+GOLDEN_PATH = _GOLDEN_DIR / "golden_set.json"
 SCORECARD_MD = Path(__file__).resolve().parent / "scorecard.md"
 SCORECARD_JSON = Path(__file__).resolve().parent / "scorecard.json"
+
+# Default skill id when --skill is not given. Preserved for backward
+# compatibility — the company-research harness runs unchanged with no args.
+DEFAULT_SKILL = "company-role-research"
+
+
+@dataclass
+class SkillSpec:
+    """Per-skill eval wiring: which golden set + scorer + skill id + outputs.
+
+    The eval-harness contract (AGENTS.md: skills enumerable, config TOML,
+    Orchestrator.runSkill) is unchanged — this just lets one harness score more
+    than one skill. Each spec names the skill the orchestrator should invoke and
+    the scorer callable that turns a case into ScoreResults.
+    """
+
+    name: str
+    skill_id: str  # the ferryman skill name passed to Orchestrator.runSkill
+    golden_path: Path
+    scorecard_md: Path
+    scorecard_json: Path
+    # (scorer_callable, case) -> list[ScoreResult]. Mirrors rule_scorers.score_all's shape.
+    scorer: Callable[[str, dict], list]
+    # The claim-like field the scorer reads from each case. company-research uses
+    # expectedClaims; chess uses the whole case (correctAnswer lives on the case).
+    # Kept as a label for the scorecard, not a behavioral branch.
+    # None means the skill has no judge layer: --judge records a skip.
+    rubric_path: Path | None = None
+    # Derives the payload sent to the skill from a golden case. Default: the
+    # case's own `input`. nl2sql renders the database schema here at run time,
+    # so the golden file stays question + db_id and the representation can
+    # change without touching the frozen benchmark.
+    build_input: Callable[[dict], dict] | None = None
+    # Per-case fields copied onto each CaseResult.meta (hardness, split, ...)
+    # for breakdowns, without changing what the skill is sent.
+    case_meta: Callable[[dict], dict] | None = None
+    # The one scorer key that is the skill's headline metric. When set, the
+    # scorecard reports it on its own, with a 95% interval, instead of only
+    # inside the blended mean pass rate (which an always-passing gate inflates).
+    headline_key: str | None = None
+    # CaseResult.meta keys to break the headline down by, in this order.
+    breakdowns: tuple[str, ...] = ()
+
+
+# Registry of evaluable skills. Adding a skill is: add a SKILL.md, a golden set,
+# a scorer module, and one entry here.
+_SKILL_SPECS: dict[str, SkillSpec] = {
+    "company-role-research": SkillSpec(
+        name="company-role-research",
+        skill_id="company-role-research",
+        golden_path=_GOLDEN_DIR / "golden_set.json",
+        scorecard_md=Path(__file__).resolve().parent / "scorecard.md",
+        scorecard_json=Path(__file__).resolve().parent / "scorecard.json",
+        scorer=lambda output, case: rule_scorers.score_all(
+            output, case["expectedClaims"], case_input=case.get("input", {})
+        ),
+        rubric_path=Path(__file__).resolve().parent / "rubric.md",
+    ),
+    "chess-opening-coach": SkillSpec(
+        name="chess-opening-coach",
+        skill_id="chess-opening-coach",
+        golden_path=_GOLDEN_DIR / "chess_golden.json",
+        scorecard_md=Path(__file__).resolve().parent / "scorecard-chess.md",
+        scorecard_json=Path(__file__).resolve().parent / "scorecard-chess.json",
+        scorer=chess_scorers.score_for_case,
+        rubric_path=Path(__file__).resolve().parent / "rubric-chess.md",
+    ),
+    "nl2sql": SkillSpec(
+        name="nl2sql",
+        skill_id="nl2sql",
+        golden_path=_GOLDEN_DIR / "nl2sql_golden.json",
+        scorecard_md=Path(__file__).resolve().parent / "scorecard-nl2sql.md",
+        scorecard_json=Path(__file__).resolve().parent / "scorecard-nl2sql.json",
+        scorer=nl2sql_scorers.score_for_case,
+        # Objective floor only. Execution accuracy is the verdict; a judge
+        # grading SQL prose would add cost and noise, not signal.
+        rubric_path=None,
+        build_input=nl2sql_scorers.build_input,
+        case_meta=nl2sql_scorers.case_meta,
+        headline_key="executionAccuracy",
+        breakdowns=("split", "hardness"),
+    ),
+}
+
+
+def get_skill_spec(name: str | None) -> SkillSpec:
+    """Resolve a skill name to its spec, defaulting to company-role-research."""
+    return _SKILL_SPECS[name or DEFAULT_SKILL]
 
 
 @dataclass
@@ -53,6 +151,8 @@ class CaseResult:
     error: str | None = None
     latency_ms: int | None = None
     estimated_cost_usd: float | None = None
+    # Per-case metadata from SkillSpec.case_meta (empty for skills without it).
+    meta: dict[str, object] = field(default_factory=dict)
 
     @property
     def rule_pass_rate(self) -> float:
@@ -64,6 +164,71 @@ class CaseResult:
 def load_golden(path: Path = GOLDEN_PATH) -> list[dict]:
     with path.open() as f:
         return json.load(f)
+
+
+def load_results(path: Path) -> list[CaseResult]:
+    """Reconstruct CaseResult objects from a previously-written scorecard JSON.
+
+    Used by ``--rescore-judge`` to re-judge captured outputs without re-paying
+    for provider generations. Every field the judge needs (``output``, ``model``,
+    ``error``) is preserved in the JSON, so the rescored verdicts are identical
+    to what a fresh ``--judge`` run would have produced on the same outputs.
+    """
+    with path.open() as f:
+        rows = json.load(f)
+    return [CaseResult(**row) for row in rows]
+
+
+def rescore_judge(results: list[CaseResult], spec: "SkillSpec | None" = None) -> list[CaseResult]:
+    """Re-run only the judge scorer over captured outputs.
+
+    Rule scores, latency, cost, and the captured ``output`` text are preserved
+    as-is — only ``judge_scores`` is recomputed. This costs N judge calls (one
+    per row) and zero provider calls, vs. a full ``--judge`` re-run which
+    re-pays for both. Use it when only the judge config changed (model swap,
+    rubric edit, a botched key) and the underlying generations are still valid.
+
+    The ``case`` dict each judge call needs is rebuilt from the stored ``input``
+    field — the golden set is not re-read, so the rescore is faithful to what
+    was captured even if the golden set has since changed.
+    """
+    spec = spec or get_skill_spec(DEFAULT_SKILL)
+    for r in results:
+        # judge() reads case["input"] and case["expectedClaims"] (company) /
+        # case fields (chess). The captured row's `input` + `id` are enough;
+        # expectedClaims isn't used by the judge prompt for chess, and for
+        # company-research the judge reads ground truth from the case dict —
+        # which the stored input doesn't carry. Load the golden case to restore
+        # it so the judge sees the same ground truth the original run did.
+        case = {"id": r.id, "input": r.input}
+        golden_case = _find_golden_case(spec.golden_path, r.id)
+        if golden_case is not None:
+            case.update(golden_case)
+        # Mirror run_all's errored-case skip: don't send an empty output to the
+        # judge (it would burn an API call and record scores that look like
+        # model-quality failures when the real failure is infra).
+        if r.error:
+            r.judge_scores = [
+                {
+                    "key": "_judge",
+                    "passed": False,
+                    "reason": f"skipped — case errored: {r.error}",
+                }
+            ]
+            continue
+        r.judge_scores = _judge_if_available(r, case, spec=spec)
+    return results
+
+
+def _find_golden_case(golden_path: Path, case_id: str) -> dict | None:
+    """Look up one golden case by id, to restore ground-truth fields the judge reads."""
+    try:
+        for case in load_golden(golden_path):
+            if case.get("id") == case_id:
+                return case
+    except (FileNotFoundError, json.JSONDecodeError):
+        pass
+    return None
 
 
 def enumerate_providers() -> list[str]:
@@ -143,17 +308,17 @@ def estimate_cost(result: invoke_mod.InvocationResult, pricing: dict) -> float |
     return round(cost, 6)
 
 
-def run_one(case: dict, provider: str | None, mode: str) -> CaseResult:
-    """Invoke the skill for one case and apply rule scorers."""
-    result = invoke_mod.invoke(case["input"], provider=provider, mode=mode)
-    rule_scores = [
-        s.as_dict()
-        for s in rule_scorers.score_all(
-            result.output,
-            case["expectedClaims"],
-            case_input=case["input"],
-        )
-    ]
+def run_one(case: dict, provider: str | None, mode: str, spec: SkillSpec | None = None) -> CaseResult:
+    """Invoke the skill for one case and apply its scorers.
+
+    [spec] selects the skill + scorer; defaults to company-role-research so the
+    pre-existing call sites (and the harness's backward-compat contract) are
+    unchanged.
+    """
+    spec = spec or get_skill_spec(DEFAULT_SKILL)
+    skill_input = spec.build_input(case) if spec.build_input else case["input"]
+    result = invoke_mod.invoke(skill_input, skill=spec.skill_id, provider=provider, mode=mode)
+    rule_scores = [s.as_dict() for s in spec.scorer(result.output, case)]
     pricing = load_pricing()
     return CaseResult(
         id=case["id"],
@@ -165,7 +330,12 @@ def run_one(case: dict, provider: str | None, mode: str) -> CaseResult:
         error=result.error,
         latency_ms=result.latency_ms,
         estimated_cost_usd=estimate_cost(result, pricing),
+        meta=_case_meta(case, spec),
     )
+
+
+def _case_meta(case: dict, spec: SkillSpec) -> dict[str, object]:
+    return spec.case_meta(case) if spec.case_meta else {}
 
 
 # Inter-call delay (seconds) to stay under per-provider rate limits, e.g.
@@ -181,6 +351,7 @@ def run_all(
     mode: str,
     use_judge: bool = False,
     on_provider_done: "Callable[[list[CaseResult]], None] | None" = None,
+    spec: SkillSpec | None = None,
 ) -> list[CaseResult]:
     """Run the full golden set across the given providers.
 
@@ -189,7 +360,11 @@ def run_all(
     can no longer abort the whole batch. After each provider finishes,
     [on_provider_done] (if given) is called with the accumulated results so a
     partial scorecard is always on disk if the run is interrupted later.
+
+    [spec] selects the skill + scorer + output paths; defaults to
+    company-role-research.
     """
+    spec = spec or get_skill_spec(DEFAULT_SKILL)
     results: list[CaseResult] = []
     for provider in providers:
         for case in golden:
@@ -198,7 +373,7 @@ def run_all(
             # not a batch abort. Follows the harness's own _judge_if_available
             # convention (broad except, record, continue).
             try:
-                case_result = run_one(case, provider, mode)
+                case_result = run_one(case, provider, mode, spec=spec)
             except Exception as e:  # noqa: BLE001 — one case must not kill the batch
                 case_result = CaseResult(
                     id=case["id"],
@@ -207,9 +382,23 @@ def run_all(
                     model="unknown",
                     output="",
                     error=f"{type(e).__name__}: {e}",
+                    meta=_case_meta(case, spec),
                 )
             if use_judge:
-                case_result.judge_scores = _judge_if_available(case_result, case)
+                # Don't judge a case that errored: its output is empty, so the
+                # judge would burn an API call and record scores that look like
+                # model-quality failures when the real failure is infra. The
+                # error is already captured on case_result.error.
+                if case_result.error:
+                    case_result.judge_scores = [
+                        {
+                            "key": "_judge",
+                            "passed": False,
+                            "reason": f"skipped — case errored: {case_result.error}",
+                        }
+                    ]
+                else:
+                    case_result.judge_scores = _judge_if_available(case_result, case, spec=spec)
             results.append(case_result)
             if _THROTTLE_SECONDS > 0:
                 time.sleep(_THROTTLE_SECONDS)
@@ -219,16 +408,34 @@ def run_all(
     return results
 
 
-def _judge_if_available(case_result: CaseResult, case: dict) -> list[dict]:
+def _judge_if_available(case_result: CaseResult, case: dict, spec: SkillSpec | None = None) -> list[dict]:
     """Apply the judge scorer if its deps are installed; otherwise record a skip."""
+    spec = spec or get_skill_spec(DEFAULT_SKILL)
+    if spec.rubric_path is None:
+        return [{"key": "_judge", "passed": False, "reason": f"skipped — {spec.name} has no judge rubric (objective floor only)"}]
     try:
-        from . import judge_scorer
+        # Mirror the top-of-file import guard: the bare relative `from .` only
+        # resolves when this module is imported as part of the eval_harness
+        # package (python -m). When run as a script (python run_scorecard.py)
+        # __package__ is empty and the relative import raises ImportError — which
+        # used to be misreported as "judge deps not installed", sending users
+        # down a wrong httpx rabbit hole. Use the absolute import in script mode.
+        if __package__:
+            from . import judge_scorer
+        else:
+            from eval_harness import judge_scorer
     except ImportError:
         return [{"key": "_judge", "passed": False, "reason": "judge deps not installed (pip install -e .[judge])"}]
     try:
         # Pass the evaluated model so the judge can enforce family-exclusion
-        # (a judge never grades its own family).
-        verdicts = judge_scorer.judge(case_result.output, case, evaluated_model=case_result.model)
+        # (a judge never grades its own family), and the skill's rubric so chess
+        # is judged against the chess rubric, not the company-research one.
+        verdicts = judge_scorer.judge(
+            case_result.output,
+            case,
+            evaluated_model=case_result.model,
+            rubric_path=spec.rubric_path,
+        )
         return [v.as_dict() for v in verdicts]
     except judge_scorer.JudgeFamilyConflict as e:
         return [{"key": "_judge", "passed": False, "reason": f"family conflict (skipped): {e}"}]
@@ -236,24 +443,108 @@ def _judge_if_available(case_result: CaseResult, case: dict) -> list[dict]:
         return [{"key": "_judge", "passed": False, "reason": f"judge error: {e}"}]
 
 
-def write_scorecard(results: list[CaseResult], *, use_judge: bool) -> None:
-    """Write scorecard.md and scorecard.json."""
-    SCORECARD_JSON.write_text(json.dumps([asdict(r) for r in results], indent=2))
-    SCORECARD_MD.write_text(_render_markdown(results, use_judge=use_judge))
-    print(f"\nScorecard written:\n  {SCORECARD_MD}\n  {SCORECARD_JSON}")
+_TAG_PATTERN = re.compile(r"^[A-Za-z0-9._-]+$")
 
 
-def _render_markdown(results: list[CaseResult], *, use_judge: bool) -> str:
+def output_paths(spec: SkillSpec, tag: str | None = None) -> tuple[Path, Path]:
+    """(markdown, json) paths for a run. A tag keeps a snapshot beside the
+    default scorecard — scorecard-nl2sql.baseline.md — instead of overwriting
+    it, which is what a before/after comparison needs."""
+    if not tag:
+        return spec.scorecard_md, spec.scorecard_json
+    if not _TAG_PATTERN.match(tag):
+        raise ValueError(f"tag {tag!r} must match {_TAG_PATTERN.pattern}")
+    md, js = spec.scorecard_md, spec.scorecard_json
+    return md.with_name(f"{md.stem}.{tag}{md.suffix}"), js.with_name(f"{js.stem}.{tag}{js.suffix}")
+
+
+def write_scorecard(
+    results: list[CaseResult], *, use_judge: bool, spec: SkillSpec | None = None, tag: str | None = None
+) -> None:
+    """Write the scorecard markdown + json for the given skill's spec."""
+    spec = spec or get_skill_spec(DEFAULT_SKILL)
+    md_path, json_path = output_paths(spec, tag)
+    json_path.write_text(json.dumps([asdict(r) for r in results], indent=2))
+    md_path.write_text(_render_markdown(results, use_judge=use_judge, spec=spec))
+    print(f"\nScorecard written:\n  {md_path}\n  {json_path}")
+
+
+def headline_passed(result: CaseResult, key: str) -> bool:
+    """Whether a row passed the headline scorer. An errored row has no rule
+    scores, and counts as a miss — the caller saw no answer."""
+    return any(s["key"] == key and s["passed"] for s in result.rule_scores)
+
+
+def wilson_interval(k: int, n: int, z: float = 1.96) -> tuple[float, float]:
+    """95% Wilson score interval for k successes in n trials. Unlike the
+    normal approximation it stays inside [0, 1] at small n and extreme rates."""
+    if n == 0:
+        return (0.0, 0.0)
+    p = k / n
+    denom = 1 + z * z / n
+    center = (p + z * z / (2 * n)) / denom
+    half = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / denom
+    return (max(0.0, center - half), min(1.0, center + half))
+
+
+def _render_headline(results: list[CaseResult], spec: SkillSpec) -> list[str]:
+    key = spec.headline_key
+    lines = [
+        "",
+        f"## Headline: {key}",
+        "",
+        "Errored rows (provider timeouts, transport failures) count as misses.",
+        "",
+        "| Provider | Passed | Rate | 95% CI | Errored |",
+        "|---|---|---|---|---|",
+    ]
+    providers = sorted({r.provider for r in results})
+    for provider_id in providers:
+        rows = [r for r in results if r.provider == provider_id]
+        k, n = sum(headline_passed(r, key) for r in rows), len(rows)
+        lo, hi = wilson_interval(k, n)
+        errored = sum(1 for r in rows if r.error)
+        lines.append(f"| {provider_id} | {k}/{n} | {k / n:.0%} | {lo:.0%}–{hi:.0%} | {errored} |")
+    for field_name in spec.breakdowns:
+        values = list(dict.fromkeys(r.meta.get(field_name) for r in results if r.meta.get(field_name) is not None))
+        if not values:
+            continue
+        lines += ["", f"### {key} by {field_name}", ""]
+        lines.append("| Provider | " + " | ".join(str(v) for v in values) + " |")
+        lines.append("|---|" + "---|" * len(values))
+        for provider_id in providers:
+            cells = []
+            for v in values:
+                rows = [r for r in results if r.provider == provider_id and r.meta.get(field_name) == v]
+                k = sum(headline_passed(r, key) for r in rows)
+                cells.append(f"{k}/{len(rows)} ({k / len(rows):.0%})" if rows else "—")
+            lines.append(f"| {provider_id} | " + " | ".join(cells) + " |")
+    return lines
+
+
+def print_headline(results: list[CaseResult], spec: SkillSpec) -> None:
+    """One line per provider on stdout — the number a hill-climb iteration watches."""
+    if not spec.headline_key:
+        return
+    for provider_id in sorted({r.provider for r in results}):
+        rows = [r for r in results if r.provider == provider_id]
+        k, n = sum(headline_passed(r, spec.headline_key) for r in rows), len(rows)
+        lo, hi = wilson_interval(k, n)
+        print(f"  {spec.headline_key} [{provider_id}]: {k}/{n} = {k / n:.1%} (95% CI {lo:.1%}–{hi:.1%})")
+
+
+def _render_markdown(results: list[CaseResult], *, use_judge: bool, spec: SkillSpec | None = None) -> str:
+    spec = spec or get_skill_spec(DEFAULT_SKILL)
     pricing = load_pricing()
     lines = [
-        "# ferryman eval scorecard",
+        f"# ferryman eval scorecard — {spec.name}",
         "",
         f"Generated: {time.strftime('%Y-%m-%d %H:%M:%S')}",
         f"Cases: {len(results)}",
         "",
         "## Rule-scorer results",
         "",
-        "| Case | Provider | Pass rate | Failed checks | Latency | Cost (est.) |",
+        "| Case | Provider | Pass rate | Failed checks | Latency | Cost |",
         "|---|---|---|---|---|---|",
     ]
     for r in results:
@@ -271,7 +562,7 @@ def _render_markdown(results: list[CaseResult], *, use_judge: bool) -> str:
     lines.append("")
     lines.append("## Per-provider summary")
     lines.append("")
-    lines.append("| Provider | Cases | Mean pass rate | Mean latency | Mean cost (est.) | Pricing date |")
+    lines.append("| Provider | Cases | Mean pass rate | Mean latency | Mean cost | Pricing date |")
     lines.append("|---|---|---|---|---|---|")
     for provider_id in sorted({r.provider for r in results}):
         prov_results = [r for r in results if r.provider == provider_id]
@@ -284,6 +575,8 @@ def _render_markdown(results: list[CaseResult], *, use_judge: bool) -> str:
         lines.append(
             f"| {provider_id} | {len(prov_results)} | {mean_pass:.0%} | {mean_lat} | {mean_cost} | {date_checked} |",
         )
+    if spec.headline_key:
+        lines.extend(_render_headline(results, spec))
     if use_judge:
         lines.append("")
         lines.append("## Judge-scorer results")
@@ -300,6 +593,12 @@ def _render_markdown(results: list[CaseResult], *, use_judge: bool) -> str:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Run the ferryman eval scorecard.")
+    parser.add_argument(
+        "--skill",
+        default=DEFAULT_SKILL,
+        choices=sorted(_SKILL_SPECS.keys()),
+        help=f"skill to evaluate (default: {DEFAULT_SKILL})",
+    )
     parser.add_argument("--provider", help="single provider id to run")
     parser.add_argument(
         "--all-providers",
@@ -308,16 +607,69 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument("--judge", action="store_true", help="add the LLM-judge layer")
     parser.add_argument(
+        "--rescore-judge",
+        action="store_true",
+        help="re-judge the existing scorecard JSON's captured outputs only (no provider "
+        "re-spend); use after a judge-config change (model swap, rubric edit, bad key)",
+    )
+    parser.add_argument(
         "--mode",
         choices=["auto", "http", "subprocess"],
         default="auto",
         help="invocation mode (default: try http, fall back to subprocess)",
     )
-    parser.add_argument("--golden", type=Path, default=GOLDEN_PATH, help="path to golden set JSON")
+    parser.add_argument(
+        "--golden",
+        type=Path,
+        default=None,
+        help="path to golden set JSON (default: the skill's registered golden set)",
+    )
+    parser.add_argument(
+        "--split",
+        help="run only golden cases whose `split` field equals this (nl2sql: hillclimb | heldout)",
+    )
+    parser.add_argument(
+        "--tag",
+        help="write scorecard-<skill>.<tag>.{md,json} instead of overwriting the default "
+        "scorecard — keeps before/after snapshots for compare_runs.py",
+    )
     args = parser.parse_args(argv)
 
-    golden = load_golden(args.golden)
-    print(f"Loaded {len(golden)} golden cases from {args.golden}")
+    spec = get_skill_spec(args.skill)
+    golden_path = args.golden or spec.golden_path
+    golden = load_golden(golden_path)
+    print(f"Skill: {spec.name} (invoking skill id '{spec.skill_id}')")
+    print(f"Loaded {len(golden)} golden cases from {golden_path}")
+    if args.tag:
+        try:
+            output_paths(spec, args.tag)
+        except ValueError as e:
+            print(f"error: {e}", file=sys.stderr)
+            return 1
+    if args.split:
+        golden = [c for c in golden if c.get("split") == args.split]
+        if not golden:
+            print(f"error: no golden cases have split {args.split!r}", file=sys.stderr)
+            return 1
+        print(f"--split {args.split}: {len(golden)} cases")
+
+    # --rescore-judge short-circuits: load the existing captured outputs and
+    # re-judge them only. Zero provider re-spend — just N judge calls. The rule
+    # scores, latency, cost, and output text are preserved from the prior run.
+    if args.rescore_judge:
+        _, captured = output_paths(spec, args.tag)
+        if not captured.exists():
+            print(
+                f"error: {captured} not found — run a full scorecard first "
+                f"(without --rescore-judge) to capture outputs.",
+                file=sys.stderr,
+            )
+            return 1
+        print(f"Re-judging captured outputs from {captured} (no provider calls)...")
+        results = load_results(captured)
+        results = rescore_judge(results, spec=spec)
+        write_scorecard(results, use_judge=True, spec=spec, tag=args.tag)
+        return 0
 
     if args.all_providers:
         providers: list[str | None] = order_providers(enumerate_providers())
@@ -330,7 +682,7 @@ def main(argv: list[str] | None = None) -> int:
     # Incremental save: after each provider finishes, write the scorecard so
     # an interrupted run (a later provider timing out) keeps earlier results.
     def save_so_far(so_far: list[CaseResult]) -> None:
-        write_scorecard(so_far, use_judge=args.judge)
+        write_scorecard(so_far, use_judge=args.judge, spec=spec, tag=args.tag)
 
     print(f"Running golden set (mode={args.mode}, judge={args.judge})...")
     results = run_all(
@@ -339,8 +691,10 @@ def main(argv: list[str] | None = None) -> int:
         mode=args.mode,
         use_judge=args.judge,
         on_provider_done=save_so_far if args.all_providers else None,
+        spec=spec,
     )
-    write_scorecard(results, use_judge=args.judge)
+    write_scorecard(results, use_judge=args.judge, spec=spec, tag=args.tag)
+    print_headline(results, spec)
     return 0
 
 

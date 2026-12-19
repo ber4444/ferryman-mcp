@@ -130,7 +130,8 @@ private fun checkBearer(
     authHeader: String?,
     expected: String,
 ): Boolean {
-    if (authHeader == null) return false
+    // A blank expected token would accept "Bearer " — never treat it as valid.
+    if (authHeader == null || expected.isBlank()) return false
     val presented = authHeader.removePrefix("Bearer ").trim()
     // removePrefix leaves the string untouched when the prefix is absent, so a
     // header that isn't a bearer token fails both the prefix check and the

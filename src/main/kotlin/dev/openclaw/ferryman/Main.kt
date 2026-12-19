@@ -191,7 +191,9 @@ class ServeCommand : CoreCliktCommand(name = "serve") {
         // ProviderRegistry uses — rather than Clikt's envvar= option param, so
         // the resolution is identical to how outbound provider keys are read.
         val apiToken =
-            apiKeyOption ?: System.getenv("FERRY_HTTP_TOKEN")
+            // A blank value (e.g. `FERRY_HTTP_TOKEN=` in a .env file) counts as
+            // unset: an empty bearer token would be no auth at all.
+            (apiKeyOption ?: System.getenv("FERRY_HTTP_TOKEN"))?.takeIf { it.isNotBlank() }
                 ?: run {
                     System.err.println(
                         "ferry serve requires an inbound auth token: pass --api-key or export FERRY_HTTP_TOKEN.",

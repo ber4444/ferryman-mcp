@@ -106,11 +106,24 @@ class HttpServerTest {
             assertEquals("ok", resp.body<String>())
         }
 
+    @Test
+    fun `blank server token never authorizes an empty bearer`() =
+        testApp(buildOrchestrator(fakeProvider()), serverToken = "") {
+            val resp =
+                client.post("/invoke") {
+                    header("Authorization", "Bearer ")
+                    contentType(ContentType.Application.Json)
+                    setBody("""{"skill":"hello-repo","input":"x"}""")
+                }
+            assertEquals(HttpStatusCode.Unauthorized, resp.status)
+        }
+
     private fun testApp(
         orchestrator: Orchestrator,
+        serverToken: String = token,
         block: suspend ApplicationTestBuilder.() -> Unit,
     ) = testApplication {
-        application { module(orchestrator, token) }
+        application { module(orchestrator, serverToken) }
         block()
     }
 

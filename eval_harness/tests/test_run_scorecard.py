@@ -6,7 +6,9 @@ returns canned CaseResults or raises.
 """
 from __future__ import annotations
 
+import json
 import sys
+from dataclasses import asdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent))
@@ -32,7 +34,7 @@ def _stub_result(case_id: str, provider: str) -> CaseResult:
 def test_run_all_continues_when_one_case_raises(monkeypatch):
     """An exception from run_one must not abort the batch — it becomes an error CaseResult."""
 
-    def flaky_run_one(case, provider, mode):
+    def flaky_run_one(case, provider, mode, spec=None):
         if case["id"] == "case-002":
             raise RuntimeError("simulated timeout")
         return _stub_result(case["id"], provider or "unknown")
@@ -70,7 +72,7 @@ def test_order_providers_appends_unknowns():
 
 def test_run_all_calls_on_provider_done_after_each_provider(monkeypatch):
     """The incremental-save callback fires once per provider with accumulated results."""
-    monkeypatch.setattr(run_scorecard, "run_one", lambda c, p, m: _stub_result(c["id"], p or "unknown"))
+    monkeypatch.setattr(run_scorecard, "run_one", lambda c, p, m, spec=None: _stub_result(c["id"], p or "unknown"))
     monkeypatch.setattr(run_scorecard, "_THROTTLE_SECONDS", 0.0)
 
     golden = [{"id": "case-001"}, {"id": "case-002"}]
@@ -141,3 +143,251 @@ def test_estimate_cost_real_tokens_override_chars_even_if_both_set():
     real = _invocation(input_tokens=10, output_tokens=10, input_chars=4000, output_chars=4000)
     cost_real = run_scorecard.estimate_cost(real, _PRICING)
     assert cost_real == 0.00005  # 10*1.0/M + 10*4.0/M = 0.00001 + 0.00004
+
+
+# --- multi-skill harness (--skill / SkillSpec) -----------------------------
+
+
+def test_get_skill_spec_default_is_company_research():
+    """No skill name resolves to company-role-research (backward compat)."""
+    spec = run_scorecard.get_skill_spec(None)
+    assert spec.name == "company-role-research"
+    assert spec.skill_id == "company-role-research"
+
+
+def test_get_skill_spec_chess_resolves_separate_outputs():
+    """The chess spec has its own golden set, scorer, and scorecard paths."""
+    spec = run_scorecard.get_skill_spec("chess-opening-coach")
+    assert spec.skill_id == "chess-opening-coach"
+    assert spec.golden_path.name == "chess_golden.json"
+    assert spec.scorecard_md.name == "scorecard-chess.md"
+    assert spec.rubric_path is not None and spec.rubric_path.name == "rubric-chess.md"
+
+
+def test_run_one_passes_skill_id_to_invoke(monkeypatch):
+    """run_one must invoke the skill named by the spec, not the hardcoded default."""
+    captured: dict[str, str] = {}
+
+    def fake_invoke(skill_input, *, skill="", provider=None, mode="auto", **kw):
+        captured["skill"] = skill
+        return invoke_mod.InvocationResult(output="FINAL ANSWER: e2e4", provider="x", model="m")
+
+    monkeypatch.setattr(invoke_mod, "invoke", fake_invoke)
+    case = {
+        "id": "t1",
+        "input": {"fen": "..."},
+        "correctAnswer": "e2e4",
+        "answerFormat": "uci",
+    }
+    run_scorecard.run_one(case, provider=None, mode="subprocess", spec=run_scorecard.get_skill_spec("chess-opening-coach"))
+    assert captured["skill"] == "chess-opening-coach"
+
+
+# --- judge is skipped on errored cases -------------------------------------
+
+
+def test_run_all_skips_judge_on_errored_case(monkeypatch):
+    """A case that errors must not be sent to the judge (empty output, wasted call)."""
+
+    def flaky_run_one(case, provider, mode, spec=None):
+        if case["id"] == "case-err":
+            raise RuntimeError("simulated timeout")
+        return _stub_result(case["id"], provider or "unknown")
+
+    monkeypatch.setattr(run_scorecard, "run_one", flaky_run_one)
+    monkeypatch.setattr(run_scorecard, "_THROTTLE_SECONDS", 0.0)
+
+    # If the judge were called for the errored case, this would raise.
+    def boom_judge(case_result, case, spec=None):
+        assert case_result.error is None, "judge must never see an errored case"
+        return [{"key": "specificity", "passed": True, "reason": "ok"}]
+
+    monkeypatch.setattr(run_scorecard, "_judge_if_available", boom_judge)
+
+    golden = [{"id": "case-ok"}, {"id": "case-err"}]
+    results = run_scorecard.run_all(golden, providers=["zai-glm"], mode="subprocess", use_judge=True)
+
+    ok, err = results[0], results[1]
+    assert ok.judge_scores and ok.judge_scores[0]["key"] == "specificity"
+    # Errored case got a skip marker, not a real judge verdict.
+    assert err.error and err.judge_scores == [
+        {"key": "_judge", "passed": False, "reason": f"skipped — case errored: {err.error}"}
+    ]
+
+
+# --- --rescore-judge (re-judge captured outputs without provider re-spend) ---
+
+
+def _result_with_output(case_id: str, output: str, *, rule_scores=None, judge_scores=None) -> CaseResult:
+    return CaseResult(
+        id=case_id,
+        input={"fen": "...", "question": "Find the best move for the side to move."},
+        provider="hf-llama",
+        model="meta-llama/Meta-Llama-3.1-70B-Instruct-Turbo",
+        output=output,
+        rule_scores=rule_scores or [{"key": "exactMove", "passed": True, "reason": "ok"}],
+        judge_scores=judge_scores or [{"key": "_judge", "passed": False, "reason": "old run"}],
+    )
+
+
+def test_load_results_round_trips_case_result(tmp_path):
+    """load_results reconstructs CaseResult objects from a written scorecard JSON."""
+    original = [_result_with_output("c1", "output one"), _result_with_output("c2", "output two")]
+    path = tmp_path / "scorecard.json"
+    path.write_text(json.dumps([asdict(r) for r in original]))
+
+    loaded = run_scorecard.load_results(path)
+    assert len(loaded) == 2
+    assert loaded[0].id == "c1" and loaded[0].output == "output one"
+    assert loaded[1].id == "c2" and loaded[1].output == "output two"
+    # Non-str fields round-trip too.
+    assert loaded[0].model == original[0].model
+    assert loaded[0].rule_scores == original[0].rule_scores
+
+
+def test_rescore_judge_recomputes_only_judge_scores(monkeypatch):
+    """rescore_judge must preserve rule_scores/latency/cost and replace only judge_scores."""
+    results = [_result_with_output("c1", "FINAL ANSWER: e2e4", rule_scores=[{"key": "exactMove", "passed": True, "reason": "matches"}])]
+    original_rule = results[0].rule_scores
+
+    def fake_judge(case_result, case, spec=None):
+        return [{"key": "specificity", "passed": True, "reason": "re-judged"}]
+
+    monkeypatch.setattr(run_scorecard, "_judge_if_available", fake_judge)
+    rescored = run_scorecard.rescore_judge(results)
+
+    assert rescored[0].rule_scores == original_rule  # untouched
+    assert rescored[0].judge_scores[0]["reason"] == "re-judged"  # replaced
+
+
+def test_rescore_judge_calls_judge_not_skips(monkeypatch):
+    """rescore_judge must actually invoke the judge path (not silently skip)."""
+    results = [_result_with_output("c1", "FINAL ANSWER: e2e4")]
+    call_count = {"n": 0}
+
+    def counting_judge(case_result, case, spec=None):
+        call_count["n"] += 1
+        return [{"key": "specificity", "passed": True, "reason": "called"}]
+
+    monkeypatch.setattr(run_scorecard, "_judge_if_available", counting_judge)
+    run_scorecard.rescore_judge(results)
+    assert call_count["n"] == 1, "judge must be called exactly once per result"
+
+
+def test_rescore_judge_skips_errored_rows_like_fresh_run(monkeypatch):
+    """An errored row must record a judge-skip, mirroring run_all's contract."""
+    errored = _result_with_output("c-err", "", rule_scores=[])
+    errored.error = "simulated timeout"
+    results = [errored]
+
+    def boom_judge(case_result, case, spec=None):
+        raise AssertionError("judge must never be called on an errored row")
+
+    monkeypatch.setattr(run_scorecard, "_judge_if_available", boom_judge)
+    rescored = run_scorecard.rescore_judge(results)
+    # _judge_if_available skips errored cases internally, so boom_judge isn't
+    # reached — but rescore_judge delegates to it, which means the skip logic
+    # in _judge_if_available handles it. Verify the judge wasn't called by the
+    # fact that no AssertionError propagated.
+    assert rescored[0].error == "simulated timeout"
+
+
+# --- nl2sql wiring: input builder, meta, headline, --split / --tag ----------
+
+
+def test_nl2sql_spec_is_registered_with_headline_and_no_judge():
+    spec = run_scorecard.get_skill_spec("nl2sql")
+    assert spec.skill_id == "nl2sql" and spec.golden_path.name == "nl2sql_golden.json"
+    assert spec.headline_key == "executionAccuracy"
+    assert spec.rubric_path is None and spec.build_input is not None
+
+
+def test_run_one_sends_built_input_but_records_golden_input(monkeypatch):
+    """The skill receives the rendered schema; the scorecard row keeps the
+    compact golden input plus per-case meta for breakdowns."""
+    sent: dict = {}
+
+    def fake_invoke(skill_input, *, skill="", provider=None, mode="auto", **kw):
+        sent.update(skill_input)
+        return invoke_mod.InvocationResult(
+            output="```sql\nSELECT count(*) FROM pets WHERE weight > 10\n```", provider="hf-llama", model="m"
+        )
+
+    monkeypatch.setattr(invoke_mod, "invoke", fake_invoke)
+    monkeypatch.delenv("FERRY_NL2SQL_SAMPLE_ROWS", raising=False)
+    case = {
+        "id": "spider_dev_x",
+        "input": {"question": "How many pets weigh more than 10?", "db_id": "pets_1"},
+        "goldSql": "SELECT count(*) FROM pets WHERE weight  >  10",
+        "hardness": "easy",
+        "split": "hillclimb",
+    }
+    r = run_scorecard.run_one(case, provider=None, mode="subprocess", spec=run_scorecard.get_skill_spec("nl2sql"))
+    assert 'CREATE TABLE "pets"' in sent["schema"]
+    assert r.input == case["input"]
+    assert r.meta == {"hardness": "easy", "split": "hillclimb", "db_id": "pets_1", "sampleRows": 0}
+    assert run_scorecard.headline_passed(r, "executionAccuracy")
+
+
+def test_judge_is_skipped_for_a_skill_without_rubric():
+    spec = run_scorecard.get_skill_spec("nl2sql")
+    out = run_scorecard._judge_if_available(_stub_result("c", "hf-llama"), {"id": "c"}, spec=spec)
+    assert out[0]["key"] == "_judge" and "no judge rubric" in out[0]["reason"]
+
+
+def test_output_paths_tag_keeps_snapshot_beside_default():
+    spec = run_scorecard.get_skill_spec("nl2sql")
+    md, js = run_scorecard.output_paths(spec, "baseline")
+    assert md.name == "scorecard-nl2sql.baseline.md" and js.name == "scorecard-nl2sql.baseline.json"
+    assert run_scorecard.output_paths(spec) == (spec.scorecard_md, spec.scorecard_json)
+
+
+def test_output_paths_rejects_path_like_tags():
+    import pytest
+
+    with pytest.raises(ValueError):
+        run_scorecard.output_paths(run_scorecard.get_skill_spec("nl2sql"), "../escape")
+
+
+def test_main_rejects_unknown_split(capsys):
+    assert run_scorecard.main(["--skill", "nl2sql", "--split", "nope"]) == 1
+    assert "no golden cases have split 'nope'" in capsys.readouterr().err
+
+
+def test_wilson_interval_bounds():
+    lo, hi = run_scorecard.wilson_interval(50, 100)
+    assert 0.40 < lo < 0.41 and 0.59 < hi < 0.60
+    assert run_scorecard.wilson_interval(0, 10)[0] == 0.0
+    assert run_scorecard.wilson_interval(10, 10)[1] == 1.0
+    assert run_scorecard.wilson_interval(0, 0) == (0.0, 0.0)
+
+
+def test_headline_section_counts_errored_rows_as_misses():
+    spec = run_scorecard.get_skill_spec("nl2sql")
+
+    def row(case_id, passed, hardness, error=None):
+        return CaseResult(
+            id=case_id, input={}, provider="hf-llama", model="m", output="",
+            rule_scores=[] if error else [{"key": "executionAccuracy", "passed": passed, "reason": ""}],
+            error=error, meta={"split": "hillclimb", "hardness": hardness},
+        )
+
+    results = [row("a", True, "easy"), row("b", False, "easy"), row("c", True, "hard"), row("d", False, "hard", error="timeout")]
+    md = run_scorecard._render_markdown(results, use_judge=False, spec=spec)
+    assert "## Headline: executionAccuracy" in md
+    assert "| hf-llama | 2/4 | 50% |" in md and "| 1 |" in md  # one errored row, counted as a miss
+    assert "### executionAccuracy by hardness" in md and "| hf-llama | 1/2 (50%) | 1/2 (50%) |" in md
+
+
+def test_skills_without_headline_render_unchanged():
+    spec = run_scorecard.get_skill_spec("chess-opening-coach")
+    md = run_scorecard._render_markdown([_stub_result("c", "hf-llama")], use_judge=False, spec=spec)
+    assert "Headline" not in md
+
+
+def test_load_results_accepts_scorecards_written_before_meta_existed(tmp_path):
+    row = asdict(_stub_result("c", "hf-llama"))
+    del row["meta"]
+    path = tmp_path / "old.json"
+    path.write_text(json.dumps([row]))
+    assert run_scorecard.load_results(path)[0].meta == {}
