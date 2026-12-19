@@ -29,7 +29,7 @@ import kotlinx.serialization.json.jsonPrimitive
  *     "remote": {
  *       "type": "http",
  *       "url": "https://example.com/mcp",
- *       "headers": { "Authorization": "Bearer TOKEN" }
+ *       "headers": { "Authorization": "Bearer ${REMOTE_MCP_TOKEN}" }
  *     }
  *   }
  * }
@@ -38,22 +38,32 @@ import kotlinx.serialization.json.jsonPrimitive
 object McpConfigParser {
     private val json = Json { ignoreUnknownKeys = true }
 
-    fun parse(text: String): List<ServerSpec> {
+    /**
+     * [env] resolves `${VAR}` / `${VAR:-default}` references in an HTTP server's
+     * `url` and `headers`, as Claude Code does, so a token can live in the
+     * environment instead of the committed `.mcp.json`. Defaults to the process
+     * environment; tests pass a map lookup.
+     */
+    fun parse(
+        text: String,
+        env: (String) -> String? = System::getenv,
+    ): List<ServerSpec> {
         if (text.isBlank()) return emptyList()
         val root = json.parseToJsonElement(text).jsonObject
         val servers = root["mcpServers"]?.jsonObject ?: return emptyList()
-        return servers.entries.mapNotNull { (name, spec) -> parseServer(name, spec) }
+        return servers.entries.mapNotNull { (name, spec) -> parseServer(name, spec, env) }
     }
 
     private fun parseServer(
         name: String,
         element: JsonElement,
+        env: (String) -> String?,
     ): ServerSpec? {
         val obj = element as? JsonObject ?: return null
         val type = obj["type"]?.jsonPrimitive?.contentOrNull ?: "stdio"
         return when (type) {
             "stdio" -> parseStdio(name, obj)
-            "http", "streamable-http" -> parseHttp(name, obj)
+            "http", "streamable-http" -> parseHttp(name, obj, env)
             else -> {
                 System.err.println("[ferryman] skipping server '$name': type '$type' not supported (stdio and http only)")
                 null
@@ -79,16 +89,49 @@ object McpConfigParser {
     private fun parseHttp(
         name: String,
         obj: JsonObject,
+        env: (String) -> String?,
     ): ServerSpec? {
-        val url =
+        val rawUrl =
             obj["url"]?.jsonPrimitive?.contentOrNull
                 ?: run {
                     System.err.println("[ferryman] skipping server '$name': missing 'url'")
                     return null
                 }
-        val headers = obj["headers"]?.asHeadersMap().orEmpty()
+        val rawHeaders = obj["headers"]?.asHeadersMap().orEmpty()
+        // An unset variable with no default skips the server rather than
+        // sending the literal `${VAR}` (e.g. as a bearer token) to the remote.
+        val missing = mutableSetOf<String>()
+        val url = expandEnv(rawUrl, env, missing)
+        val headers = rawHeaders.mapValues { (_, v) -> expandEnv(v, env, missing) }
+        if (missing.isNotEmpty()) {
+            val names = missing.sorted().joinToString()
+            System.err.println("[ferryman] skipping server '$name': environment variable(s) not set: $names")
+            return null
+        }
         return ServerSpec.Http(name, url, headers)
     }
+
+    private val ENV_REF = Regex("""\$\{([A-Za-z_][A-Za-z0-9_]*)(:-([^}]*))?}""")
+
+    /** Replaces `${VAR}` and `${VAR:-default}`; records unresolved names in [missing]. */
+    internal fun expandEnv(
+        value: String,
+        env: (String) -> String?,
+        missing: MutableSet<String>,
+    ): String =
+        ENV_REF.replace(value) { m ->
+            val varName = m.groupValues[1]
+            val hasDefault = m.groups[2] != null
+            val resolved = env(varName)
+            when {
+                resolved != null -> resolved
+                hasDefault -> m.groupValues[3]
+                else -> {
+                    missing += varName
+                    ""
+                }
+            }
+        }
 }
 
 private fun JsonElement.asListOfStrings(): List<String>? = (this as? JsonArray)?.mapNotNull { (it as? JsonPrimitive)?.contentOrNull }

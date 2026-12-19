@@ -60,6 +60,43 @@ class McpConfigParserTest {
     }
 
     @Test
+    fun `http url and headers expand environment variables`() {
+        val json =
+            """
+            {
+              "mcpServers": {
+                "remote": {
+                  "type": "http",
+                  "url": "https://${'$'}{MCP_HOST:-default.example}/mcp",
+                  "headers": { "Authorization": "Bearer ${'$'}{REMOTE_TOKEN}" }
+                }
+              }
+            }
+            """.trimIndent()
+        val env = mapOf("REMOTE_TOKEN" to "s3cret")
+        val spec = McpConfigParser.parse(json) { env[it] }.single() as ServerSpec.Http
+        assertEquals("https://default.example/mcp", spec.url)
+        assertEquals("Bearer s3cret", spec.headers["Authorization"])
+    }
+
+    @Test
+    fun `http server with an unset variable is skipped not sent literally`() {
+        val json =
+            """
+            {
+              "mcpServers": {
+                "remote": {
+                  "type": "http",
+                  "url": "https://x/mcp",
+                  "headers": { "Authorization": "Bearer ${'$'}{REMOTE_TOKEN}" }
+                }
+              }
+            }
+            """.trimIndent()
+        assertTrue(McpConfigParser.parse(json) { null }.isEmpty())
+    }
+
+    @Test
     fun `http type accepted via streamable-http alias`() {
         val json =
             """

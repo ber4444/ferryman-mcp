@@ -98,7 +98,13 @@ fun spawnStdio(spec: ServerSpec.Stdio): StdioTransport {
  * Returns a plain [Transport] (the broad SDK interface) and no [Process] — an
  * HTTP server has no local subprocess to tear down.
  */
-fun spawnHttp(spec: ServerSpec.Http): Transport {
+fun spawnHttp(spec: ServerSpec.Http): Transport = spawnHttpWithClient(spec).first
+
+/**
+ * Like [spawnHttp], but also returns the [HttpClient] the transport owns so the
+ * caller can close it when the connection ends (the SDK transport does not).
+ */
+internal fun spawnHttpWithClient(spec: ServerSpec.Http): Pair<Transport, HttpClient> {
     val client =
         HttpClient(CIO) {
             install(SSE)
@@ -106,19 +112,35 @@ fun spawnHttp(spec: ServerSpec.Http): Transport {
     val requestBuilder: (HttpRequestBuilder) -> Unit = { builder ->
         spec.headers.forEach { (key, value) -> builder.header(key, value) }
     }
-    return StreamableHttpClientTransport(
-        client = client,
-        url = spec.url,
-        requestBuilder = requestBuilder,
-    )
+    val transport =
+        StreamableHttpClientTransport(
+            client = client,
+            url = spec.url,
+            requestBuilder = requestBuilder,
+        )
+    return transport to client
 }
 
-/** Dispatch table from a parsed spec to a spawned transport + owning process. */
-fun resolveTransport(spec: ServerSpec): Pair<Transport, Process?> =
+/**
+ * A spawned transport plus what to release when its connection closes: the
+ * stdio subprocess ([process]) or, for HTTP, the owned client ([release]).
+ * Destructures as `(transport, process)`.
+ */
+data class ResolvedTransport(
+    val transport: Transport,
+    val process: Process?,
+    val release: () -> Unit = {},
+)
+
+/** Dispatch table from a parsed spec to a spawned transport + what it owns. */
+fun resolveTransport(spec: ServerSpec): ResolvedTransport =
     when (spec) {
         is ServerSpec.Stdio -> {
             val stdio = spawnStdio(spec)
-            stdio.transport to stdio.process
+            ResolvedTransport(stdio.transport, stdio.process)
         }
-        is ServerSpec.Http -> spawnHttp(spec) to null
+        is ServerSpec.Http -> {
+            val (transport, client) = spawnHttpWithClient(spec)
+            ResolvedTransport(transport, null) { client.close() }
+        }
     }

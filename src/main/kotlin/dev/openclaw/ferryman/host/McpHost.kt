@@ -37,6 +37,7 @@ class McpServerConnection(
     val name: String,
     val client: Client,
     private val process: Process? = null,
+    private val release: () -> Unit = {},
 ) {
     /**
      * Closes the connection. [Client.close] is suspend, so this is too — callers
@@ -47,12 +48,14 @@ class McpServerConnection(
     suspend fun close() {
         client.close()
         process?.destroy()
+        release()
     }
 
     /** Best-effort synchronous close for use in finally blocks without a scope. */
     fun closeBlocking() {
         process?.destroy()
         kotlinx.coroutines.runBlocking { client.close() }
+        release()
     }
 }
 
@@ -75,14 +78,14 @@ class McpHost(
         val connections = mutableListOf<McpServerConnection>()
         val tools = mutableListOf<AggregatedTool>()
         for (spec in serverSpecs) {
-            val (transport, process) = resolveTransport(spec)
+            val (transport, process, release) = resolveTransport(spec)
             val client =
                 Client(
                     clientInfo = Implementation(name = "ferryman", version = "0.1.0"),
                     options = ClientOptions(),
                 )
             client.connect(transport)
-            val connection = McpServerConnection(spec.name, client, process)
+            val connection = McpServerConnection(spec.name, client, process, release)
             connections.add(connection)
             try {
                 val result = client.listTools()
