@@ -94,17 +94,8 @@ be added there without code changes.
 | Plain-English question to SQL | Both queries run on the same database, and the rows must match | Checker tested; **no model scored yet** |
 | On-device chess coach (Android) | The app saves its replies to a file, and the same checks run on that file | Scripts ready; needs a file from the [chess app](https://github.com/ber4444/compose-multiplatform-chess) |
 
-The last row matters for mobile: a model running on the phone can't be called
-from a server, but its saved replies can still be scored by the same rules.
-
-**The story behind it:** [Why I Deleted Our On-Device LLM After Writing a CI Test
-for It](https://proandroiddev.com/testing-an-llm-agent-like-i-test-kotlin-code-50849842ead7)
-(ProAndroidDev). These tests showed that plain Kotlin code beat the on-device
-model in the chess app, so the model was removed. It returned only after it won a
-blind review, as told in [Keeping On-Device AI
-Optional](https://proandroiddev.com/keeping-on-device-ai-optional-06dce64967aa).
-The first article's opening example, a company-research prompt, is no longer part
-of this repo.
+For the on-device part, read my article [Why I Deleted Our On-Device LLM After
+Writing a CI Test for It](https://proandroiddev.com/testing-an-llm-agent-like-i-test-kotlin-code-50849842ead7).
 
 ## How it fits together
 
