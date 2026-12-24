@@ -25,7 +25,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-DEFAULT_SKILL = "company-role-research"
+DEFAULT_SKILL = "chess-opening-coach"
 DEFAULT_HTTP_URL = os.environ.get("FERRY_HTTP_URL", "http://localhost:8080")
 DEFAULT_BINARY = os.environ.get("FERRY_BINARY", "ferry")
 # Bearer token the HTTP channel requires on POST /invoke (inbound auth). Set by
@@ -75,7 +75,7 @@ def invoke(
     Invoke a ferryman skill and return its raw output.
 
     Args:
-        skill_input: the input dict passed to the skill (e.g. {"company": ..., "role": ...}).
+        skill_input: the input dict passed to the skill (e.g. {"fen": ..., "question": ...}).
         skill: the skill name to run.
         provider: optional provider id override; None uses the skill's hint or config default.
         mode: "http" | "subprocess" | "auto" (auto tries http then falls back to subprocess).

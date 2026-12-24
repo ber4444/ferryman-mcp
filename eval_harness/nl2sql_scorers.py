@@ -55,7 +55,7 @@ from itertools import product
 from pathlib import Path
 from typing import Any, List, Set, Tuple
 
-from eval_harness.rule_scorers import ScoreResult
+from eval_harness.score_result import ScoreResult
 
 DB_DIR = Path(__file__).resolve().parent / "golden" / "nl2sql_dbs"
 

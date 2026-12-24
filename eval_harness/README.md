@@ -1,200 +1,148 @@
-# ferryman eval harness
+# Evaluation harness guide
 
-Scores a ferryman skill against a human-authored golden set. Two scorer layers:
+This sends a fixed list of questions to an AI model, checks the replies, and
+writes a scorecard. The [main README](../README.md) shows a real result. Unfamiliar
+terms are in the [glossary](#glossary).
 
-- **`rule_scorers.py`** — deterministic checks per `expectedClaims` key
-  (comp figures, fabricated-entity check, citation presence, remote policy,
-  tech stack). Returns pass/fail + reason.
-- **`judge_scorer.py`** — an LLM-as-judge on the subjective criteria a rule
-  can't check (specificity, source-traceability, honesty, tone). Calls a
-  *different* provider than the one being evaluated.
+## How a reply is checked
 
-## Runner
+1. **Checks in code** decide pass or fail wherever there is a right answer. They
+   are free, instant, and give the same verdict every time.
+2. **An AI grader** (optional, `--judge`) scores what code can't, such as whether
+   an explanation is clear. It costs money and makes mistakes, so its scores are
+   shown separately and never mixed with the first kind.
 
-The primary runner is the hand-written `run_scorecard.py` — it's what CI uses
-and what the committed scorecards are produced with. It drives ferry through
-the same channels any consumer uses (subprocess or HTTP), runs the rule
-scorers, optionally the judge, and writes the per-provider matrix.
-
-The harness **degrades gracefully** if optional deps are absent: `invoke.py`
-uses only stdlib (`urllib`), and `judge_scorer.py` records a skip rather than
-crashing when its deps or API key are missing.
-
-## Skill under test: company/role research
-
-The default target skill is **company/role research** (`company-role-research`,
-shipped in `ferryman/skills/`): given a company and a job title, it drives a
-fetch MCP tool to research the company and report on dimensions relevant to a
-mobile-engineer candidate. It is a strong eval target because:
-
-- Clear, checkable claims (tech stack, remote policy, AI posture, mobile-first).
-- No arithmetic ground truth (no "compute the right number" failure mode).
-- Directly relevant to an interview story.
-
-The harness invokes whatever skill name is configured (default
-`company-role-research`); the golden set and scorers are skill-agnostic and
-re-point with one `SkillSpec` change.
-
-## Multi-skill harness (`--skill`)
-
-The harness scores more than one skill. Each skill has a `SkillSpec` in
-`run_scorecard.py` binding its golden set, scorer callable, scorecard output
-paths, and judge rubric. `--skill <name>` selects which to run:
+## Commands
 
 ```bash
-python eval_harness/run_scorecard.py --skill chess-opening-coach --all-providers
+# Setup, from the repo root
+./gradlew installDist
+python3 -m venv .venv && source .venv/bin/activate && pip install -e '.[dev,chess]'
+
+python -m pytest eval_harness/ -q                         # test the checks; no key needed
+python eval_harness/run_scorecard.py --all-providers      # chess (the default), every provider
+python eval_harness/run_scorecard.py --skill nl2sql --provider gemini
+JUDGE_API_KEY=... python eval_harness/run_scorecard.py --judge   # add the AI grader
 ```
 
-Adding a skill is: add a `SKILL.md`, a golden set, a scorer module, and one
-`SkillSpec` entry — the runner, incremental-save, multi-provider matrix, and
-judge layer are all skill-agnostic. The default (no `--skill`) is still
-`company-role-research`, so existing CI/scripts are unchanged.
+| Option | Use |
+|---|---|
+| `--tag NAME` | Save as `scorecard-<skill>.NAME.*` instead of overwriting the last run |
+| `--split NAME` | Run only part of the question set |
+| `--rescore-judge` | Re-run only the AI grader on saved replies |
+| `--mode http` | Use a running `ferry serve` (set `FERRY_HTTP_TOKEN`) instead of the command line |
 
-### chess-opening-coach
+Each run writes a Markdown scorecard and a JSON file with every reply. Time is
+measured end to end. Cost uses the token counts the provider reports and the
+dated prices in `pricing.json`; if a provider reports no counts, it is estimated
+from text length.
 
-A chess position-evaluation skill, scored against an **objective exact-match**
-golden set — a stricter floor than company-research's positive-presence checks.
+## The test sets
 
-- **Golden set:** `golden/chess_golden.json` — a vendored subset of
-  [ChessQA](https://github.com/CSSLab/chessqa-benchmark) (CSSLab, MIT; see
-  `golden/CHESS_GOLDEN_LICENSE.txt`). 40 stratified cases: 20 Short Tactics
-  (UCI best-move, beginner→expert) + 20 Position Judgment (centipawn-band).
-- **Scorers (`chess_scorers.py`):** extract the `FINAL ANSWER:` line (ChessQA's
-  contract, ported verbatim) and exact-match it — UCI normalization for tactics,
-  string match for eval bands. A forbidden-phrase gate (ported from the chess
-  app's `MoveCoachResponseValidator`) fails engine-depth/ELO/unsupported-certainty
-  claims.
-- **Judge:** the existing family-excluded judge against `rubric-chess.md`
-  (coaching-explanation quality — distinct from the objective floor).
+### Chess coach (`chess-opening-coach`)
 
-**Honesty note.** The ChessQA subset is a *bootstrap* set: templated and
-objective, runnable today. It is not the engine-grounded canonical set — that
-is a specced follow-on in
-[`docs/plans/chess-lichess-curation.md`](../docs/plans/chess-lichess-curation.md)
-(not yet built). No scorecard numbers are committed until a real run produces
-them.
+40 questions from [ChessQA](https://github.com/CSSLab/chessqa-benchmark): 20 "find
+the best move", from beginner to expert, and 20 "who is winning?". The checks in
+`chess_scorers.py`:
 
-### nl2sql
+| Check | Passes when |
+|---|---|
+| `exactMove` / `evalBand` | The final answer equals the published one |
+| `forbiddenPhrases` | The reply doesn't claim engine analysis or a certain win |
+| `reasonFaithfulness` | The explanation mentions what the move really does, and nothing it doesn't |
+| `readability` | The text is at or below grade 8 on the [Flesch–Kincaid](https://en.wikipedia.org/wiki/Flesch%E2%80%93Kincaid_readability_tests) scale. Use it to compare models, not as a true school grade |
 
-A question + schema → SQLite skill, scored by **execution accuracy** on a
-vendored Spider 1.0 dev subset. Same objective-floor pattern as chess: no judge
-(`rubric_path=None`, so `--judge` records a skip).
+The AI grader's instructions are in [`rubric-chess.md`](rubric-chess.md).
 
-- **Golden set:** `golden/nl2sql_golden.json`, 200 cases, 25 per hardness level
-  in each of two database-disjoint splits (`hillclimb`, `heldout`). The
-  databases are SQLite text dumps in `golden/nl2sql_dbs/`, loaded in memory at
-  score time. License and provenance: `golden/NL2SQL_GOLDEN_LICENSE.txt`.
-  `build_nl2sql_golden.py` regenerates both from local copies of the sources.
-  Don't hand-edit either one: every gold result is pinned by hash in a test.
-- **Scorers (`nl2sql_scorers.py`):** the last ` ```sql ` block is extracted and
-  run read-only (authorizer, timeout, row cap) next to the gold query. Results
-  are compared with the Spider test-suite evaluator's `result_eq`, ported with
-  its defaults. Keys: `executionAccuracy` (headline), `executes` (diagnostic),
-  `readOnly` (safety gate).
-- **Input:** `SkillSpec.build_input` renders the schema from the vendored
-  database at run time. `FERRY_NL2SQL_SAMPLE_ROWS=N` appends N example rows per
-  table, so the schema representation can change without changing the frozen
-  golden file. Each row's `meta` records the setting.
-- **Controls (`nl2sql_controls.py`):** identity, a constant query, and one-edit
-  mutants of each gold query. These measure the scorer's coincidental-match
-  rate on this data, with no model.
-- **Hill-climbing:** `--split` and `--tag` on the runner, then
-  `compare_runs.py BEFORE.json AFTER.json` for a paired comparison with an
-  exact McNemar p-value. Protocol: `docs/plans/nl2sql-hillclimb.md`.
+### Question to SQL (`nl2sql`)
 
-```bash
-python eval_harness/run_scorecard.py --skill nl2sql --provider hf-llama --split hillclimb --tag baseline
-python eval_harness/nl2sql_controls.py
-python eval_harness/compare_runs.py eval_harness/scorecard-nl2sql.baseline.json eval_harness/scorecard-nl2sql.it1.json
-```
+200 questions about 19 small databases, from
+[Spider](https://yale-lily.github.io/spider). The model's query and the known-good
+query both run on the same database, and the rows must match. Comparing the SQL
+text would fail a correct query that was merely written differently. Queries run
+read-only, in memory, with a time limit. As in the original benchmark, `DISTINCT`
+is ignored, so a query that wrongly omits it still passes.
 
-Any skill can opt into the same runner features through its `SkillSpec`:
-`build_input`, `case_meta`, `headline_key` (reported alone with a Wilson 95%
-interval) and `breakdowns`. Skills that don't set them render exactly as before.
+| Check | Passes when |
+|---|---|
+| `executionAccuracy` | The rows match. **This is the result to quote** |
+| `executes` | The query runs without an error |
+| `readOnly` | The query only reads data |
 
-## The golden set and the human-review gate
+The questions are split in two halves that share no databases. Improve the prompt
+using `hillclimb`, then report the score on `heldout`; otherwise you only learn
+that the prompt fits the questions you tuned it on. The full steps are in the
+[plan](../docs/plans/nl2sql-hillclimb.md). Scores can't be compared with the
+public Spider leaderboard, because the databases were rebuilt from another copy.
 
-`golden/golden_set.json` holds 48 cases (47 real companies + 1 deliberate
-negative: "Acme Holdings"). Each case's `expectedClaims` is a map of checkable
-assertions, not prose answers.
+`compare_runs.py BEFORE.json AFTER.json` shows which questions a change fixed or
+broke, and how likely the difference is to be luck.
 
-**This is the harness's ground truth and the plan's single most important
-quality control.** The golden set was drafted by the agent but must be
-**human-reviewed and signed off before M1 consumes it.** Until then, any
-scorecard produced is provisional. To sign off, review each case's
-`expectedClaims` and `notesForReviewer` and edit `golden_set.json` directly;
-record the sign-off by setting `goldenSetApproved: true` in
-`golden/approval.json` (see below).
+### Replies saved by a mobile app
 
-## Running
+An on-device model can't be called from here, so the app saves its replies and
+these scripts score the file:
 
-```bash
-# rule scorers only (default — no judge API key needed)
-python -m eval_harness.run_scorecard
+| Script | Question it answers |
+|---|---|
+| `score_litert_outputs.py` | Does a [LiteRT-LM](https://github.com/google-ai-edge/LiteRT-LM) model's explanation stick to the facts it was given? |
+| `score_move_coach_run.py` | Does the on-device coach invent anything, compared with the fixed sentence it would replace? |
+| `judge_move_coach_run.py` | Which of the two does an AI grader prefer, without knowing which is which? |
 
-# add the LLM judge layer (defaults to OpenAI gpt-4o-mini — family `gpt`,
-# zero overlap with the evaluated glm/gemini/meta providers, so no skips)
-JUDGE_API_KEY=... python -m eval_harness.run_scorecard --judge
+The second question is the product question: a model is only worth shipping if it
+beats the free, instant text you already have.
 
-# run once per configured provider (the multi-provider matrix)
-python -m eval_harness.run_scorecard --all-providers
+## Test the tests
 
-# tests (rule scorers)
-python -m pytest eval_harness/ -q
-```
+A wrong check is worse than none, because people believe it. These problems were
+all found in this repo:
 
-The scorecard is written to `scorecard.md` (human-readable) and
-`scorecard.json` (machine-readable) with **real numbers from real invocations**.
-No placeholder rows, no fabricated deltas — that is the plan's hard rule.
+- **Word matching misfires.** Searching for "win" flagged "your winning chances",
+  and "mate" flagged "material". Every such alarm in a 100-reply run was false.
+- **A check that never fails tells you nothing.** The AI grader passed all 120
+  chess replies on tone. The reading-level check replaced it.
+- **AI graders pass empty answers.** 24 of 29 blank replies passed on reasoning.
+- **AI graders raise false alarms.** Of 12 flagged replies checked by hand, 1 had
+  a real problem.
 
-## Invocation modes
+So, before trusting a score:
 
-- `--mode http` (default for `auto`): POSTs to a running `ferry serve` instance
-  at `FERRY_HTTP_URL` (default `http://localhost:8080`). Requires `FERRY_HTTP_TOKEN`
-  (the server's inbound bearer-token auth); the harness sends it as
-  `Authorization: Bearer $FERRY_HTTP_TOKEN`. Without it the server rejects every
-  request with 401, so `auto` mode falls back to subprocess.
-- `--mode subprocess`: shells out to the installed `ferry` binary.
-- `--mode auto`: tries HTTP, falls back to subprocess.
+- Feed the check known-good and known-bad answers. `nl2sql_controls.py` does this
+  for SQL.
+- Run the AI grader on the same reply 3 to 5 times. If a score moves by more than
+  1 point out of 5, don't use it.
+- Don't let a model grade its own family. The harness blocks this by comparing the
+  start of the model names, so check it yourself if the names differ.
 
-Neither fabricates output if both are unavailable — `invoke()` raises a clear
-error instead.
+## Add your own test set
 
-## Consistency sanity check for the judge
+1. Write the prompt: `ferryman/skills/<name>/SKILL.md`.
+2. Write the questions and known answers: `golden/<name>.json`. **Have a person
+   check them**, because every score depends on them.
+3. Write the checks: a function that takes a reply and a question and returns a
+   list of `ScoreResult`.
+4. Register all three as a `SkillSpec` in `run_scorecard.py`. To use the AI
+   grader, also add a rubric file and a profile in `judge_scorer.py`.
 
-Before trusting judge scores in the scorecard, run the same case through the
-judge 3–5 times and confirm the score doesn't swing by more than ~1.0 across
-runs. A wildly inconsistent judge is worse than no judge. The
-`judge_variance()` helper in `tests/test_judge_consistency.py` does the repeats
-and reports per-criterion spread; a spread > 1.0 is the "don't trust" signal.
+## Glossary
 
-The judge also enforces **family exclusion** — a judge never grades its own
-family. The default judge (`gpt-4o-mini`, family `gpt`) has no overlap with the
-configured evaluated providers (`glm` / `gemini` / `meta`), so no rows are
-skipped. If you re-point the judge at a GLM/Gemini/Llama model, those
-providers' rows skip with a `family conflict (skipped)` reason — by design.
-The `model_family()` helper derives the family from the model id; a collision
-raises `JudgeFamilyConflict`, which the scorecard runner catches and records
-as a skip.
-
-## Latency and cost columns
-
-The `--all-providers` scorecard reports three measured columns per case and a
-per-provider aggregate:
-
-- **Latency** — wall-clock of the whole skill invocation, measured in the
-  Python adapter (`invoke.py`). Accurate end-to-end.
-- **Cost** — computed from `pricing.json`, which records verified per-token
-  prices with `dateChecked` and `sourceUrl`. glm-5-turbo: $1.20/M input,
-  $4.00/M output (checked 2026-07-16 against `docs.z.ai/guides/overview/pricing`).
-- **Pricing date** — when the per-token price was last verified against the
-  live docs. Re-verify before trusting cost numbers older than a few weeks.
-
-**How cost is computed:** the Kotlin provider parses the `usage` block and
-threads real token counts through `CompletionResult → SkillResult →
-InvokeResponse` (HTTP) / a `_meta` JSON line (subprocess) into `estimate_cost`,
-which uses them when present. Rows where the provider reported no `usage` (or
-runs from before token-propagation landed) fall back to chars ÷ 4. The current
-scorecard was generated by the propagation build, so its cost column is exact.
-The latency number is always real (wall-clock in the Python adapter).
-
+| Term | Meaning |
+|---|---|
+| LLM | [Large language model](https://en.wikipedia.org/wiki/Large_language_model), such as Gemini or Llama |
+| Provider | A company or server that runs a model behind an API |
+| Prompt, skill | The instructions sent to the model. A skill is a prompt saved as a `SKILL.md` file |
+| Token | A piece of a word. Models are priced per token |
+| Golden set | The fixed questions and their known-correct answers ([ground truth](https://en.wikipedia.org/wiki/Ground_truth)), like test fixtures |
+| Scorer | One automatic check, like an assertion |
+| Judge | The AI grader ([LLM-as-a-judge](https://en.wikipedia.org/wiki/LLM-as-a-Judge)) |
+| Rubric | The grading instructions given to the judge |
+| Hallucination | A model [stating something made up](https://en.wikipedia.org/wiki/Hallucination_(artificial_intelligence)) as fact |
+| Faithfulness | Sticking to the facts supplied, without adding any |
+| Baseline | The version you compare against |
+| Hill climbing | Trying one small change at a time and [keeping what helps](https://en.wikipedia.org/wiki/Hill_climbing) |
+| Held-out set | Questions [kept aside](https://en.wikipedia.org/wiki/Training,_validation,_and_test_data_sets) while tuning, to avoid [overfitting](https://en.wikipedia.org/wiki/Overfitting) |
+| Control, mutant | An answer known to be right or deliberately broken, used to test a check, as in [mutation testing](https://en.wikipedia.org/wiki/Mutation_testing) |
+| 95% CI | [Confidence interval](https://en.wikipedia.org/wiki/Confidence_interval): the range the true score plausibly falls in |
+| McNemar p-value | How likely a before/after difference this large is to be luck ([McNemar's test](https://en.wikipedia.org/wiki/McNemar%27s_test)) |
+| Zero-shot, few-shot | A [prompt](https://en.wikipedia.org/wiki/Prompt_engineering) without, or with, worked examples |
+| FEN, UCI | Text formats for a chess [position](https://en.wikipedia.org/wiki/Forsyth%E2%80%93Edwards_Notation) and [move](https://en.wikipedia.org/wiki/Universal_Chess_Interface) |

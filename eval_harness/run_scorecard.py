@@ -11,8 +11,8 @@ Usage:
                                                               # scorecard-nl2sql.baseline.{md,json}
 
 Output:
-    eval_harness/scorecard.md  — human-readable scorecard
-    eval_harness/scorecard.json — machine-readable results
+    eval_harness/scorecard-<skill>.md   — human-readable scorecard
+    eval_harness/scorecard-<skill>.json — machine-readable results
 
 The scorecard is regenerated on every run with real numbers from real
 invocations. No placeholder rows, no fabricated deltas — the hard rule.
@@ -34,23 +34,17 @@ from typing import Callable
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
     from eval_harness import invoke as invoke_mod
-    from eval_harness import rule_scorers
     from eval_harness import chess_scorers
     from eval_harness import nl2sql_scorers
 else:
     from . import invoke as invoke_mod
-    from . import rule_scorers
     from . import chess_scorers
     from . import nl2sql_scorers
 
 _GOLDEN_DIR = Path(__file__).resolve().parent / "golden"
-GOLDEN_PATH = _GOLDEN_DIR / "golden_set.json"
-SCORECARD_MD = Path(__file__).resolve().parent / "scorecard.md"
-SCORECARD_JSON = Path(__file__).resolve().parent / "scorecard.json"
 
-# Default skill id when --skill is not given. Preserved for backward
-# compatibility — the company-research harness runs unchanged with no args.
-DEFAULT_SKILL = "company-role-research"
+# Default skill id when --skill is not given.
+DEFAULT_SKILL = "chess-opening-coach"
 
 
 @dataclass
@@ -68,12 +62,10 @@ class SkillSpec:
     golden_path: Path
     scorecard_md: Path
     scorecard_json: Path
-    # (scorer_callable, case) -> list[ScoreResult]. Mirrors rule_scorers.score_all's shape.
+    # (scorer_callable, case) -> list[ScoreResult].
     scorer: Callable[[str, dict], list]
-    # The claim-like field the scorer reads from each case. company-research uses
-    # expectedClaims; chess uses the whole case (correctAnswer lives on the case).
-    # Kept as a label for the scorecard, not a behavioral branch.
-    # None means the skill has no judge layer: --judge records a skip.
+    # The rubric the judge grades against. None means the skill has no judge
+    # layer: --judge records a skip.
     rubric_path: Path | None = None
     # Derives the payload sent to the skill from a golden case. Default: the
     # case's own `input`. nl2sql renders the database schema here at run time,
@@ -94,17 +86,6 @@ class SkillSpec:
 # Registry of evaluable skills. Adding a skill is: add a SKILL.md, a golden set,
 # a scorer module, and one entry here.
 _SKILL_SPECS: dict[str, SkillSpec] = {
-    "company-role-research": SkillSpec(
-        name="company-role-research",
-        skill_id="company-role-research",
-        golden_path=_GOLDEN_DIR / "golden_set.json",
-        scorecard_md=Path(__file__).resolve().parent / "scorecard.md",
-        scorecard_json=Path(__file__).resolve().parent / "scorecard.json",
-        scorer=lambda output, case: rule_scorers.score_all(
-            output, case["expectedClaims"], case_input=case.get("input", {})
-        ),
-        rubric_path=Path(__file__).resolve().parent / "rubric.md",
-    ),
     "chess-opening-coach": SkillSpec(
         name="chess-opening-coach",
         skill_id="chess-opening-coach",
@@ -133,7 +114,7 @@ _SKILL_SPECS: dict[str, SkillSpec] = {
 
 
 def get_skill_spec(name: str | None) -> SkillSpec:
-    """Resolve a skill name to its spec, defaulting to company-role-research."""
+    """Resolve a skill name to its spec, defaulting to DEFAULT_SKILL."""
     return _SKILL_SPECS[name or DEFAULT_SKILL]
 
 
@@ -161,7 +142,7 @@ class CaseResult:
         return sum(1 for s in self.rule_scores if s["passed"]) / len(self.rule_scores)
 
 
-def load_golden(path: Path = GOLDEN_PATH) -> list[dict]:
+def load_golden(path: Path) -> list[dict]:
     with path.open() as f:
         return json.load(f)
 
@@ -194,11 +175,8 @@ def rescore_judge(results: list[CaseResult], spec: "SkillSpec | None" = None) ->
     """
     spec = spec or get_skill_spec(DEFAULT_SKILL)
     for r in results:
-        # judge() reads case["input"] and case["expectedClaims"] (company) /
-        # case fields (chess). The captured row's `input` + `id` are enough;
-        # expectedClaims isn't used by the judge prompt for chess, and for
-        # company-research the judge reads ground truth from the case dict —
-        # which the stored input doesn't carry. Load the golden case to restore
+        # The judge reads ground truth (e.g. correctAnswer) from the case dict,
+        # which the captured row doesn't carry. Load the golden case to restore
         # it so the judge sees the same ground truth the original run did.
         case = {"id": r.id, "input": r.input}
         golden_case = _find_golden_case(spec.golden_path, r.id)
@@ -311,9 +289,7 @@ def estimate_cost(result: invoke_mod.InvocationResult, pricing: dict) -> float |
 def run_one(case: dict, provider: str | None, mode: str, spec: SkillSpec | None = None) -> CaseResult:
     """Invoke the skill for one case and apply its scorers.
 
-    [spec] selects the skill + scorer; defaults to company-role-research so the
-    pre-existing call sites (and the harness's backward-compat contract) are
-    unchanged.
+    [spec] selects the skill + scorer; defaults to DEFAULT_SKILL.
     """
     spec = spec or get_skill_spec(DEFAULT_SKILL)
     skill_input = spec.build_input(case) if spec.build_input else case["input"]
@@ -362,7 +338,7 @@ def run_all(
     partial scorecard is always on disk if the run is interrupted later.
 
     [spec] selects the skill + scorer + output paths; defaults to
-    company-role-research.
+    DEFAULT_SKILL.
     """
     spec = spec or get_skill_spec(DEFAULT_SKILL)
     results: list[CaseResult] = []
@@ -428,8 +404,8 @@ def _judge_if_available(case_result: CaseResult, case: dict, spec: SkillSpec | N
         return [{"key": "_judge", "passed": False, "reason": "judge deps not installed (pip install -e .[judge])"}]
     try:
         # Pass the evaluated model so the judge can enforce family-exclusion
-        # (a judge never grades its own family), and the skill's rubric so chess
-        # is judged against the chess rubric, not the company-research one.
+        # (a judge never grades its own family), and the skill's rubric so it
+        # is judged against its own criteria.
         verdicts = judge_scorer.judge(
             case_result.output,
             case,

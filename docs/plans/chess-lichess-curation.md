@@ -1,8 +1,10 @@
 # Plan: Canonical Chess Golden Set — Lichess → Stockfish Curation Pipeline
 
+> Unfamiliar terms are explained in the [glossary](../../eval_harness/README.md#glossary).
+
 Suggested location: `docs/plans/chess-lichess-curation.md` inside the ferryman
 repo. Status: **not started** — this is the documented follow-on to the
-ChessQA bootstrap set (see `eval_harness/README.md` → "chess-opening-coach").
+ChessQA bootstrap set (see `eval_harness/README.md` → "Chess coach").
 
 ## Why this exists
 
@@ -25,8 +27,6 @@ under the same `--skill chess-opening-coach` entry, clearly labeled by
 provenance. Nothing about the bootstrap path is removed.
 
 ## Hard rules
-
-(Inherited from `docs/plans/eval-harness.md`, restated because they bind here too.)
 
 - **The golden set is human-authored and human-reviewed.** The pipeline may
   sample and label automatically, but a person signs off on the frozen set

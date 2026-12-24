@@ -38,7 +38,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from eval_harness.chess_scorers import _check_faithfulness, score_forbidden_phrases
-from eval_harness.rule_scorers import ScoreResult
+from eval_harness.score_result import ScoreResult
 
 
 # Matches <think>...</think> blocks (case-insensitive, DOTALL so newlines match).

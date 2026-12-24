@@ -21,7 +21,7 @@ from eval_harness.run_scorecard import CaseResult
 def _stub_result(case_id: str, provider: str) -> CaseResult:
     return CaseResult(
         id=case_id,
-        input={"company": "X", "role": "Y"},
+        input={"fen": "X", "question": "Y"},
         provider=provider,
         model="stub",
         output="stub output",
@@ -148,11 +148,11 @@ def test_estimate_cost_real_tokens_override_chars_even_if_both_set():
 # --- multi-skill harness (--skill / SkillSpec) -----------------------------
 
 
-def test_get_skill_spec_default_is_company_research():
-    """No skill name resolves to company-role-research (backward compat)."""
+def test_get_skill_spec_default_is_chess():
+    """No skill name resolves to chess-opening-coach."""
     spec = run_scorecard.get_skill_spec(None)
-    assert spec.name == "company-role-research"
-    assert spec.skill_id == "company-role-research"
+    assert spec.name == "chess-opening-coach"
+    assert spec.skill_id == "chess-opening-coach"
 
 
 def test_get_skill_spec_chess_resolves_separate_outputs():

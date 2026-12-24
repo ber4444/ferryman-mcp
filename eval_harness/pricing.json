@@ -1,5 +1,5 @@
 {
-  "_comment": "Recorded per-token pricing for providers the harness can score cost against. Per the z.ai/GLM addendum hard rule #1, every entry cites a sourceUrl and dateChecked — do not hardcode a price from memory, re-verify against the live docs before trusting it.",
+  "_comment": "Recorded per-token pricing for providers the harness can score cost against. Every entry cites a sourceUrl and dateChecked — do not hardcode a price from memory, re-verify against the live docs before trusting it.",
   "providers": {
     "zai-glm": {
       "model": "glm-5-turbo",

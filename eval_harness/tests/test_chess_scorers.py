@@ -1,6 +1,6 @@
 """
 Hermetic tests for chess_scorers.py — the objective exact-match floor for the
-chess-opening-coach skill. No network, no API keys. Mirrors test_rule_scorers.py
+chess-opening-coach skill. No network, no API keys. Mirrors test_nl2sql_scorers.py
 style: each scorer's pass/fail + reason is checked directly.
 """
 from __future__ import annotations
