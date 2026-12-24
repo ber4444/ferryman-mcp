@@ -33,6 +33,9 @@ DEFAULT_BINARY = os.environ.get("FERRY_BINARY", "ferry")
 # the server's auth gate without any extra wiring. None only works if the server
 # was started without auth — which current `ferry serve` refuses to do.
 DEFAULT_HTTP_TOKEN = os.environ.get("FERRY_HTTP_TOKEN")
+# Longer than ferry's own 300s limit on one provider request, so a slow reply is
+# not killed from outside while the model is still writing it.
+TIMEOUT_SECONDS = 360
 
 
 @dataclass
@@ -158,7 +161,7 @@ def _invoke_http(
         method="POST",
     )
     try:
-        with urllib.request.urlopen(req, timeout=120) as resp:
+        with urllib.request.urlopen(req, timeout=TIMEOUT_SECONDS) as resp:
             body = json.loads(resp.read().decode())
     except urllib.error.HTTPError as e:
         # A 401 here means the token we sent was wrong (not that the server is
@@ -201,7 +204,7 @@ def _invoke_subprocess(
     if provider:
         cmd += ["--provider", provider]
     try:
-        completed = subprocess.run(cmd, capture_output=True, text=True, timeout=120)
+        completed = subprocess.run(cmd, capture_output=True, text=True, timeout=TIMEOUT_SECONDS)
     except subprocess.TimeoutExpired:
         # A hung ferry process used to crash the whole eval batch. Record it
         # as a per-case error so the runner's loop continues to the next case.
@@ -209,7 +212,7 @@ def _invoke_subprocess(
             output="",
             provider=provider or "unknown",
             model="unknown",
-            error=f"ferry subprocess timed out after 120s (cmd: {' '.join(cmd)})",
+            error=f"ferry subprocess timed out after {TIMEOUT_SECONDS}s (cmd: {' '.join(cmd)})",
         )
     if completed.returncode != 0:
         return InvocationResult(

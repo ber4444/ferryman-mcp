@@ -1,0 +1,3702 @@
+[
+  {
+    "id": "spider_dev_0046",
+    "input": {
+      "question": "How many pets have a greater weight than 10?",
+      "db_id": "pets_1"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To determine how many pets have a weight greater than 10, I will count the number of rows in the `pets` table where the `weight` column exceeds 10.\n\n```sql\nSELECT count(*) FROM pets WHERE weight > 10;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 944,
+    "estimated_cost_usd": 0.000309,
+    "meta": {
+      "hardness": "easy",
+      "split": "hillclimb",
+      "db_id": "pets_1",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0056",
+    "input": {
+      "question": "How many different types of pet are there?",
+      "db_id": "pets_1"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "I will count the unique values in the `PetType` column from the `pets` table to determine the number of different types of pets.\n\n```sql\nSELECT count(DISTINCT PetType) FROM pets;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 798,
+    "estimated_cost_usd": 0.000293,
+    "meta": {
+      "hardness": "easy",
+      "split": "hillclimb",
+      "db_id": "pets_1",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0117",
+    "input": {
+      "question": "What is the average miles per gallon(mpg) of the cars with 4 cylinders?",
+      "db_id": "car_1"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To calculate the average miles per gallon (MPG) for cars with 4 cylinders, I will filter the `CARS_DATA` table for rows where the `Cylinders` column equals 4 and then compute the average of the `MPG` column. Since `MPG` is stored as text, it will be implicitly cast to numeric values by the `AVG` function.\n\n```sql\nSELECT AVG(MPG) FROM CARS_DATA WHERE Cylinders = 4;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1054,
+    "estimated_cost_usd": 0.000474,
+    "meta": {
+      "hardness": "easy",
+      "split": "hillclimb",
+      "db_id": "car_1",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0118",
+    "input": {
+      "question": "What is the average miles per gallon of all the cards with 4 cylinders?",
+      "db_id": "car_1"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "I will calculate the average of the `MPG` column from the `CARS_DATA` table, filtering the results where the `Cylinders` column equals 4.\n\n```sql\nSELECT avg(MPG) FROM CARS_DATA WHERE Cylinders = 4;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 810,
+    "estimated_cost_usd": 0.000409,
+    "meta": {
+      "hardness": "easy",
+      "split": "hillclimb",
+      "db_id": "car_1",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0144",
+    "input": {
+      "question": "What is the number of cars with more than 4 cylinders?",
+      "db_id": "car_1"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To determine the number of cars with more than 4 cylinders, I will count the rows in the `CARS_DATA` table where the `Cylinders` column is greater than 4.\n\n```sql\nSELECT count(*) FROM CARS_DATA WHERE Cylinders > 4\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 810,
+    "estimated_cost_usd": 0.000408,
+    "meta": {
+      "hardness": "easy",
+      "split": "hillclimb",
+      "db_id": "car_1",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0381",
+    "input": {
+      "question": "How many teachers are there?",
+      "db_id": "course_teach"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To determine the total number of teachers, I will count the number of rows in the `teacher` table.\n\n```sql\nSELECT count(*) FROM teacher;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 752,
+    "estimated_cost_usd": 0.000245,
+    "meta": {
+      "hardness": "easy",
+      "split": "hillclimb",
+      "db_id": "course_teach",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0384",
+    "input": {
+      "question": "What are the names of the teachers ordered by ascending age?",
+      "db_id": "course_teach"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "I will query the `teacher` table to retrieve the `Name` column and order the results by the `Age` column in ascending order.\n\n```sql\nSELECT Name FROM teacher ORDER BY Age ASC;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (7 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 797,
+    "estimated_cost_usd": 0.000262,
+    "meta": {
+      "hardness": "easy",
+      "split": "hillclimb",
+      "db_id": "course_teach",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0388",
+    "input": {
+      "question": "What are the names of the teachers whose hometown is not `` Little Lever Urban District '' ?",
+      "db_id": "course_teach"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "I will query the `teacher` table to select the `Name` column, filtering for rows where the `Hometown` is not equal to 'Little Lever Urban District'.\n\n```sql\nSELECT Name FROM teacher WHERE Hometown != 'Little Lever Urban District'\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": false,
+        "reason": "result differs from gold \u2014 6 rows vs gold 7"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 842,
+    "estimated_cost_usd": 0.000278,
+    "meta": {
+      "hardness": "easy",
+      "split": "hillclimb",
+      "db_id": "course_teach",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0411",
+    "input": {
+      "question": "How many visitors below age 30 are there?",
+      "db_id": "museum_visit"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To count the number of visitors below age 30, we query the `visitor` table and filter the `Age` column using the `WHERE` clause.\n\n```sql\nSELECT count(*) FROM visitor WHERE Age < 30;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 772,
+    "estimated_cost_usd": 0.000293,
+    "meta": {
+      "hardness": "easy",
+      "split": "hillclimb",
+      "db_id": "museum_visit",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0413",
+    "input": {
+      "question": "What is the average age of the visitors whose membership level is not higher than 4?",
+      "db_id": "museum_visit"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To find the average age, I will join the `visitor` table and filter the `Level_of_membership` column using a condition that it must be less than or equal to 4. Then, I will apply the `AVG()` aggregate function to the `Age` column.\n\n```sql\nSELECT AVG(Age) FROM visitor WHERE Level_of_membership <= 4;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 716,
+    "estimated_cost_usd": 0.00034,
+    "meta": {
+      "hardness": "easy",
+      "split": "hillclimb",
+      "db_id": "museum_visit",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0416",
+    "input": {
+      "question": "Find the average number of staff working for the museums that were open before 2009.",
+      "db_id": "museum_visit"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To find the average number of staff, I filtered the `museum` table for rows where `Open_Year` is less than 2009 and calculated the average of the `Num_of_Staff` column.\n\n```sql\nSELECT AVG(Num_of_Staff) FROM museum WHERE Open_Year < 2009;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 848,
+    "estimated_cost_usd": 0.00033,
+    "meta": {
+      "hardness": "easy",
+      "split": "hillclimb",
+      "db_id": "museum_visit",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0491",
+    "input": {
+      "question": "How many ships ended up being 'Captured'?",
+      "db_id": "battle_death"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To find the number of ships that were captured, I will count the rows in the `ship` table where the `disposition_of_ship` column is equal to 'Captured'.\n\n```sql\nSELECT count(*) FROM ship WHERE disposition_of_ship = 'Captured';\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 661,
+    "estimated_cost_usd": 0.000324,
+    "meta": {
+      "hardness": "easy",
+      "split": "hillclimb",
+      "db_id": "battle_death",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0495",
+    "input": {
+      "question": "What is the average number of injuries caused each time?",
+      "db_id": "battle_death"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "I will calculate the average of the `injured` column from the `death` table to find the average number of injuries per recorded event.\n\n```sql\nSELECT AVG(injured) FROM death\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 825,
+    "estimated_cost_usd": 0.000298,
+    "meta": {
+      "hardness": "easy",
+      "split": "hillclimb",
+      "db_id": "battle_death",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0502",
+    "input": {
+      "question": "How many different results are there for the battles?",
+      "db_id": "battle_death"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To find the number of different results for the battles, I will use the `count` function combined with `distinct` on the `result` column from the `battle` table.\n\n```sql\nSELECT count(DISTINCT result) FROM battle;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 825,
+    "estimated_cost_usd": 0.000316,
+    "meta": {
+      "hardness": "easy",
+      "split": "hillclimb",
+      "db_id": "battle_death",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0511",
+    "input": {
+      "question": "How is the math course described?",
+      "db_id": "student_transcripts_tracking"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To answer this question, I will query the `Courses` table to retrieve the `course_description` for the course where the `course_name` is 'math'.\n\n```sql\nSELECT\n  course_description\nFROM Courses\nWHERE\n  course_name = 'math';\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 789,
+    "estimated_cost_usd": 0.00081,
+    "meta": {
+      "hardness": "easy",
+      "split": "hillclimb",
+      "db_id": "student_transcripts_tracking",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0568",
+    "input": {
+      "question": "How many transcripts are listed?",
+      "db_id": "student_transcripts_tracking"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To determine the total number of transcripts listed, we count the number of rows in the `Transcripts` table.\n\n```sql\nSELECT count(*) FROM Transcripts;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 840,
+    "estimated_cost_usd": 0.000772,
+    "meta": {
+      "hardness": "easy",
+      "split": "hillclimb",
+      "db_id": "student_transcripts_tracking",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0687",
+    "input": {
+      "question": "How many states are there?",
+      "db_id": "voter_1"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To determine the number of states, I will count the distinct state abbreviations present in the `area_code_state` table.\n\n```sql\nSELECT count(DISTINCT state) FROM area_code_state;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 660,
+    "estimated_cost_usd": 0.000282,
+    "meta": {
+      "hardness": "easy",
+      "split": "hillclimb",
+      "db_id": "voter_1",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0691",
+    "input": {
+      "question": "What is last date created of votes from the state 'CA'?",
+      "db_id": "voter_1"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To find the latest date for votes from the state 'CA', I filter the `votes` table by the `state` column and select the maximum value from the `created` column.\n\n```sql\nSELECT MAX(created) FROM votes WHERE state = 'CA';\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1031,
+    "estimated_cost_usd": 0.0003,
+    "meta": {
+      "hardness": "easy",
+      "split": "hillclimb",
+      "db_id": "voter_1",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0834",
+    "input": {
+      "question": "How many different nationalities do conductors have?",
+      "db_id": "orchestra"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To find the number of different nationalities among conductors, I will use the `COUNT` function with `DISTINCT` on the `Nationality` column from the `conductor` table.\n\n```sql\nSELECT count(DISTINCT Nationality) FROM conductor;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 743,
+    "estimated_cost_usd": 0.00038,
+    "meta": {
+      "hardness": "easy",
+      "split": "hillclimb",
+      "db_id": "orchestra",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0835",
+    "input": {
+      "question": "Count the number of different nationalities of conductors.",
+      "db_id": "orchestra"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To count the number of different nationalities of conductors, I will use the `COUNT(DISTINCT ...)` aggregate function on the `Nationality` column from the `conductor` table.\n\n```sql\nSELECT count(DISTINCT Nationality) FROM conductor;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 861,
+    "estimated_cost_usd": 0.00038,
+    "meta": {
+      "hardness": "easy",
+      "split": "hillclimb",
+      "db_id": "orchestra",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0869",
+    "input": {
+      "question": "Return the grade for the high schooler named Kyle.",
+      "db_id": "network_1"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To find the grade of the high schooler named Kyle, I query the `grade` column from the `Highschooler` table where the `name` column matches 'Kyle'.\n\n```sql\nSELECT grade FROM Highschooler WHERE name = 'Kyle';\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 645,
+    "estimated_cost_usd": 0.000281,
+    "meta": {
+      "hardness": "easy",
+      "split": "hillclimb",
+      "db_id": "network_1",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0873",
+    "input": {
+      "question": "What is Kyle's id?",
+      "db_id": "network_1"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To find Kyle's ID, I will query the `Highschooler` table for the entry where the `name` column matches 'Kyle'.\n\n```sql\nSELECT ID FROM Highschooler WHERE name = 'Kyle';\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 666,
+    "estimated_cost_usd": 0.00027,
+    "meta": {
+      "hardness": "easy",
+      "split": "hillclimb",
+      "db_id": "network_1",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0967",
+    "input": {
+      "question": "Count the number of dogs that went through a treatment.",
+      "db_id": "dog_kennels"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To count the number of dogs that have received at least one treatment, we select the count of distinct `dog_id` values from the `Treatments` table.\n\n```sql\nSELECT count(DISTINCT dog_id) FROM Treatments;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 723,
+    "estimated_cost_usd": 0.000769,
+    "meta": {
+      "hardness": "easy",
+      "split": "hillclimb",
+      "db_id": "dog_kennels",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0969",
+    "input": {
+      "question": "Find the number of professionals who have ever treated dogs.",
+      "db_id": "dog_kennels"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To find the number of professionals who have treated dogs, I count the distinct `professional_id` values present in the `Treatments` table.\n\n```sql\nSELECT count(DISTINCT professional_id) FROM Treatments;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 635,
+    "estimated_cost_usd": 0.000763,
+    "meta": {
+      "hardness": "easy",
+      "split": "hillclimb",
+      "db_id": "dog_kennels",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0992",
+    "input": {
+      "question": "How much does the most expensive charge type costs?",
+      "db_id": "dog_kennels"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To find the cost of the most expensive charge type, we query the `charge_amount` column from the `Charges` table and return the maximum value.\n\n```sql\nSELECT MAX(charge_amount) FROM Charges;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 849,
+    "estimated_cost_usd": 0.000763,
+    "meta": {
+      "hardness": "easy",
+      "split": "hillclimb",
+      "db_id": "dog_kennels",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0072",
+    "input": {
+      "question": "What is the average and maximum age for each pet type?",
+      "db_id": "pets_1"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To find the average and maximum age for each pet type, I will group the records in the `pets` table by the `PetType` column and apply the `AVG` and `MAX` aggregate functions to the `pet_age` column.\n\n```sql\nSELECT PetType, AVG(pet_age), MAX(pet_age) FROM pets GROUP BY PetType;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (2 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 891,
+    "estimated_cost_usd": 0.000345,
+    "meta": {
+      "hardness": "medium",
+      "split": "hillclimb",
+      "db_id": "pets_1",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0076",
+    "input": {
+      "question": "What are the different first names and ages of the students who do have pets?",
+      "db_id": "pets_1"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To retrieve the first names and ages of students who have pets, I perform a `JOIN` between the `student` table and the `has_pet` table using the `StuID` column. I use the `DISTINCT` keyword to ensure only unique combinations of first names and ages are returned.\n\n```sql\nSELECT DISTINCT T1.Fname, T1.Age \nFROM student AS T1 \nJOIN has_pet AS T2 ON T1.StuID = T2.StuID;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (3 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 943,
+    "estimated_cost_usd": 0.00039,
+    "meta": {
+      "hardness": "medium",
+      "split": "hillclimb",
+      "db_id": "pets_1",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0110",
+    "input": {
+      "question": "What is the number of car models that are produced by each maker and what is the id and full name of each maker?",
+      "db_id": "car_1"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To retrieve the number of car models per maker, I join the `CAR_MAKERS` table with the `model_list` table on the maker ID. I then group the results by the maker's `Id` and `FullName` to count the associated models.\n\n```sql\nSELECT\n  T1.Id,\n  T1.FullName,\n  count(*)\nFROM CAR_MAKERS AS T1\nJOIN model_list AS T2\n  ON T1.Id = T2.Maker\nGROUP BY\n  T1.Id;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (23 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 924,
+    "estimated_cost_usd": 0.000499,
+    "meta": {
+      "hardness": "medium",
+      "split": "hillclimb",
+      "db_id": "car_1",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0128",
+    "input": {
+      "question": "What is the average weight and year for each year?",
+      "db_id": "car_1"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "I will use the `CARS_DATA` table to group the records by the `Year` column. Then, I will calculate the average of the `Weight` column for each group.\n\n```sql\nSELECT avg(Weight), Year FROM CARS_DATA GROUP BY Year;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (3 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 862,
+    "estimated_cost_usd": 0.000406,
+    "meta": {
+      "hardness": "medium",
+      "split": "hillclimb",
+      "db_id": "car_1",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0161",
+    "input": {
+      "question": "How many countries has more than 2 car makers ?",
+      "db_id": "car_1"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "I will join the `CAR_MAKERS` table with the `COUNTRIES` table to count the number of car makers associated with each country. Then, I will filter for countries with more than 2 makers and count how many such countries exist.\n\n```sql\nSELECT count(*) FROM (SELECT Country FROM CAR_MAKERS GROUP BY Country HAVING count(*) > 2)\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": false,
+        "reason": "result differs from gold \u2014 1 rows vs gold 4"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 808,
+    "estimated_cost_usd": 0.000433,
+    "meta": {
+      "hardness": "medium",
+      "split": "hillclimb",
+      "db_id": "car_1",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0386",
+    "input": {
+      "question": "What is the age and hometown of every teacher?",
+      "db_id": "course_teach"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To get the age and hometown of every teacher, I need to select the `Age` and `Hometown` columns from the `teacher` table.\n\n```sql\nSELECT Age, Hometown FROM teacher;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (7 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 842,
+    "estimated_cost_usd": 0.000261,
+    "meta": {
+      "hardness": "medium",
+      "split": "hillclimb",
+      "db_id": "course_teach",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0389",
+    "input": {
+      "question": "Show the name of teachers aged either 32 or 33?",
+      "db_id": "course_teach"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To retrieve the names of teachers aged 32 or 33, I will query the `teacher` table and filter the `Age` column using the `IN` operator.\n\n```sql\nSELECT Name FROM teacher WHERE Age IN (32, 33);\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (2 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 829,
+    "estimated_cost_usd": 0.000284,
+    "meta": {
+      "hardness": "medium",
+      "split": "hillclimb",
+      "db_id": "course_teach",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0390",
+    "input": {
+      "question": "What are the names of the teachers who are aged either 32 or 33?",
+      "db_id": "course_teach"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To identify the names of the teachers, I will query the `teacher` table and filter the `Age` column for values equal to 32 or 33.\n\n```sql\nSELECT Name FROM teacher WHERE Age = 32 OR Age = 33;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (2 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1343,
+    "estimated_cost_usd": 0.000284,
+    "meta": {
+      "hardness": "medium",
+      "split": "hillclimb",
+      "db_id": "course_teach",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0415",
+    "input": {
+      "question": "Find the id and name of the museum that has the most staff members?",
+      "db_id": "museum_visit"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To find the museum with the most staff members, I will select the `Museum_ID` and `Name` from the `museum` table, ordering the results by `Num_of_Staff` in descending order and limiting the output to the first record.\n\n```sql\nSELECT Museum_ID, Name FROM museum ORDER BY Num_of_Staff DESC LIMIT 1;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 856,
+    "estimated_cost_usd": 0.000336,
+    "meta": {
+      "hardness": "medium",
+      "split": "hillclimb",
+      "db_id": "museum_visit",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0424",
+    "input": {
+      "question": "What are the average and maximum number of tickets bought in all visits?",
+      "db_id": "museum_visit"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To find the average and maximum number of tickets bought, I will perform aggregation functions on the `Num_of_Ticket` column from the `visit` table.\n\n```sql\nSELECT AVG(Num_of_Ticket), MAX(Num_of_Ticket) FROM visit;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1246,
+    "estimated_cost_usd": 0.000306,
+    "meta": {
+      "hardness": "medium",
+      "split": "hillclimb",
+      "db_id": "museum_visit",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0425",
+    "input": {
+      "question": "What is the total ticket expense of the visitors whose membership level is 1?",
+      "db_id": "museum_visit"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To calculate the total ticket expense for visitors with membership level 1, I join the `visit` and `visitor` tables on the visitor ID and sum the `Total_spent` column for rows where `Level_of_membership` equals 1.\n\n```sql\nSELECT SUM(T1.Total_spent) FROM visit AS T1 JOIN visitor AS T2 ON T1.visitor_ID = T2.ID WHERE T2.Level_of_membership = 1\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 828,
+    "estimated_cost_usd": 0.000371,
+    "meta": {
+      "hardness": "medium",
+      "split": "hillclimb",
+      "db_id": "museum_visit",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0492",
+    "input": {
+      "question": "List the name and tonnage ordered by in descending alphaetical order for the names.",
+      "db_id": "battle_death"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To retrieve the names and tonnage of the ships, I will select the `name` and `tonnage` columns from the `ship` table and apply an `ORDER BY` clause to sort the results by `name` in descending order.\n\n```sql\nSELECT name, tonnage FROM ship ORDER BY name DESC;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (7 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 828,
+    "estimated_cost_usd": 0.000337,
+    "meta": {
+      "hardness": "medium",
+      "split": "hillclimb",
+      "db_id": "battle_death",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0497",
+    "input": {
+      "question": "What are the name and results of the battles when the bulgarian commander is not 'Boril'",
+      "db_id": "battle_death"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "I will query the `battle` table to select the `name` and `result` columns, applying a filter to exclude records where the `bulgarian_commander` is 'Boril'.\n\n```sql\nSELECT name, result FROM battle WHERE bulgarian_commander != 'Boril';\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (6 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 861,
+    "estimated_cost_usd": 0.00033,
+    "meta": {
+      "hardness": "medium",
+      "split": "hillclimb",
+      "db_id": "battle_death",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0498",
+    "input": {
+      "question": "What are the different ids and names of the battles that lost any 'Brig' type shipes?",
+      "db_id": "battle_death"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To identify the battles that lost 'Brig' type ships, I will join the `battle` table with the `ship` table using the battle ID. I will filter the results by the `ship_type` column to include only 'Brig' and return the unique IDs and names of the associated battles.\n\n```sql\nSELECT DISTINCT T1.id, T1.name FROM battle AS T1 JOIN ship AS T2 ON T1.id = T2.lost_in_battle WHERE T2.ship_type = 'Brig'\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (5 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1155,
+    "estimated_cost_usd": 0.000409,
+    "meta": {
+      "hardness": "medium",
+      "split": "hillclimb",
+      "db_id": "battle_death",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0553",
+    "input": {
+      "question": "What is the phone number of the man with the first name Timmothy and the last name Ward?",
+      "db_id": "student_transcripts_tracking"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To find the phone number for the specified student, I will query the `students` table, filtering by the `first_name` and `last_name` columns to match \"Timmothy\" and \"Ward\" respectively, and selecting the `cell_mobile_number` column.\n\n```sql\nSELECT\n  cell_mobile_number\nFROM students\nWHERE\n  first_name = 'Timmothy' AND last_name = 'Ward';\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 945,
+    "estimated_cost_usd": 0.000867,
+    "meta": {
+      "hardness": "medium",
+      "split": "hillclimb",
+      "db_id": "student_transcripts_tracking",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0556",
+    "input": {
+      "question": "What is the first, middle, and last name of the first student to register?",
+      "db_id": "student_transcripts_tracking"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To find the first student to register, I will query the `students` table, order the records by the `date_first_registered` column in ascending order, and select the first row.\n\n```sql\nSELECT\n  first_name,\n  middle_name,\n  last_name\nFROM students\nORDER BY\n  date_first_registered ASC\nLIMIT 1;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 832,
+    "estimated_cost_usd": 0.000846,
+    "meta": {
+      "hardness": "medium",
+      "split": "hillclimb",
+      "db_id": "student_transcripts_tracking",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0690",
+    "input": {
+      "question": "What are the maximum and minimum values of area codes?",
+      "db_id": "voter_1"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To find the maximum and minimum area codes, I will use the `MAX()` and `MIN()` aggregate functions on the `area_code` column from the `area_code_state` table.\n\n```sql\nSELECT MAX(area_code), MIN(area_code) FROM area_code_state;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 818,
+    "estimated_cost_usd": 0.000315,
+    "meta": {
+      "hardness": "medium",
+      "split": "hillclimb",
+      "db_id": "voter_1",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0701",
+    "input": {
+      "question": "Return the names of the contestants whose names contain the substring 'Al' .",
+      "db_id": "voter_1"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To retrieve the names of the contestants containing the substring 'Al', I will query the `contestant_name` column from the `contestants` table using the `LIKE` operator with wildcard characters `%`.\n\n```sql\nSELECT contestant_name FROM contestants WHERE contestant_name LIKE '%Al%';\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (4 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 809,
+    "estimated_cost_usd": 0.000308,
+    "meta": {
+      "hardness": "medium",
+      "split": "hillclimb",
+      "db_id": "voter_1",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0850",
+    "input": {
+      "question": "Please show the record formats of orchestras in ascending order of count.",
+      "db_id": "orchestra"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "I will group the records by the `Major_Record_Format` column in the `orchestra` table, count the occurrences of each format, and then sort the results in ascending order by that count.\n\n```sql\nSELECT Major_Record_Format, COUNT(*) FROM orchestra GROUP BY Major_Record_Format ORDER BY COUNT(*) ASC\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": false,
+        "reason": "result differs from gold \u2014 3 rows vs gold 3; 2 columns vs gold 1 (row order checked: gold has ORDER BY)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 895,
+    "estimated_cost_usd": 0.000409,
+    "meta": {
+      "hardness": "medium",
+      "split": "hillclimb",
+      "db_id": "orchestra",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0858",
+    "input": {
+      "question": "Find the number of orchestras whose record format is \"CD\" or \"DVD\".",
+      "db_id": "orchestra"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To count the orchestras with a record format of either \"CD\" or \"DVD\", I will query the `orchestra` table and use a `WHERE` clause with the `IN` operator on the `Major_Record_Format` column.\n\n```sql\nSELECT count(*) FROM orchestra WHERE Major_Record_Format IN ('CD', 'DVD');\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 953,
+    "estimated_cost_usd": 0.000415,
+    "meta": {
+      "hardness": "medium",
+      "split": "hillclimb",
+      "db_id": "orchestra",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0893",
+    "input": {
+      "question": "Count the number of friends Kyle has.",
+      "db_id": "network_1"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To count the number of friends Kyle has, I will join the `Friend` table with the `Highschooler` table to filter by the name 'Kyle' and then count the resulting entries.\n\n```sql\nSELECT\n  count(*)\nFROM Friend AS T1\nJOIN Highschooler AS T2\n  ON T1.student_id = T2.ID\nWHERE\n  T2.name = 'Kyle';\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 932,
+    "estimated_cost_usd": 0.000334,
+    "meta": {
+      "hardness": "medium",
+      "split": "hillclimb",
+      "db_id": "network_1",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0912",
+    "input": {
+      "question": "How many likes does Kyle have?",
+      "db_id": "network_1"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To find how many likes Kyle has, I join the `Likes` table with the `Highschooler` table to filter by the name 'Kyle' and count the number of associated records in the `Likes` table.\n\n```sql\nSELECT count(*) FROM Likes JOIN Highschooler ON Likes.liked_id = Highschooler.ID WHERE Highschooler.name = 'Kyle'\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 905,
+    "estimated_cost_usd": 0.000321,
+    "meta": {
+      "hardness": "medium",
+      "split": "hillclimb",
+      "db_id": "network_1",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0947",
+    "input": {
+      "question": "What are the date and the operating professional's first name of each treatment?",
+      "db_id": "dog_kennels"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To retrieve the date of each treatment and the first name of the professional who performed it, I will join the `Treatments` table with the `professionals` table using the `professional_id` foreign key.\n\n```sql\nSELECT\n  T1.date_of_treatment,\n  T2.first_name\nFROM Treatments AS T1\nJOIN professionals AS T2\n  ON T1.professional_id = T2.professional_id;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (15 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 946,
+    "estimated_cost_usd": 0.000841,
+    "meta": {
+      "hardness": "medium",
+      "split": "hillclimb",
+      "db_id": "dog_kennels",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0965",
+    "input": {
+      "question": "List the arrival date and the departure date for all the dogs.",
+      "db_id": "dog_kennels"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To list the arrival and departure dates for all dogs, we query the `date_arrived` and `date_departed` columns from the `dogs` table.\n\n```sql\nSELECT\n  date_arrived,\n  date_departed\nFROM dogs;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (15 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 902,
+    "estimated_cost_usd": 0.00078,
+    "meta": {
+      "hardness": "medium",
+      "split": "hillclimb",
+      "db_id": "dog_kennels",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0990",
+    "input": {
+      "question": "How much does each charge type costs? List both charge type and amount.",
+      "db_id": "dog_kennels"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To retrieve the list of charge types and their corresponding amounts, I will select the `charge_type` and `charge_amount` columns from the `Charges` table.\n\n```sql\nSELECT\n  charge_type,\n  charge_amount\nFROM Charges;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (3 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 810,
+    "estimated_cost_usd": 0.000778,
+    "meta": {
+      "hardness": "medium",
+      "split": "hillclimb",
+      "db_id": "dog_kennels",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0053",
+    "input": {
+      "question": "Find the number of dog pets that are raised by female students (with sex F).",
+      "db_id": "pets_1"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To find the number of dog pets raised by female students, we join the `has_pet` table with `pets` to filter by `PetType` ('dog') and with `student` to filter by `Sex` ('F'). We then count the resulting records.\n\n```sql\nSELECT\n  count(*)\nFROM has_pet\nJOIN pets\n  ON has_pet.PetID = pets.PetID\nJOIN student\n  ON has_pet.StuID = student.StuID\nWHERE\n  pets.PetType = 'dog' AND student.Sex = 'F';\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1117,
+    "estimated_cost_usd": 0.000416,
+    "meta": {
+      "hardness": "hard",
+      "split": "hillclimb",
+      "db_id": "pets_1",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0063",
+    "input": {
+      "question": "Find the id of students who do not have a cat pet.",
+      "db_id": "pets_1"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To find the students who do not have a cat, I will select all student IDs from the `student` table and exclude those that are associated with a 'cat' pet type in the `has_pet` and `pets` tables using a `NOT IN` subquery.\n\n```sql\nSELECT StuID \nFROM student \nWHERE StuID NOT IN (\n    SELECT T1.StuID \n    FROM has_pet AS T1 \n    JOIN pets AS T2 ON T1.PetID = T2.PetID \n    WHERE T2.PetType = 'cat'\n);\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (33 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1055,
+    "estimated_cost_usd": 0.000422,
+    "meta": {
+      "hardness": "hard",
+      "split": "hillclimb",
+      "db_id": "pets_1",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0084",
+    "input": {
+      "question": "What is the last name of the student who has a cat that is 3 years old?",
+      "db_id": "pets_1"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "I will join the `student`, `has_pet`, and `pets` tables using their respective ID keys. I will then filter the results to include only students who own a 'cat' with an age of 3 and select the `LName` column.\n\n```sql\nSELECT\n  T3.LName\nFROM has_pet AS T1\nJOIN pets AS T2\n  ON T1.PetID = T2.PetID\nJOIN student AS T3\n  ON T1.StuID = T3.StuID\nWHERE\n  T2.PetType = 'cat' AND T2.pet_age = 3;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1047,
+    "estimated_cost_usd": 0.000437,
+    "meta": {
+      "hardness": "hard",
+      "split": "hillclimb",
+      "db_id": "pets_1",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0105",
+    "input": {
+      "question": "How many car makers are there in each continents? List the continent name and the count.",
+      "db_id": "car_1"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To determine the number of car makers per continent, I will join the `CAR_MAKERS` table with the `COUNTRIES` table, and then join that with the `CONTINENTS` table. I will group the results by the `Continent` name and count the unique maker IDs.\n\n```sql\nSELECT\n  T3.Continent,\n  count(*)\nFROM CAR_MAKERS AS T1\nJOIN COUNTRIES AS T2\n  ON T1.Country = T2.CountryId\nJOIN CONTINENTS AS T3\n  ON T2.Continent = T3.ContId\nGROUP BY\n  T3.Continent;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (3 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 756,
+    "estimated_cost_usd": 0.00052,
+    "meta": {
+      "hardness": "hard",
+      "split": "hillclimb",
+      "db_id": "car_1",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0115",
+    "input": {
+      "question": "How many car models are produced in the usa?",
+      "db_id": "car_1"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To find the number of car models produced in the USA, I joined the `model_list` table with `CAR_MAKERS`, `COUNTRIES`, and `CONTINENTS` (though `COUNTRIES` is sufficient). I filtered by the country name 'usa' and counted the distinct models.\n\n```sql\nSELECT count(*) \nFROM model_list AS T1 \nJOIN CAR_MAKERS AS T2 ON T1.Maker = T2.Id \nJOIN COUNTRIES AS T3 ON T2.Country = T3.CountryId \nWHERE T3.CountryName = 'usa';\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1119,
+    "estimated_cost_usd": 0.000508,
+    "meta": {
+      "hardness": "hard",
+      "split": "hillclimb",
+      "db_id": "car_1",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0174",
+    "input": {
+      "question": "What are the names of the countries with no car makers?",
+      "db_id": "car_1"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To find countries with no car makers, I select the `CountryName` from the `COUNTRIES` table where the `CountryId` is not present in the list of `Country` IDs associated with makers in the `CAR_MAKERS` table.\n\n```sql\nSELECT CountryName FROM COUNTRIES WHERE CountryId NOT IN (SELECT Country FROM CAR_MAKERS)\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": false,
+        "reason": "result differs from gold \u2014 0 rows vs gold 7"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 882,
+    "estimated_cost_usd": 0.000432,
+    "meta": {
+      "hardness": "hard",
+      "split": "hillclimb",
+      "db_id": "car_1",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0395",
+    "input": {
+      "question": "List the most common hometown of teachers.",
+      "db_id": "course_teach"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To find the most common hometown, I will group the records in the `teacher` table by the `Hometown` column, count the occurrences of each, and order the results in descending order. Finally, I will limit the output to the first result to get the most frequent one.\n\n```sql\nSELECT Hometown FROM teacher GROUP BY Hometown ORDER BY COUNT(*) DESC LIMIT 1;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 948,
+    "estimated_cost_usd": 0.000315,
+    "meta": {
+      "hardness": "hard",
+      "split": "hillclimb",
+      "db_id": "course_teach",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0403",
+    "input": {
+      "question": "Show the name of the teacher for the math course.",
+      "db_id": "course_teach"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To find the names of the teachers for the \"Math\" course, I join the `teacher` table with the `course_arrange` table and the `course` table, filtering by the course name \"Math\".\n\n```sql\nSELECT T1.Name FROM teacher AS T1 JOIN course_arrange AS T2 ON T1.Teacher_ID = T2.Teacher_ID JOIN course AS T3 ON T2.Course_ID = T3.Course_ID WHERE T3.Course = 'Math'\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (2 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 996,
+    "estimated_cost_usd": 0.000359,
+    "meta": {
+      "hardness": "hard",
+      "split": "hillclimb",
+      "db_id": "course_teach",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0410",
+    "input": {
+      "question": "What are the names of the teachers whose courses have not been arranged?",
+      "db_id": "course_teach"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To identify teachers whose courses have not been arranged, I will select the names from the `teacher` table where their `Teacher_ID` does not appear in the `course_arrange` table.\n\n```sql\nSELECT Name FROM teacher WHERE Teacher_ID NOT IN (SELECT Teacher_ID FROM course_arrange)\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (2 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 851,
+    "estimated_cost_usd": 0.000295,
+    "meta": {
+      "hardness": "hard",
+      "split": "hillclimb",
+      "db_id": "course_teach",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0418",
+    "input": {
+      "question": "find the names of museums which have more staff than the minimum staff number of all museums opened after 2010.",
+      "db_id": "museum_visit"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "I will filter the museums by comparing their `Num_of_Staff` to the result of a subquery that identifies the minimum staff count among museums opened after 2010.\n\n```sql\nSELECT Name \nFROM museum \nWHERE Num_of_Staff > (\n    SELECT MIN(Num_of_Staff) \n    FROM museum \n    WHERE Open_Year > 2010\n);\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (3 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 885,
+    "estimated_cost_usd": 0.000357,
+    "meta": {
+      "hardness": "hard",
+      "split": "hillclimb",
+      "db_id": "museum_visit",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0422",
+    "input": {
+      "question": "What is the name of the museum that had no visitor yet?",
+      "db_id": "museum_visit"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To find the museums without any visitors, I will select the names of museums whose ID is not present in the `visit` table.\n\n```sql\nSELECT Name FROM museum WHERE Museum_ID NOT IN (SELECT Museum_ID FROM visit);\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (4 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 807,
+    "estimated_cost_usd": 0.000294,
+    "meta": {
+      "hardness": "hard",
+      "split": "hillclimb",
+      "db_id": "museum_visit",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0423",
+    "input": {
+      "question": "Find the name and age of the visitor who bought the most tickets at once.",
+      "db_id": "museum_visit"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To find the visitor who bought the most tickets, I join the `visitor` and `visit` tables, order the results by the number of tickets in descending order, and limit the result to the top entry.\n\n```sql\nSELECT\n  T1.Name,\n  T1.Age\nFROM visitor AS T1\nJOIN visit AS T2\n  ON T1.ID = T2.visitor_ID\nORDER BY\n  T2.Num_of_Ticket DESC\nLIMIT 1;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1184,
+    "estimated_cost_usd": 0.00038,
+    "meta": {
+      "hardness": "hard",
+      "split": "hillclimb",
+      "db_id": "museum_visit",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0499",
+    "input": {
+      "question": "What are the ids and names of the battles that led to more than 10 people killed in total.",
+      "db_id": "battle_death"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To identify the battles with more than 10 people killed, we join the `battle`, `ship`, and `death` tables. We group the results by battle ID and name, summing the `killed` column from the `death` table to filter for totals greater than 10.\n\n```sql\nSELECT\n  T1.id,\n  T1.name\nFROM battle AS T1\nJOIN ship AS T2 ON T1.id = T2.lost_in_battle\nJOIN death AS T3 ON T2.id = T3.caused_by_ship_id\nGROUP BY\n  T1.id\nHAVING\n  SUM(T3.killed) > 10;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (3 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1054,
+    "estimated_cost_usd": 0.00047,
+    "meta": {
+      "hardness": "hard",
+      "split": "hillclimb",
+      "db_id": "battle_death",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0535",
+    "input": {
+      "question": "Who is enrolled in a Bachelor degree program? List the first name, middle name, last name.",
+      "db_id": "student_transcripts_tracking"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To identify students enrolled in a Bachelor degree program, I join the `students` table with `Student_Enrolment` and `Degree_Programs`. I filter the results by checking for 'Bachelor' in the `degree_summary_name` column and select the requested name fields.\n\n```sql\nSELECT\n  T1.first_name,\n  T1.middle_name,\n  T1.last_name\nFROM students AS T1\nJOIN Student_Enrolment AS T2\n  ON T1.student_id = T2.student_id\nJOIN Degree_Programs AS T3\n  ON T2.degree_program_id = T3.degree_program_id\nWHERE\n  T3.degree_summary_name = 'Bachelor';\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (8 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1203,
+    "estimated_cost_usd": 0.000972,
+    "meta": {
+      "hardness": "hard",
+      "split": "hillclimb",
+      "db_id": "student_transcripts_tracking",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0544",
+    "input": {
+      "question": "What is the name of the semester with no students enrolled?",
+      "db_id": "student_transcripts_tracking"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To find the name of the semester with no students enrolled, we select the `semester_name` from the `Semesters` table where the `semester_id` does not exist in the `Student_Enrolment` table. This is achieved using a `NOT IN` subquery.\n\n```sql\nSELECT semester_name \nFROM Semesters \nWHERE semester_id NOT IN (SELECT semester_id FROM Student_Enrolment)\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (6 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 751,
+    "estimated_cost_usd": 0.000862,
+    "meta": {
+      "hardness": "hard",
+      "split": "hillclimb",
+      "db_id": "student_transcripts_tracking",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0583",
+    "input": {
+      "question": "Find the first name of the students who permanently live in the country Haiti or have the cell phone number 09700166582 .",
+      "db_id": "student_transcripts_tracking"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To find the first names, we join the `students` table with the `Addresses` table using the `permanent_address_id` foreign key. We then filter for students whose permanent address country is 'Haiti' or whose cell mobile number is '09700166582'.\n\n```sql\nSELECT\n  T1.first_name\nFROM students AS T1\nJOIN Addresses AS T2\n  ON T1.permanent_address_id = T2.address_id\nWHERE\n  T2.country = 'Haiti' OR T1.cell_mobile_number = '09700166582';\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": false,
+        "reason": "result differs from gold \u2014 2+ rows vs gold 1"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1097,
+    "estimated_cost_usd": 0.000943,
+    "meta": {
+      "hardness": "hard",
+      "split": "hillclimb",
+      "db_id": "student_transcripts_tracking",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0852",
+    "input": {
+      "question": "List the record company shared by the most number of orchestras.",
+      "db_id": "orchestra"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To find the record company shared by the most orchestras, I will group the records in the `orchestra` table by the `Record_Company` column, count the occurrences for each, order them in descending order, and select the top record company.\n\n```sql\nSELECT Record_Company\nFROM orchestra\nGROUP BY Record_Company\nORDER BY COUNT(*) DESC\nLIMIT 1;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 963,
+    "estimated_cost_usd": 0.000424,
+    "meta": {
+      "hardness": "hard",
+      "split": "hillclimb",
+      "db_id": "orchestra",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0855",
+    "input": {
+      "question": "What are the orchestras that do not have any performances?",
+      "db_id": "orchestra"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To identify orchestras that do not have any performances, I will select the names of orchestras that are not present in the `performance` table's `Orchestra_ID` column.\n\n```sql\nSELECT Orchestra FROM orchestra WHERE Orchestra_ID NOT IN (SELECT Orchestra_ID FROM performance);\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 651,
+    "estimated_cost_usd": 0.000396,
+    "meta": {
+      "hardness": "hard",
+      "split": "hillclimb",
+      "db_id": "orchestra",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0856",
+    "input": {
+      "question": "Show the record companies shared by orchestras founded before 2003 and after 2003.",
+      "db_id": "orchestra"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To find the shared record companies, I will identify the set of companies from orchestras founded before 2003 and the set of companies from orchestras founded after 2003, then perform an intersection between these two sets.\n\n```sql\nSELECT Record_Company FROM orchestra WHERE Year_of_Founded < 2003\nINTERSECT\nSELECT Record_Company FROM orchestra WHERE Year_of_Founded > 2003\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 867,
+    "estimated_cost_usd": 0.000446,
+    "meta": {
+      "hardness": "hard",
+      "split": "hillclimb",
+      "db_id": "orchestra",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0894",
+    "input": {
+      "question": "Show ids of all students who do not have any friends.",
+      "db_id": "network_1"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To identify students without friends, we select the IDs from the `Highschooler` table that do not appear in the `student_id` column of the `Friend` table. This approach excludes any student who has at least one entry in the friendship table.\n\n```sql\nSELECT ID FROM Highschooler WHERE ID NOT IN (SELECT student_id FROM Friend);\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (2 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1004,
+    "estimated_cost_usd": 0.000315,
+    "meta": {
+      "hardness": "hard",
+      "split": "hillclimb",
+      "db_id": "network_1",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0895",
+    "input": {
+      "question": "What are the ids of high school students who do not have friends?",
+      "db_id": "network_1"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To find students who do not have friends, I will select the IDs from the `Highschooler` table that are not present in the `student_id` column of the `Friend` table.\n\n```sql\nSELECT ID FROM Highschooler WHERE ID NOT IN (SELECT student_id FROM Friend)\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (2 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 833,
+    "estimated_cost_usd": 0.000297,
+    "meta": {
+      "hardness": "hard",
+      "split": "hillclimb",
+      "db_id": "network_1",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0897",
+    "input": {
+      "question": "What are the names of students who have no friends?",
+      "db_id": "network_1"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "I will query the `Highschooler` table to select names that are not present as a `student_id` in the `Friend` table. This identifies students who have no entries in the friendship relationship table.\n\n```sql\nSELECT name FROM Highschooler WHERE ID NOT IN (SELECT student_id FROM Friend)\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (2 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1173,
+    "estimated_cost_usd": 0.000301,
+    "meta": {
+      "hardness": "hard",
+      "split": "hillclimb",
+      "db_id": "network_1",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0920",
+    "input": {
+      "question": "What is the average age of the dogs who have gone through any treatments?",
+      "db_id": "dog_kennels"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To find the average age of dogs that have received treatments, I join the `dogs` table with the `Treatments` table on `dog_id`. By selecting the `AVG(age)` from the distinct dogs found in the `Treatments` table, I ensure each treated dog is only counted once.\n\n```sql\nSELECT\n  AVG(T1.age)\nFROM dogs AS T1\nJOIN Treatments AS T2\n  ON T1.dog_id = T2.dog_id;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": false,
+        "reason": "result differs from gold \u2014 1 rows vs gold 1"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1118,
+    "estimated_cost_usd": 0.000854,
+    "meta": {
+      "hardness": "hard",
+      "split": "hillclimb",
+      "db_id": "dog_kennels",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0921",
+    "input": {
+      "question": "Find the average age of the dogs who went through treatments.",
+      "db_id": "dog_kennels"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To find the average age of dogs that have received treatments, I will join the `dogs` table with the `Treatments` table on `dog_id` and calculate the average of the `age` column for the unique dogs present in the `Treatments` table.\n\n```sql\nSELECT\n  AVG(T1.age)\nFROM dogs AS T1\nJOIN Treatments AS T2\n  ON T1.dog_id = T2.dog_id;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": false,
+        "reason": "result differs from gold \u2014 1 rows vs gold 1"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 860,
+    "estimated_cost_usd": 0.000843,
+    "meta": {
+      "hardness": "hard",
+      "split": "hillclimb",
+      "db_id": "dog_kennels",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0927",
+    "input": {
+      "question": "Find the first names that are used for professionals or owners but are not used as dog names.",
+      "db_id": "dog_kennels"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To find the first names used by professionals or owners that are not used as dog names, we combine the `first_name` columns from the `Owners` and `professionals` tables using `UNION`, and then exclude any names present in the `dogs` table's `name` column using an `EXCEPT` clause.\n\n```sql\nSELECT first_name FROM Owners\nUNION\nSELECT first_name FROM professionals\nEXCEPT\nSELECT name FROM dogs;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (30 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1302,
+    "estimated_cost_usd": 0.00084,
+    "meta": {
+      "hardness": "hard",
+      "split": "hillclimb",
+      "db_id": "dog_kennels",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0061",
+    "input": {
+      "question": "Find the major and age of students who do not have a cat pet.",
+      "db_id": "pets_1"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To find the major and age of students without a cat, we select the relevant columns from the `student` table and use a `NOT EXISTS` clause to exclude students associated with a `pet` record where the `PetType` is 'cat'.\n\n```sql\nSELECT Major, Age \nFROM student \nWHERE NOT EXISTS (\n    SELECT 1 \n    FROM has_pet \n    JOIN pets ON has_pet.PetID = pets.PetID \n    WHERE has_pet.StuID = student.StuID AND pets.PetType = 'cat'\n);\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (33 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1039,
+    "estimated_cost_usd": 0.000415,
+    "meta": {
+      "hardness": "extra",
+      "split": "hillclimb",
+      "db_id": "pets_1",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0062",
+    "input": {
+      "question": "What major is every student who does not own a cat as a pet, and also how old are they?",
+      "db_id": "pets_1"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "I will identify students who do not own a cat by excluding those found in the `has_pet` table linked to a 'cat' entry in the `pets` table. Then, I will select the `Major` and `Age` for these students from the `student` table.\n\n```sql\nSELECT\n  Major,\n  Age\nFROM student\nWHERE\n  StuID NOT IN (\n    SELECT\n      T1.StuID\n    FROM has_pet AS T1\n    JOIN pets AS T2\n      ON T1.PetID = T2.PetID\n    WHERE\n      T2.PetType = 'cat'\n  );\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (33 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1165,
+    "estimated_cost_usd": 0.000441,
+    "meta": {
+      "hardness": "extra",
+      "split": "hillclimb",
+      "db_id": "pets_1",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0085",
+    "input": {
+      "question": "Find the average age of students who do not have any pet .",
+      "db_id": "pets_1"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To find the average age of students without pets, I will filter the `student` table to include only those whose `StuID` does not appear in the `has_pet` table and then calculate the average of the `Age` column.\n\n```sql\nSELECT avg(Age) FROM student WHERE StuID NOT IN (SELECT StuID FROM has_pet)\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 923,
+    "estimated_cost_usd": 0.000341,
+    "meta": {
+      "hardness": "extra",
+      "split": "hillclimb",
+      "db_id": "pets_1",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0166",
+    "input": {
+      "question": "For all of the 4 cylinder cars, which model has the most horsepower?",
+      "db_id": "car_1"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To find the model with the most horsepower among 4-cylinder cars, I will join the `CARS_DATA` and `CAR_NAMES` tables, filter by `Cylinders = 4`, and order the results by `Horsepower` in descending order to select the top model.\n\n```sql\nSELECT T1.Model \nFROM CAR_NAMES AS T1 \nJOIN CARS_DATA AS T2 ON T1.MakeId = T2.Id \nWHERE T2.Cylinders = 4 \nORDER BY T2.Horsepower DESC \nLIMIT 1;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 934,
+    "estimated_cost_usd": 0.000512,
+    "meta": {
+      "hardness": "extra",
+      "split": "hillclimb",
+      "db_id": "car_1",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0172",
+    "input": {
+      "question": "What are the different models wthat are lighter than 3500 but were not built by the Ford Motor Company?",
+      "db_id": "car_1"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To find the models meeting the criteria, I joined the `model_list`, `CAR_MAKERS`, and `CARS_DATA` tables. I filtered for records where the weight is less than 3500 and the maker's full name is not 'Ford Motor Company'.\n\n```sql\nSELECT T1.Model \nFROM model_list AS T1\nJOIN CAR_MAKERS AS T2 ON T1.Maker = T2.Id\nJOIN CARS_DATA AS T3 ON T1.ModelId = T3.Id\nWHERE T3.Weight < 3500 AND T2.FullName <> 'Ford Motor Company';\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": false,
+        "reason": "result differs from gold \u2014 4 rows vs gold 5"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 931,
+    "estimated_cost_usd": 0.000532,
+    "meta": {
+      "hardness": "extra",
+      "split": "hillclimb",
+      "db_id": "car_1",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0176",
+    "input": {
+      "question": "What are the ids and makers of all car makers that produce at least 2 models and make more than 3 cars?",
+      "db_id": "car_1"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To find the car makers that meet both criteria, I join the `CAR_MAKERS` table with the `model_list` table (to count models per maker) and the `CAR_NAMES` table (to count total cars per maker). I then use a `WHERE` clause to filter by the specified counts.\n\n```sql\nSELECT T1.Id, T1.Maker\nFROM CAR_MAKERS AS T1\nJOIN model_list AS T2 ON T1.Id = T2.Maker\nJOIN CAR_NAMES AS T3 ON T1.Id = T3.MakeId\nGROUP BY T1.Id\nHAVING COUNT(DISTINCT T2.ModelId) >= 2 AND COUNT(T3.MakeId) > 3;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": false,
+        "reason": "result differs from gold \u2014 2 rows vs gold 6"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1103,
+    "estimated_cost_usd": 0.000565,
+    "meta": {
+      "hardness": "extra",
+      "split": "hillclimb",
+      "db_id": "car_1",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0420",
+    "input": {
+      "question": "What are the id, name and membership level of visitors who have spent the largest amount of money in total in all museum tickets?",
+      "db_id": "museum_visit"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To find the visitor who spent the most money, I join the `visitor` and `visit` tables, group by the visitor's ID, and sum the `Total_spent` column. I order the results by the sum in descending order and limit the result to the top entry.\n\n```sql\nSELECT\n  T1.ID,\n  T1.Name,\n  T1.Level_of_membership\nFROM visitor AS T1\nJOIN visit AS T2\n  ON T1.ID = T2.visitor_ID\nGROUP BY\n  T1.ID\nORDER BY\n  SUM(T2.Total_spent) DESC\nLIMIT 1;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1424,
+    "estimated_cost_usd": 0.000438,
+    "meta": {
+      "hardness": "extra",
+      "split": "hillclimb",
+      "db_id": "museum_visit",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0421",
+    "input": {
+      "question": "What are the id and name of the museum visited most times?",
+      "db_id": "museum_visit"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To find the museum visited most times, we group the `visit` table by `Museum_ID` to count the occurrences, order by that count in descending order, and limit the result to one. We then join this with the `museum` table to retrieve the `Museum_ID` and `Name`.\n\n```sql\nSELECT\n  T1.Museum_ID,\n  T1.Name\nFROM museum AS T1\nJOIN visit AS T2\n  ON T1.Museum_ID = T2.Museum_ID\nGROUP BY\n  T1.Museum_ID\nORDER BY\n  count(*) DESC\nLIMIT 1;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1009,
+    "estimated_cost_usd": 0.000423,
+    "meta": {
+      "hardness": "extra",
+      "split": "hillclimb",
+      "db_id": "museum_visit",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0427",
+    "input": {
+      "question": "Find the number of visitors who did not visit any museum opened after 2010.",
+      "db_id": "museum_visit"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To find the number of visitors who did not visit any museum opened after 2010, I first identify the set of all unique visitors and subtract those who have visited at least one museum with an `Open_Year` greater than 2010. I use a `NOT IN` clause to filter the visitor IDs based on this condition.\n\n```sql\nSELECT count(*) FROM visitor WHERE ID NOT IN (SELECT T1.visitor_ID FROM visit AS T1 JOIN museum AS T2 ON T1.Museum_ID = T2.Museum_ID WHERE T2.Open_Year > 2010)\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1068,
+    "estimated_cost_usd": 0.000418,
+    "meta": {
+      "hardness": "extra",
+      "split": "hillclimb",
+      "db_id": "museum_visit",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0500",
+    "input": {
+      "question": "What is the ship id and name that caused most total injuries?",
+      "db_id": "battle_death"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To find the ship that caused the most injuries, we join the `ship` table with the `death` table on the ship's ID, sum the `injured` column for each ship, and order the results in descending order, limiting to the top result.\n\n```sql\nSELECT\n  T1.id,\n  T1.name\nFROM ship AS T1\nJOIN death AS T2\n  ON T1.id = T2.caused_by_ship_id\nGROUP BY\n  T1.id\nORDER BY\n  SUM(T2.injured) DESC\nLIMIT 1;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": false,
+        "reason": "result differs from gold \u2014 1 rows vs gold 1 (row order checked: gold has ORDER BY)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1037,
+    "estimated_cost_usd": 0.000433,
+    "meta": {
+      "hardness": "extra",
+      "split": "hillclimb",
+      "db_id": "battle_death",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0504",
+    "input": {
+      "question": "List the name and date the battle that has lost the ship named 'Lettice' and the ship named 'HMS Atalanta'",
+      "db_id": "battle_death"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To retrieve the name and date of the battles, I join the `battle` table with the `ship` table. I filter the results for ships named 'Lettice' or 'HMS Atalanta' and use `GROUP BY` with a `HAVING` clause to ensure the battle is associated with both ships.\n\n```sql\nSELECT T1.name, T1.date \nFROM battle AS T1 \nJOIN ship AS T2 ON T1.id = T2.lost_in_battle \nWHERE T2.name = 'Lettice' OR T2.name = 'HMS Atalanta' \nGROUP BY T1.id \nHAVING COUNT(DISTINCT T2.name) = 2;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1053,
+    "estimated_cost_usd": 0.000474,
+    "meta": {
+      "hardness": "extra",
+      "split": "hillclimb",
+      "db_id": "battle_death",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0505",
+    "input": {
+      "question": "Show names, results and bulgarian commanders of the battles with no ships lost in the 'English Channel'.",
+      "db_id": "battle_death"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To answer the request, I will select the requested columns from the `battle` table and filter for records where the corresponding battle ID does not appear in the `ship` table with the location 'English Channel'.\n\n```sql\nSELECT name, result, bulgarian_commander \nFROM battle \nWHERE id NOT IN (\n    SELECT lost_in_battle \n    FROM ship \n    WHERE location = 'English Channel'\n);\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (3 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 831,
+    "estimated_cost_usd": 0.000378,
+    "meta": {
+      "hardness": "extra",
+      "split": "hillclimb",
+      "db_id": "battle_death",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0530",
+    "input": {
+      "question": "For each semester, what is the name and id of the one with the most students registered?",
+      "db_id": "student_transcripts_tracking"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To find the semester with the most students registered, I count the student entries per semester in the `Student_Enrolment` table and join with the `Semesters` table. I use a `LIMIT 1` with an `ORDER BY` clause to identify the semester with the highest count.\n\n```sql\nSELECT\n  T1.semester_name,\n  T1.semester_id\nFROM Semesters AS T1\nJOIN Student_Enrolment AS T2\n  ON T1.semester_id = T2.semester_id\nGROUP BY\n  T1.semester_id\nORDER BY\n  count(*) DESC\nLIMIT 1;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 927,
+    "estimated_cost_usd": 0.000935,
+    "meta": {
+      "hardness": "extra",
+      "split": "hillclimb",
+      "db_id": "student_transcripts_tracking",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0561",
+    "input": {
+      "question": "Which address holds the most number of students currently? List the address id and all lines.",
+      "db_id": "student_transcripts_tracking"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To find the address with the most students currently living there, we group the `students` table by the `current_address_id` column, count the occurrences, and sort them in descending order to pick the top one. We then join this result with the `Addresses` table to retrieve the specific address lines.\n\n```sql\nSELECT\n  T1.address_id,\n  T1.line_1,\n  T1.line_2,\n  T1.line_3\nFROM Addresses AS T1\nJOIN students AS T2\n  ON T1.address_id = T2.current_address_id\nGROUP BY\n  T1.address_id\nORDER BY\n  COUNT(*) DESC\nLIMIT 1;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": false,
+        "reason": "result differs from gold \u2014 1 rows vs gold 1; 4 columns vs gold 3 (row order checked: gold has ORDER BY)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1076,
+    "estimated_cost_usd": 0.000962,
+    "meta": {
+      "hardness": "extra",
+      "split": "hillclimb",
+      "db_id": "student_transcripts_tracking",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0573",
+    "input": {
+      "question": "Show the date of the transcript which shows the least number of results, also list the id.",
+      "db_id": "student_transcripts_tracking"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To find the transcript with the fewest results, we join `Transcripts` with `Transcript_Contents`, group by `transcript_id`, and order by the count of associated records in ascending order. We then select the `transcript_date` and `transcript_id` of the first entry.\n\n```sql\nSELECT\n  T.transcript_date,\n  T.transcript_id\nFROM Transcripts AS T\nJOIN Transcript_Contents AS TC\n  ON T.transcript_id = TC.transcript_id\nGROUP BY\n  T.transcript_id\nORDER BY\n  count(*) ASC\nLIMIT 1;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1109,
+    "estimated_cost_usd": 0.00092,
+    "meta": {
+      "hardness": "extra",
+      "split": "hillclimb",
+      "db_id": "student_transcripts_tracking",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0695",
+    "input": {
+      "question": "Of all the contestants who got voted, what is the contestant number and name of the contestant who got least votes?",
+      "db_id": "voter_1"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To find the contestant with the fewest votes, I will join the `contestants` and `votes` tables, group by the contestant's ID and name, count the total votes for each, and order the results in ascending order to select the top record.\n\n```sql\nSELECT\n  T1.contestant_number,\n  T1.contestant_name\nFROM contestants AS T1\nJOIN votes AS T2\n  ON T1.contestant_number = T2.contestant_number\nGROUP BY\n  T1.contestant_number\nORDER BY\n  COUNT(*) ASC\nLIMIT 1;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 924,
+    "estimated_cost_usd": 0.000418,
+    "meta": {
+      "hardness": "extra",
+      "split": "hillclimb",
+      "db_id": "voter_1",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0700",
+    "input": {
+      "question": "List the area codes in which voters voted both for the contestant 'Tabatha Gehling' and the contestant 'Kelly Clauss'.",
+      "db_id": "voter_1"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To find the area codes where both contestants received votes, I will join the `votes` table with the `contestants` table, filter for the two specific names, and use the `INTERSECT` operator to identify the area codes (represented by the `state` column in the `votes` table) common to both. Note that the schema identifies the geographic grouping via the `state` column in the `votes` table.\n\n```sql\nSELECT state FROM votes \nJOIN contestants ON votes.contestant_number = contestants.contestant_number \nWHERE contestant_name = 'Tabatha Gehling' \nINTERSECT \nSELECT state FROM votes \nJOIN contestants ON votes.contestant_number = contestants.contestant_number \nWHERE contestant_name = 'Kelly Clauss'\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": false,
+        "reason": "result differs from gold \u2014 1 rows vs gold 14"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1240,
+    "estimated_cost_usd": 0.000473,
+    "meta": {
+      "hardness": "extra",
+      "split": "hillclimb",
+      "db_id": "voter_1",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0844",
+    "input": {
+      "question": "Show the name of the conductor that has conducted the most number of orchestras.",
+      "db_id": "orchestra"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To find the conductor who has conducted the most orchestras, I will join the `conductor` and `orchestra` tables, group by the conductor's name, count the occurrences of `Orchestra_ID`, and order the results in descending order to select the top name.\n\n```sql\nSELECT\n  T1.Name\nFROM conductor AS T1\nJOIN orchestra AS T2\n  ON T1.Conductor_ID = T2.Conductor_ID\nGROUP BY\n  T1.Conductor_ID\nORDER BY\n  count(*) DESC\nLIMIT 1;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 966,
+    "estimated_cost_usd": 0.000491,
+    "meta": {
+      "hardness": "extra",
+      "split": "hillclimb",
+      "db_id": "orchestra",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0845",
+    "input": {
+      "question": "What is the name of the conductor who has conducted the most orchestras?",
+      "db_id": "orchestra"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To find the conductor who has conducted the most orchestras, I will join the `conductor` and `orchestra` tables, group by the conductor's name, and order the results by the count of associated orchestras in descending order. Limiting the result to 1 will retrieve the conductor with the highest count.\n\n```sql\nSELECT\n  T1.Name\nFROM conductor AS T1\nJOIN orchestra AS T2\n  ON T1.Conductor_ID = T2.Conductor_ID\nGROUP BY\n  T1.Conductor_ID\nORDER BY\n  count(*) DESC\nLIMIT 1;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1308,
+    "estimated_cost_usd": 0.0005,
+    "meta": {
+      "hardness": "extra",
+      "split": "hillclimb",
+      "db_id": "orchestra",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0886",
+    "input": {
+      "question": "What is the name of the high schooler who has the greatest number of friends?",
+      "db_id": "network_1"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To find the high schooler with the most friends, I join the `Highschooler` table with the `Friend` table, group by the student's ID and name, and order the results by the count of their friends in descending order. Selecting the top record provides the name of the student with the highest number of friends.\n\n```sql\nSELECT\n  T1.name\nFROM Highschooler AS T1\nJOIN Friend AS T2\n  ON T1.ID = T2.student_id\nGROUP BY\n  T1.ID\nORDER BY\n  count(*) DESC\nLIMIT 1;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1083,
+    "estimated_cost_usd": 0.000397,
+    "meta": {
+      "hardness": "extra",
+      "split": "hillclimb",
+      "db_id": "network_1",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0906",
+    "input": {
+      "question": "What is the name of the high schooler who has the greatest number of likes?",
+      "db_id": "network_1"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To find the high schooler with the greatest number of likes, I will join the `Likes` table with the `Highschooler` table, group the results by the `liked_id`, and order them by the count of likes in descending order. Finally, I will select the name of the top record.\n\n```sql\nSELECT\n  T1.name\nFROM Highschooler AS T1\nJOIN Likes AS T2\n  ON T1.ID = T2.liked_id\nGROUP BY\n  T2.liked_id\nORDER BY\n  count(*) DESC\nLIMIT 1;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": false,
+        "reason": "result differs from gold \u2014 1 rows vs gold 1 (row order checked: gold has ORDER BY)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 905,
+    "estimated_cost_usd": 0.000394,
+    "meta": {
+      "hardness": "extra",
+      "split": "hillclimb",
+      "db_id": "network_1",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0917",
+    "input": {
+      "question": "What is the lowest grade of students who do not have any friends?",
+      "db_id": "network_1"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To find the lowest grade of students without friends, I filter the `Highschooler` table for IDs that do not appear in the `student_id` column of the `Friend` table. I then select the minimum grade from this filtered set.\n\n```sql\nSELECT MIN(grade) FROM Highschooler WHERE ID NOT IN (SELECT student_id FROM Friend)\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 925,
+    "estimated_cost_usd": 0.000316,
+    "meta": {
+      "hardness": "extra",
+      "split": "hillclimb",
+      "db_id": "network_1",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0922",
+    "input": {
+      "question": "Which professionals live in the state of Indiana or have done treatment on more than 2 treatments? List his or her id, last name and cell phone.",
+      "db_id": "dog_kennels"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To identify the requested professionals, I filter the `professionals` table for those residing in the state of 'Indiana' or those associated with more than two records in the `Treatments` table. I use a `LEFT JOIN` on the `Treatments` table and group by the professional's ID to count their treatment entries.\n\n```sql\nSELECT\n  T1.professional_id,\n  T1.last_name,\n  T1.cell_number\nFROM professionals AS T1\nLEFT JOIN Treatments AS T2\n  ON T1.professional_id = T2.professional_id\nWHERE\n  T1.state = 'Indiana'\nGROUP BY\n  T1.professional_id\nHAVING\n  count(*) > 2 OR T1.state = 'Indiana';\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": false,
+        "reason": "result differs from gold \u2014 2 rows vs gold 3"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1166,
+    "estimated_cost_usd": 0.000954,
+    "meta": {
+      "hardness": "extra",
+      "split": "hillclimb",
+      "db_id": "dog_kennels",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0931",
+    "input": {
+      "question": "Return the owner id, first name and last name of the owner who has the most dogs.",
+      "db_id": "dog_kennels"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To identify the owner with the most dogs, I join the `Owners` and `dogs` tables on the `owner_id` column. I group the results by the owner's information, count the number of dogs for each, and order by that count in descending order to retrieve the top record.\n\n```sql\nSELECT\n  T1.owner_id,\n  T1.first_name,\n  T1.last_name\nFROM Owners AS T1\nJOIN dogs AS T2\n  ON T1.owner_id = T2.owner_id\nGROUP BY\n  T1.owner_id\nORDER BY\n  count(*) DESC\nLIMIT 1;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1342,
+    "estimated_cost_usd": 0.000914,
+    "meta": {
+      "hardness": "extra",
+      "split": "hillclimb",
+      "db_id": "dog_kennels",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0937",
+    "input": {
+      "question": "Tell me the owner id and last name of the owner who spent the most on treatments of his or her dogs.",
+      "db_id": "dog_kennels"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To find the owner who spent the most on treatments, we join the `Owners`, `dogs`, and `Treatments` tables. We group the total treatment costs by owner, order the results in descending order, and limit to the top entry to identify the owner ID and last name.\n\n```sql\nSELECT\n  T1.owner_id,\n  T1.last_name\nFROM Owners AS T1\nJOIN dogs AS T2\n  ON T1.owner_id = T2.owner_id\nJOIN Treatments AS T3\n  ON T2.dog_id = T3.dog_id\nGROUP BY\n  T1.owner_id\nORDER BY\n  SUM(T3.cost_of_treatment) DESC\nLIMIT 1;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": false,
+        "reason": "result differs from gold \u2014 1 rows vs gold 1 (row order checked: gold has ORDER BY)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1083,
+    "estimated_cost_usd": 0.000942,
+    "meta": {
+      "hardness": "extra",
+      "split": "hillclimb",
+      "db_id": "dog_kennels",
+      "sampleRows": 3
+    }
+  }
+]

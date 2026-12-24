@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import sys
+import time
 from dataclasses import asdict
 from pathlib import Path
 
@@ -51,20 +52,33 @@ def test_run_all_continues_when_one_case_raises(monkeypatch):
     assert results[0].error is None and results[2].error is None
 
 
+def test_parallel_jobs_keep_case_order_and_isolation(monkeypatch):
+    def run(case, provider, mode, spec=None):
+        time.sleep(0.03 if case["id"] == "c0" else 0)  # first case finishes last
+        if case["id"] == "c2":
+            raise RuntimeError("boom")
+        return _stub_result(case["id"], provider)
+
+    monkeypatch.setattr(run_scorecard, "run_one", run)
+    results = run_scorecard.run_all([{"id": f"c{i}"} for i in range(5)], providers=["gemini"], mode="x", jobs=4)
+    assert [r.id for r in results] == ["c0", "c1", "c2", "c3", "c4"]
+    assert [bool(r.error) for r in results] == [False, False, True, False, False]
+
+
 # --- provider ordering ------------------------------------------------------
 
 
 def test_order_providers_puts_llama_first_gemini_last():
-    """--all-providers should run hf-llama, then zai-glm, then gemini."""
-    providers = run_scorecard.enumerate_providers()  # config order: zai-glm, gemini, hf-llama
+    """--all-providers should run hf-llama, then gemini."""
+    providers = run_scorecard.enumerate_providers()  # config order: gemini, hf-llama
     ordered = run_scorecard.order_providers(providers)
-    assert ordered == ["hf-llama", "zai-glm", "gemini"]
+    assert ordered == ["hf-llama", "gemini"]
 
 
 def test_order_providers_appends_unknowns():
-    ordered = run_scorecard.order_providers(["gemini", "zai-glm", "hf-llama", "newco"])
-    assert ordered[:3] == ["hf-llama", "zai-glm", "gemini"]
-    assert ordered[3] == "newco"  # unknown provider kept, at the end
+    ordered = run_scorecard.order_providers(["gemini", "newco", "hf-llama"])
+    assert ordered[:2] == ["hf-llama", "gemini"]
+    assert ordered[2] == "newco"  # unknown provider kept, at the end
 
 
 # --- incremental writes -----------------------------------------------------
@@ -325,7 +339,7 @@ def test_run_one_sends_built_input_but_records_golden_input(monkeypatch):
     r = run_scorecard.run_one(case, provider=None, mode="subprocess", spec=run_scorecard.get_skill_spec("nl2sql"))
     assert 'CREATE TABLE "pets"' in sent["schema"]
     assert r.input == case["input"]
-    assert r.meta == {"hardness": "easy", "split": "hillclimb", "db_id": "pets_1", "sampleRows": 0}
+    assert r.meta == {"hardness": "easy", "split": "hillclimb", "db_id": "pets_1", "sampleRows": 3}
     assert run_scorecard.headline_passed(r, "executionAccuracy")
 
 
@@ -441,3 +455,12 @@ def test_scorecard_shows_errors_without_breaking_the_table():
     r.error = "a | b\nc"
     md = run_scorecard._render_markdown([r], use_judge=False)
     assert "| c | zai-glm | 0% | a / b c |" in md and "| zai-glm | 1 | 1 | 0% |" in md
+
+
+def test_a_missing_provider_is_an_error_not_an_answer(monkeypatch):
+    """ferry reports a missing key as normal reply text, with model "none"."""
+    reply = invoke_mod.InvocationResult(output="No provider available for skill 'x'.", provider="gemini", model="none")
+    monkeypatch.setattr(invoke_mod, "invoke", lambda *a, **k: reply)
+    case = {"id": "t1", "input": {"fen": "..."}, "correctAnswer": "e2e4", "answerFormat": "uci"}
+    r = run_scorecard.run_one(case, provider="gemini", mode="subprocess")
+    assert r.error.startswith("No provider available") and r.rule_scores == []

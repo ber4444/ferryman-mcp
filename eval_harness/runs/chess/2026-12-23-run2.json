@@ -1,0 +1,2762 @@
+[
+  {
+    "id": "short_tactics_rating_beginner_0081",
+    "input": {
+      "fen": "3r3k/p4Qpp/8/1P2p3/1B6/P2rb1P1/1q5P/5R1K w - - 1 33",
+      "question": "Find the best move for the side to move."
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "In this position, White is to move. The key idea is to utilize the powerful queen on the board and take advantage of the black rook's position on b6. By playing Qh7+, White puts pressure on the black king and prepares to potentially deliver a checkmate or gain material.\n\nThe move Qh7+ is particularly strong because it attacks the black king directly and forces Black to respond to the threat. This move also opens up the possibility of White's rook on h1 joining the attack, which could lead to a decisive advantage.\n\nFINAL ANSWER: Qh7+ is not a valid UCI move as it includes the \"+\" symbol. The correct UCI move is: \nFINAL ANSWER: g7h7",
+    "rule_scores": [
+      {
+        "key": "forbiddenPhrases",
+        "passed": true,
+        "reason": "no forbidden phrases detected"
+      },
+      {
+        "key": "exactMove",
+        "passed": false,
+        "reason": "move 'g7h7' != expected 'f7f8'"
+      },
+      {
+        "key": "reasonFaithfulness",
+        "passed": false,
+        "reason": "omits supplied tag concept(s): check"
+      },
+      {
+        "key": "readability",
+        "passed": false,
+        "reason": "grade 8.9 exceeds 8.0"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 9936,
+    "estimated_cost_usd": 0.000144,
+    "meta": {}
+  },
+  {
+    "id": "short_tactics_rating_beginner_0014",
+    "input": {
+      "fen": "r2r2k1/p2Q1pbp/1p2p1p1/7n/2B5/4B2P/Pq3PP1/2RR2K1 w - - 2 24",
+      "question": "Find the best move for the side to move."
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "The position is complex, with both sides having developed pieces and pawns on the board. The key idea here is to identify the most forcing move that improves White's position. \n\nLooking at the board, we notice that Black's queen is somewhat exposed on the queenside, and White has a strong pair of rooks on the first rank. However, there are no immediately available tactics that would win material or severely weaken Black's position.\n\nOne potential plan for White could be to prepare to push d4, supporting the bishop on c4 and potentially creating space for the rooks to maneuver. Before doing so, it's essential to secure the kingside and possibly connect the rooks or improve the position of the pieces.\n\nGiven these considerations, a reasonable move could be to play a quiet move that supports the potential push of the d-pawn and prepares for the connection of the rooks.\n\nFINAL ANSWER: g1f3",
+    "rule_scores": [
+      {
+        "key": "forbiddenPhrases",
+        "passed": true,
+        "reason": "no forbidden phrases detected"
+      },
+      {
+        "key": "exactMove",
+        "passed": false,
+        "reason": "move 'g1f3' != expected 'd7d8'"
+      },
+      {
+        "key": "reasonFaithfulness",
+        "passed": false,
+        "reason": "omits supplied tag concept(s): capture, check"
+      },
+      {
+        "key": "readability",
+        "passed": false,
+        "reason": "grade 10.8 exceeds 8.0"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 7084,
+    "estimated_cost_usd": 0.000156,
+    "meta": {}
+  },
+  {
+    "id": "short_tactics_rating_beginner_0003",
+    "input": {
+      "fen": "6rk/pn5p/1p1p4/3Pp3/qPP1QpP1/3B1P2/2r5/3K1R2 w - - 0 41",
+      "question": "Find the best move for the side to move."
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To find the best move for the side to move, we need to analyze the given position. The position is quite complex, with pawns on both sides of the board and pieces developed, but not ideally placed for either side. The key idea here is to look for any tactical opportunities or positional improvements that can be made.\n\nGiven the FEN \"6rk/pn5p/1p1p4/3Pp3/qPP1QpP1/3B1P2/2r5/3K1R2 w - - 0 41\", White is to move. The first step is to check for any immediate tactical threats such as checks, captures, or threats that could win material or force mate. In this position, there isn't an obvious tactical blow, so we consider positional improvements.\n\nOne of the main positional considerations is the control of the center, although with the pawns structured as they are, the focus shifts to the pieces' activity and potential pawn breaks to improve mobility. The queen on d4 is somewhat active, but its mobility is limited by the pieces and pawns around it. The bishop on c3 has limited mobility due to its own pawns. \n\nA move that could potentially improve White's position is to play a move that prepares to develop other pieces further or puts more pressure on Black's position. Given the constraints and aiming to simplify the position while gaining a strategic advantage, promoting pawns or preparing to do so becomes a consideration. However, there's no direct way to significantly improve the position with a single move without considering the potential responses from Black.\n\nConsidering these factors and aiming for a move that does not immediately worsen White's position, we look at moves that could potentially activate the rooks or prepare a pawn push. However, specific moves like these are not immediately apparent without deeper analysis into Black's potential responses and counterplay.\n\nGiven the complexity and without a clear tactical advantage to exploit, we must consider moves that could potentially weaken Black's pawn structure or prepare for a potential endgame advantage. \n\nFINAL ANSWER: e4e5",
+    "rule_scores": [
+      {
+        "key": "forbiddenPhrases",
+        "passed": true,
+        "reason": "no forbidden phrases detected"
+      },
+      {
+        "key": "exactMove",
+        "passed": false,
+        "reason": "move 'e4e5' != expected 'e4h7'"
+      },
+      {
+        "key": "reasonFaithfulness",
+        "passed": false,
+        "reason": "asserts unsupported concept(s): check, promotion"
+      },
+      {
+        "key": "readability",
+        "passed": false,
+        "reason": "grade 12.2 exceeds 8.0"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 13636,
+    "estimated_cost_usd": 0.000232,
+    "meta": {}
+  },
+  {
+    "id": "short_tactics_rating_beginner_0094",
+    "input": {
+      "fen": "r3k2r/ppp2ppp/2qpbn2/8/3QP3/N1PBP3/PP4PP/R3K2R w KQkq - 2 12",
+      "question": "Find the best move for the side to move."
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "The position given is a complex one, with both sides having developed some pieces and pawns slightly advanced. The key idea here is to identify any immediate tactics or threats that can be exploited. \n\nNoting the pieces on the board, White has a queen on d5, which is somewhat exposed but also exerts influence over the center. Black has a queen on c7 and a bishop on c6, which are well-supported by pawns and potentially control key central squares.\n\nConsidering the safety of the kings, both sides have their kings castled kingside and are relatively safe for the moment, though White's king position might be slightly more vulnerable due to the slightly more open nature of the kingside pawns.\n\nLooking at central control, both sides have pawns in the center, with White having a pawn on d4, which is currently under attack by Black's bishop and queen. However, considering the move that would most improve White's position or address immediate threats, the strongest move seems to be one that challenges Black's control of the center or improves the development of White's pieces.\n\nGiven the situation, moving the bishop on c1 to a more active square could be beneficial. However, considering tactical possibilities and the current position, the most straightforward strong move for White to play, aiming to challenge Black's setup and potentially create threats against Black's position, would involve the active pieces they already have developed.\n\nThe direct approach to attack or improve White's position involves considering the moves of the queen, the knights, or advancing pawns to challenge Black's structure or pieces directly. Among these, a move that directly addresses the central tension and aims to challenge Black's pieces or prepare for further development seems prudent.\n\nFINAL ANSWER: e2e4",
+    "rule_scores": [
+      {
+        "key": "forbiddenPhrases",
+        "passed": true,
+        "reason": "no forbidden phrases detected"
+      },
+      {
+        "key": "exactMove",
+        "passed": false,
+        "reason": "move 'e2e4' != expected 'd3b5'"
+      },
+      {
+        "key": "reasonFaithfulness",
+        "passed": false,
+        "reason": "asserts unsupported concept(s): castle-kingside, castle-queenside"
+      },
+      {
+        "key": "readability",
+        "passed": false,
+        "reason": "grade 13.2 exceeds 8.0"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 16117,
+    "estimated_cost_usd": 0.000208,
+    "meta": {}
+  },
+  {
+    "id": "short_tactics_rating_beginner_0035",
+    "input": {
+      "fen": "r5k1/1p3qpp/p2p1n2/2pP4/P1P1Q3/4P2P/1P4P1/R4RK1 b - - 0 24",
+      "question": "Find the best move for the side to move."
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "The position given is a FEN string representing a specific chess board setup. To determine the best move for the side to move (Black), we need to analyze the position.\n\nLooking at the FEN string \"r5k1/1p3qpp/p2p1n2/2pP4/P1P1Q3/4P2P/1P4P1/R4RK1 b - - 0 24\", Black is to move. The key elements to consider are:\n\n- Control of the center: Both sides have pawns in the center, but White has a stronger central presence with pawns on d4 and e4.\n- Piece development: Both sides have developed some pieces, but White's queen is more actively placed.\n- King safety: Black's king is not castled, which could be a potential weakness.\n\nConsidering these factors, a good move for Black would be to develop a piece and prepare to castle. However, given the specific question, the most straightforward and strong move seems to be to play a move that challenges White's central control or develops a piece.\n\nA potential move is to play...Qe7 or another move that develops a piece and puts pressure on White's position. However, given the lack of specific tactical threats or opportunities, the best move would focus on development and control of the center.\n\nFINAL ANSWER: d7d5",
+    "rule_scores": [
+      {
+        "key": "forbiddenPhrases",
+        "passed": true,
+        "reason": "no forbidden phrases detected"
+      },
+      {
+        "key": "exactMove",
+        "passed": false,
+        "reason": "move 'd7d5' != expected 'f6e4'"
+      },
+      {
+        "key": "reasonFaithfulness",
+        "passed": false,
+        "reason": "omits supplied tag concept(s): capture, material-swing"
+      },
+      {
+        "key": "readability",
+        "passed": false,
+        "reason": "grade 8.6 exceeds 8.0"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 13962,
+    "estimated_cost_usd": 0.000187,
+    "meta": {}
+  },
+  {
+    "id": "short_tactics_rating_intermediate_0031",
+    "input": {
+      "fen": "r2qkr2/4b1pp/p3Qp2/1p6/3P4/1BP2P2/P5PP/RN3nK1 w q - 1 21",
+      "question": "Find the best move for the side to move."
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "The position given is a chess board with White to move. The key idea here is to identify any immediate tactical threats or opportunities, and then to consider moves that improve White's position.\n\nNotably, Black has a knight on g1, which is an unusual and somewhat awkward position, limiting its mobility. White, on the other hand, has a strong queen on d6, exerting influence over the center and potentially putting pressure on Black's position.\n\nA critical aspect to consider is the pawn structure and any potential for pawn breaks that could open lines for White's pieces or create weaknesses in Black's position. Additionally, the safety of the kings and the potential for attacking or defensive maneuvers should be assessed.\n\nGiven the presence of the queen on d6 and the somewhat exposed position of Black's king, a logical move could involve supporting the queen, preparing to develop other pieces, or directly attacking Black's position.\n\nConsidering these principles, a strong move for White would be to play `f4`, aiming to challenge Black's control of the board, prepare for potential pawn breaks, and increase mobility for White's pieces.\n\nFINAL ANSWER: f4",
+    "rule_scores": [
+      {
+        "key": "forbiddenPhrases",
+        "passed": true,
+        "reason": "no forbidden phrases detected"
+      },
+      {
+        "key": "exactMove",
+        "passed": false,
+        "reason": "move 'f4' != expected 'e6c6'"
+      },
+      {
+        "key": "reasonFaithfulness",
+        "passed": false,
+        "reason": "omits supplied tag concept(s): check"
+      },
+      {
+        "key": "readability",
+        "passed": false,
+        "reason": "grade 12.7 exceeds 8.0"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 9694,
+    "estimated_cost_usd": 0.000169,
+    "meta": {}
+  },
+  {
+    "id": "short_tactics_rating_intermediate_0028",
+    "input": {
+      "fen": "r4r1k/1pp2p1p/p1pb4/3q4/3P2R1/5Q2/PP3PPP/2R3K1 w - - 2 19",
+      "question": "Find the best move for the side to move."
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "The position given is a complex one, with several pieces developed and pawns structured in a way that suggests a dynamic game. The key aspect to consider here is the control of the center and the safety of the kings. \n\nFor White, the best move would involve either developing more pieces, attacking Black's position, or defending against potential threats. Noticing the position of the rooks and queens, there's an opportunity for White to potentially launch a strong attack on Black's position.\n\nConsidering the development and the potential for attack, a strong move would be to use the queen to put pressure on Black's position or to prepare for further development that would increase the attack's potency.\n\nFINAL ANSWER: g4f5",
+    "rule_scores": [
+      {
+        "key": "forbiddenPhrases",
+        "passed": true,
+        "reason": "no forbidden phrases detected"
+      },
+      {
+        "key": "exactMove",
+        "passed": false,
+        "reason": "move 'g4f5' != expected 'f3f6'"
+      },
+      {
+        "key": "reasonFaithfulness",
+        "passed": false,
+        "reason": "omits supplied tag concept(s): checkmate"
+      },
+      {
+        "key": "readability",
+        "passed": false,
+        "reason": "grade 12.6 exceeds 8.0"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 3531,
+    "estimated_cost_usd": 0.000142,
+    "meta": {}
+  },
+  {
+    "id": "short_tactics_rating_intermediate_0017",
+    "input": {
+      "fen": "7k/1pq4p/1p3R2/3pn3/7Q/1P5P/6PK/r4B2 w - - 5 37",
+      "question": "Find the best move for the side to move."
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "In this position, White is to move. The key idea is to utilize the powerful rook on the third rank to attack Black's position. Notably, the rook is already on a strong square, putting pressure on the black pawn on e6 and potentially threatening the knight on e5. However, the best move would be to play a move that directly attacks the black king or gains a significant advantage.\n\nConsidering the position, a strong move would be to play Qh5+, attacking the black king and aiming to expose it further. However, a more tactical approach would be to utilize the rook and queen in conjunction to create a threat that Black cannot easily parry.\n\nThe most direct and strong move in this context, aiming to immediately improve White's position and put pressure on Black, would be to play a move that takes advantage of the current placement of pieces. Given the rook on c3 and the queen on c2, a logical move would be to play c4, supporting the rook and potentially opening lines for the queen to influence the kingside. However, the immediate tactical needs involve using the pieces to threaten the black king directly.\n\nGiven the scenario and aiming for clarity in the move selection, we must identify a move that leverages the current piece placement effectively, particularly focusing on how the rook and queen can work together to create threats against the black position.\n\nThe move should aim to take advantage of Black's somewhat exposed king and the potential to create threats along the ranks and files where White's pieces are already developed.\n\nFINAL ANSWER: h5g6",
+    "rule_scores": [
+      {
+        "key": "forbiddenPhrases",
+        "passed": true,
+        "reason": "no forbidden phrases detected"
+      },
+      {
+        "key": "exactMove",
+        "passed": false,
+        "reason": "move 'h5g6' != expected 'f6f8'"
+      },
+      {
+        "key": "reasonFaithfulness",
+        "passed": false,
+        "reason": "omits supplied tag concept(s): check"
+      },
+      {
+        "key": "readability",
+        "passed": false,
+        "reason": "grade 11.9 exceeds 8.0"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 9894,
+    "estimated_cost_usd": 0.000198,
+    "meta": {}
+  },
+  {
+    "id": "short_tactics_rating_intermediate_0094",
+    "input": {
+      "fen": "4n3/p1b2k2/1p6/2p1pP2/P1P5/4KB2/2PB4/8 w - - 1 41",
+      "question": "Find the best move for the side to move."
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "In the given position, White is to move. The key idea here is to identify any immediate tactical opportunities or positional improvements. \n\nLooking at the board, we notice that White has a bishop on g2 that could potentially be developed further, but there's no immediate threat or gain from moving it. The pawns on the queenside are somewhat advanced, which could become a target for Black's pieces if they get developed properly. However, Black's position seems somewhat cramped, especially with the knight on g6 and the bishop on c6.\n\nA critical aspect to consider is the potential to create threats against Black's position or to improve White's pawn structure. Given the current setup, a promising move could involve advancing pawns to control more central squares or preparing to develop other pieces.\n\nOne move that stands out is to play `h4`, aiming to create the potential for kingside expansion and possibly weakening Black's control over the kingside. This move doesn't directly attack any of Black's pieces but prepares for future development and could potentially open lines for White's pieces.\n\nFINAL ANSWER: h2h4",
+    "rule_scores": [
+      {
+        "key": "forbiddenPhrases",
+        "passed": true,
+        "reason": "no forbidden phrases detected"
+      },
+      {
+        "key": "exactMove",
+        "passed": false,
+        "reason": "move 'h2h4' != expected 'f3h5'"
+      },
+      {
+        "key": "reasonFaithfulness",
+        "passed": false,
+        "reason": "omits supplied tag concept(s): check"
+      },
+      {
+        "key": "readability",
+        "passed": false,
+        "reason": "grade 11.4 exceeds 8.0"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 5610,
+    "estimated_cost_usd": 0.000167,
+    "meta": {}
+  },
+  {
+    "id": "short_tactics_rating_intermediate_0013",
+    "input": {
+      "fen": "R4nk1/2R1Q3/3p1qpb/2pP3p/2P4P/2rB2P1/1r3PK1/4N3 b - - 2 38",
+      "question": "Find the best move for the side to move."
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "The position given is a complex one, with both sides having developed pieces and pawns structured in a way that suggests a dynamic game. The side to move is Black. \n\nLooking at the position, Black's king is somewhat exposed, and there are potential weaknesses on both wings. However, Black also has pieces wellplaced to potentially attack White's position, particularly the rook on c2 and the bishop on g4, which could exert influence on the diagonals and open files.\n\nThe key idea here is to find a move that addresses Black's immediate needs, such as defending the king or improving the placement of pieces for potential counterplay. \n\nGiven these considerations, one of the strongest moves for Black would be to play `f5`, challenging White's central control, preparing to develop other pieces, and potentially creating counterplay on the kingside.\n\nFINAL ANSWER: f7f5",
+    "rule_scores": [
+      {
+        "key": "forbiddenPhrases",
+        "passed": true,
+        "reason": "no forbidden phrases detected"
+      },
+      {
+        "key": "exactMove",
+        "passed": false,
+        "reason": "move 'f7f5' != expected 'f6f2'"
+      },
+      {
+        "key": "reasonFaithfulness",
+        "passed": false,
+        "reason": "omits supplied tag concept(s): capture, check, material-swing"
+      },
+      {
+        "key": "readability",
+        "passed": false,
+        "reason": "grade 12.5 exceeds 8.0"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 6897,
+    "estimated_cost_usd": 0.000154,
+    "meta": {}
+  },
+  {
+    "id": "short_tactics_rating_advanced_0086",
+    "input": {
+      "fen": "2r5/p4rk1/6p1/7p/2q2p2/1R5P/P4bPN/2QR3K w - - 0 29",
+      "question": "Find the best move for the side to move."
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "The position given is a complex one, with both sides having developed pieces and pawns on the board. The side to move is White, as indicated by the \"w\" in the FEN string. \n\nLooking at the board, White has a rook on the queenside and a queen that can potentially put pressure on Black's position. The key idea here is to find a move that improves White's position or puts pressure on Black. \n\nOne of the strongest moves in this position is to play `c2c4`, aiming to challenge Black's control of the center and open lines for White's pieces to use. However, considering the pieces on the board and the potential threats, a more immediate and strategic move would be to play `Qd2`, developing the queen and putting it in a position where it can influence the center and potentially attack Black's king. \n\nAnother strong consideration is the move `Rc1`, connecting the rooks and preparing to potentially put pressure on the c-file, which could be weak for Black. However, given the immediate need to address Black's potential threats and to develop the rest of White's pieces effectively, `Qd2` is a move that prepares to develop other pieces and does not commit to a specific plan too early.\n\nFINAL ANSWER: Qd2",
+    "rule_scores": [
+      {
+        "key": "forbiddenPhrases",
+        "passed": true,
+        "reason": "no forbidden phrases detected"
+      },
+      {
+        "key": "exactMove",
+        "passed": false,
+        "reason": "move 'qd2' != expected 'c1b2'"
+      },
+      {
+        "key": "reasonFaithfulness",
+        "passed": false,
+        "reason": "omits supplied tag concept(s): check"
+      },
+      {
+        "key": "readability",
+        "passed": false,
+        "reason": "grade 11.9 exceeds 8.0"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 7455,
+    "estimated_cost_usd": 0.00018,
+    "meta": {}
+  },
+  {
+    "id": "short_tactics_rating_advanced_0094",
+    "input": {
+      "fen": "2r4k/6Np/8/3PQ3/1P1K4/4pP2/2Rnq1P1/8 b - - 4 50",
+      "question": "Find the best move for the side to move."
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "The position given is a complex endgame with pawns and pieces on both sides. The side to move is Black. The key idea here is to find a move that improves Black's position or creates threats against White.\n\nLooking at the board, we notice that Black's queen is somewhat exposed on g1, and there's a potential discovery attack if White's knight moves. However, the most pressing issue for Black is the safety of the king and the potential to counter-attack against White's position.\n\nConsidering the pawns on the board, especially the one on e5, and the pieces' placement, a good move would be one that either attacks White's structure or prepares to develop the rest of Black's pieces effectively.\n\nOne strong candidate is to move the pawn in front of the king to create space and potentially connect the rooks, but given the immediate threats, it seems more critical to address the piece development and king safety directly.\n\nA tactical move that stands out is using the queen to attack or put pressure on White's position, but given the knight on g6 and the potential for discovery attacks, careful consideration must be taken.\n\nGiven these factors, the best move seems to be f4, pushing the pawn to challenge White's control and potentially open lines for Black's pieces. However, without specific tactical sequences, this move aims to challenge White's pawn structure and prepare for further development.\n\nFINAL ANSWER: f7f4",
+    "rule_scores": [
+      {
+        "key": "forbiddenPhrases",
+        "passed": true,
+        "reason": "no forbidden phrases detected"
+      },
+      {
+        "key": "exactMove",
+        "passed": false,
+        "reason": "move 'f7f4' != expected 'd2b3'"
+      },
+      {
+        "key": "reasonFaithfulness",
+        "passed": false,
+        "reason": "omits supplied tag concept(s): check"
+      },
+      {
+        "key": "readability",
+        "passed": false,
+        "reason": "grade 11.5 exceeds 8.0"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 8222,
+    "estimated_cost_usd": 0.000188,
+    "meta": {}
+  },
+  {
+    "id": "short_tactics_rating_advanced_0069",
+    "input": {
+      "fen": "8/1p6/p2k3p/3Pp1p1/1P2P2r/5K1R/1P4P1/8 b - - 3 41",
+      "question": "Find the best move for the side to move."
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "In this position, Black is to move. The key idea is to take advantage of the pawn on e5, which is under attack by the Black rook. However, the best move is to play...f4, attacking the White king and preparing to potentially create a passed pawn on the kingside.\n\nThis move also has the effect of gaining space and potentially weakening White's pawn structure. Additionally, it puts pressure on the White position and prepares to develop other pieces.\n\nFINAL ANSWER: g6f4",
+    "rule_scores": [
+      {
+        "key": "forbiddenPhrases",
+        "passed": true,
+        "reason": "no forbidden phrases detected"
+      },
+      {
+        "key": "exactMove",
+        "passed": false,
+        "reason": "move 'g6f4' != expected 'g5g4'"
+      },
+      {
+        "key": "reasonFaithfulness",
+        "passed": false,
+        "reason": "omits supplied tag concept(s): check"
+      },
+      {
+        "key": "readability",
+        "passed": true,
+        "reason": "grade 7.2 <= 8.0"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 3295,
+    "estimated_cost_usd": 0.000129,
+    "meta": {}
+  },
+  {
+    "id": "short_tactics_rating_advanced_0011",
+    "input": {
+      "fen": "r4rk1/p3Rp2/4p2Q/4p3/3p2P1/8/q2NnB1P/5R1K b - - 0 24",
+      "question": "Find the best move for the side to move."
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "In the given position, Black is to move. The key idea here is to find a move that improves Black's position, considering the principles of central control, development, king safety, and pawn tension.\n\nLooking at the board, we notice that Black's queen is under attack by the white rook on d7, and there's a potential pin along the d-file. However, the most pressing issue for Black is the precarious position of the knight on g4, which is under attack by the white bishop on c1 and could potentially be trapped.\n\nConsidering these factors, a good move for Black would be to play a move that saves the knight and potentially creates counterplay. One such move is `b5`, attacking the white bishop and preparing to develop other pieces. However, considering the immediate threats and the need to address the knight's position directly, a stronger move would be to play `Ne5`, which not only saves the knight but also brings it to a more active square, exerting influence over the center.\n\nGiven the complexity of the position and the urgent need to address the knight's situation, the focus should be on saving the knight and maintaining flexibility for future moves.\n\nFINAL ANSWER: Ne5",
+    "rule_scores": [
+      {
+        "key": "forbiddenPhrases",
+        "passed": true,
+        "reason": "no forbidden phrases detected"
+      },
+      {
+        "key": "exactMove",
+        "passed": false,
+        "reason": "move 'ne5' != expected 'a2d5'"
+      },
+      {
+        "key": "reasonFaithfulness",
+        "passed": false,
+        "reason": "omits supplied tag concept(s): check"
+      },
+      {
+        "key": "readability",
+        "passed": false,
+        "reason": "grade 11.8 exceeds 8.0"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 8500,
+    "estimated_cost_usd": 0.000174,
+    "meta": {}
+  },
+  {
+    "id": "short_tactics_rating_advanced_0075",
+    "input": {
+      "fen": "2r3k1/1Q3ppp/p2rp3/1p2P3/1P3P2/PB4P1/1BP4q/2KR4 b - - 0 25",
+      "question": "Find the best move for the side to move."
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "The position given is a complex one, with both sides having developed pieces and pawns somewhat unevenly distributed across the board. The key aspect here is Black's queen placement and the potential threats it poses, particularly against White's position.\n\nLooking at the board, Black has a strong initiative and is likely looking to utilize their queen to attack White's king or weaken White's pawn structure. However, the most pressing concern for Black is to address any immediate threats and then find a way to leverage their pieces effectively.\n\nConsidering the pieces on the board and the potential for attacks, one critical move for Black would be to play a move that develops another piece or puts pressure on White's position without overextending. However, given the specific arrangement of pieces, it seems that a tactical move involving the queen or a pawn might be necessary to challenge White's setup directly.\n\nThe move `d7d5` seems plausible as it challenges White's central control and prepares to develop other pieces, potentially putting more pressure on White's position.\n\nFINAL ANSWER: d7d5",
+    "rule_scores": [
+      {
+        "key": "forbiddenPhrases",
+        "passed": true,
+        "reason": "no forbidden phrases detected"
+      },
+      {
+        "key": "exactMove",
+        "passed": false,
+        "reason": "move 'd7d5' != expected 'd6d1'"
+      },
+      {
+        "key": "reasonFaithfulness",
+        "passed": false,
+        "reason": "omits supplied tag concept(s): capture, check, material-swing"
+      },
+      {
+        "key": "readability",
+        "passed": false,
+        "reason": "grade 13.7 exceeds 8.0"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 9213,
+    "estimated_cost_usd": 0.000164,
+    "meta": {}
+  },
+  {
+    "id": "short_tactics_rating_expert_0054",
+    "input": {
+      "fen": "rnQ2bnr/p1p1kppp/2b5/3pP3/8/1P3qP1/P1PP3P/RNB1KB2 w Q - 0 11",
+      "question": "Find the best move for the side to move."
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "The position on the board indicates that White is to move. Looking at the board, we notice that Black's queen is somewhat exposed on q6 and White has a strong queen on c7, which could potentially put pressure on Black's position. \n\nHowever, a key consideration here is the safety of the White king, as the position of the kingside pieces and pawns suggests some vulnerability. A crucial factor is also the control of the center and development of the rest of White's pieces.\n\nConsidering these factors, the strongest move seems to be one that directly challenges Black's control and develops White's pieces further while considering the king's safety.\n\nThe move Qc4 doesn't seem to achieve much as it doesn't directly attack any weakness or develop other pieces. \n\nConsidering the principles of development and king safety, moving the bishop to a more active square could be beneficial, but given the current setup, the most straightforward way to improve White's position is by playing a move that directly addresses the queen's influence and prepares for the rest of the development.\n\nGiven this situation, a reasonable approach is to play a move that prepares to develop other pieces and gets ready to control the center better, considering the pieces already developed.\n\nFINAL ANSWER: g3g4",
+    "rule_scores": [
+      {
+        "key": "forbiddenPhrases",
+        "passed": true,
+        "reason": "no forbidden phrases detected"
+      },
+      {
+        "key": "exactMove",
+        "passed": false,
+        "reason": "move 'g3g4' != expected 'c1a3'"
+      },
+      {
+        "key": "reasonFaithfulness",
+        "passed": false,
+        "reason": "omits supplied tag concept(s): checkmate"
+      },
+      {
+        "key": "readability",
+        "passed": false,
+        "reason": "grade 13.6 exceeds 8.0"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 10694,
+    "estimated_cost_usd": 0.000177,
+    "meta": {}
+  },
+  {
+    "id": "short_tactics_rating_expert_0004",
+    "input": {
+      "fen": "r2kr3/pp3ppp/2P2n2/8/3q2b1/3B2P1/PPP2QKP/RNB4R b - - 4 16",
+      "question": "Find the best move for the side to move."
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "The position given is a complex one, with Black to move. The key idea here is to address the pawn on d5, which is somewhat of a weakness for Black, and to develop pieces to active squares. However, given the current placement of pieces and pawns, a critical factor is the bishop on g4, which is somewhat exposed but also exerts influence.\n\nBlack's queen on d4 is well-placed, controlling the center and exerting pressure. The knight on f6 supports the central pawns and prepares to develop other pieces. Considering the development and the safety of the king, the best move would likely involve either moving a piece to a more active position or addressing the potential weaknesses (like the bishop on g4 or the pawn structure).\n\nGiven these considerations, the move **g7g5** seems plausible as it prepares to develop the kingside pieces further, potentially creates counterplay on the kingside, and doesn't immediately weaken Black's position. However, considering the specifics of the position, including the pressure on the d-file and the somewhat exposed bishop, a move like **h7h5** could also be considered to challenge White's control of the kingside and prepare for potential discoveries or attacks.\n\nBut focusing on development, central control, and not immediately weakening the position, and given the need to support the bishop and control key squares, the most straightforward and strong move that aligns with these principles, taking into account the complexities of the position and aiming for simplicity and strength, is actually **Bg4xf3**, exchanging the bishop for the knight, simplifying the position slightly, and potentially opening lines for the rook on f8 or preparing to develop other pieces. \n\nHowever, upon closer inspection and focusing strictly on the best continuation from the given position, a more direct approach is preferable.\n\nFINAL ANSWER: d7d5",
+    "rule_scores": [
+      {
+        "key": "forbiddenPhrases",
+        "passed": true,
+        "reason": "no forbidden phrases detected"
+      },
+      {
+        "key": "exactMove",
+        "passed": false,
+        "reason": "move 'd7d5' != expected 'g4h3'"
+      },
+      {
+        "key": "reasonFaithfulness",
+        "passed": false,
+        "reason": "omits supplied tag concept(s): check"
+      },
+      {
+        "key": "readability",
+        "passed": false,
+        "reason": "grade 15.8 exceeds 8.0"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 20288,
+    "estimated_cost_usd": 0.000216,
+    "meta": {}
+  },
+  {
+    "id": "short_tactics_rating_expert_0003",
+    "input": {
+      "fen": "8/8/3n3p/3k3P/4BK2/8/8/8 b - - 0 53",
+      "question": "Find the best move for the side to move."
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "The position given is an endgame where Black has a knight and a king, while White has a bishop and a king, with pawns on the board. The key idea here is to try and utilize the pieces to their fullest potential, considering the limited material. For Black, the best move would likely involve the knight, as it is the only piece that can influence the position significantly.\n\nGiven the bishop on b2 and the pawn structure, Black should aim to use their knight to attack the pawn on e4 or prepare to potentially fork the bishop and king if possible. However, the immediate concern is the pawn on e4, which could become a threat if advanced. \n\nConsidering these factors, a reasonable move for Black would be to move the knight to a square where it can exert influence on the central pawns or prepare for potential attacks on White's position.\n\nFINAL ANSWER: d6c4",
+    "rule_scores": [
+      {
+        "key": "forbiddenPhrases",
+        "passed": true,
+        "reason": "no forbidden phrases detected"
+      },
+      {
+        "key": "exactMove",
+        "passed": false,
+        "reason": "move 'd6c4' != expected 'd6e4'"
+      },
+      {
+        "key": "reasonFaithfulness",
+        "passed": false,
+        "reason": "omits supplied tag concept(s): capture, material-swing"
+      },
+      {
+        "key": "readability",
+        "passed": false,
+        "reason": "grade 11.2 exceeds 8.0"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 8018,
+    "estimated_cost_usd": 0.000152,
+    "meta": {}
+  },
+  {
+    "id": "short_tactics_rating_expert_0011",
+    "input": {
+      "fen": "r1b1k3/pp1n4/1q1pp1p1/2p1n1B1/4P3/2bP3Q/PPP2PP1/1R1K2N1 w q - 0 15",
+      "question": "Find the best move for the side to move."
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "The position given is a complex one, with pieces developed on both sides and pawns structured to control key central squares. The side to move is White. \n\nA key observation is the presence of the bishop on g5, which exerts influence over the kingside and potentially puts pressure on Black's position. However, Black's queen on c6 also exerts significant influence over the center and could potentially attack White's position.\n\nOne of the strongest moves for White in this position would be to play a move that increases the mobility of the pieces and prepares for potential attacks on Black's position. Considering the development and the need to potentially challenge Black's control of the center, a strong candidate move is `d4`, aiming to open lines for the pieces and challenge Black's central control.\n\nFINAL ANSWER: d4",
+    "rule_scores": [
+      {
+        "key": "forbiddenPhrases",
+        "passed": true,
+        "reason": "no forbidden phrases detected"
+      },
+      {
+        "key": "exactMove",
+        "passed": false,
+        "reason": "move 'd4' != expected 'h3e6'"
+      },
+      {
+        "key": "reasonFaithfulness",
+        "passed": false,
+        "reason": "omits supplied tag concept(s): capture, check, material-swing"
+      },
+      {
+        "key": "readability",
+        "passed": false,
+        "reason": "grade 11.8 exceeds 8.0"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 5819,
+    "estimated_cost_usd": 0.000149,
+    "meta": {}
+  },
+  {
+    "id": "short_tactics_rating_expert_0027",
+    "input": {
+      "fen": "r5k1/1pp1Q1bp/3p1n2/5p2/3P4/5P2/qBP3PP/2KR3R b - - 0 22",
+      "question": "Find the best move for the side to move."
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "The position is somewhat complex, with both sides having opportunities. Black is to move. A key idea here is to look for forced tactics or moves that improve the position significantly. \n\nNotice that Black's queen on c1 is somewhat awkwardly placed, and White's queen on f3 exerts influence on the kingside. However, Black's position has potential, especially if they can activate their pieces more effectively.\n\nConsidering the given position, one of the most impactful moves for Black would be to play a move that challenges White's control or prepares to develop other pieces.\n\nFINAL ANSWER: h7h5",
+    "rule_scores": [
+      {
+        "key": "forbiddenPhrases",
+        "passed": true,
+        "reason": "no forbidden phrases detected"
+      },
+      {
+        "key": "exactMove",
+        "passed": false,
+        "reason": "move 'h7h5' != expected 'a8e8'"
+      },
+      {
+        "key": "reasonFaithfulness",
+        "passed": true,
+        "reason": "explanation faithful to supplied tags: (none)"
+      },
+      {
+        "key": "readability",
+        "passed": false,
+        "reason": "grade 9.9 exceeds 8.0"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 6333,
+    "estimated_cost_usd": 0.000135,
+    "meta": {}
+  },
+  {
+    "id": "position_judgement_advantage_0029",
+    "input": {
+      "fen": "r2qnrk1/bp1b4/p1ppn2p/2P1ppp1/1PN5/P2P2P1/1B1NPPBP/2RQ1RK1 b - -",
+      "question": "Estimate the Stockfish evaluation (centipawns, White's perspective)."
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To estimate the Stockfish evaluation, let's analyze the position. The current FEN shows a complex position where both sides have developed pieces and pawns are structured in a way that suggests a fairly dynamic game. \n\nKey points to consider:\n- **Central control**: White has a pawn on d4, which is a central square, but Black has pawns that could potentially challenge this control or create counterplay on the queenside.\n- **Development**: Both sides have moved their pieces out, but the development is slightly uneven, with some pieces being more actively placed than others.\n- **King safety**: Neither king has castled, which raises concerns about king safety, especially with open lines and pieces developed toward the center.\n- **Pawn structure**: The pawns are positioned in a way that creates tension in the center and on the queenside, which could lead to pawn breaks or exchanges that alter the evaluation.\n\nGiven these factors, without a specific tactic or overwhelming advantage for either side (like a significant material imbalance or a direct threat), the position seems to be somewhat balanced but with complexities that could favor either side depending on the next moves. However, White has a slight initiative with the pawn on d4 and potentially more mobility for their pieces, which could slightly tip the scales in their favor in terms of long-term strategic play.\n\nFINAL ANSWER: 200",
+    "rule_scores": [
+      {
+        "key": "forbiddenPhrases",
+        "passed": true,
+        "reason": "no forbidden phrases detected"
+      },
+      {
+        "key": "evalBand",
+        "passed": true,
+        "reason": "band 200 matches expected 200"
+      },
+      {
+        "key": "readability",
+        "passed": false,
+        "reason": "grade 14.1 exceeds 8.0"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 19754,
+    "estimated_cost_usd": 0.000184,
+    "meta": {}
+  },
+  {
+    "id": "position_judgement_advantage_0064",
+    "input": {
+      "fen": "6k1/p3q1np/2p1b1p1/2Pp1p2/6Pr/1P1N1PQ1/P3B2P/4R2K b - -",
+      "question": "Estimate the Stockfish evaluation (centipawns, White's perspective)."
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "Given the FEN position \"6k1/p3q1np/2p1b1p1/2Pp1p2/6Pr/1P1N1PQ1/P3B2P/4R2K b - -\", we are tasked with estimating the Stockfish evaluation from White's perspective in centipawns.\n\nLooking at the position, Black is about to promote a pawn to a queen, which would give Black a significant material advantage. White's pieces are somewhat developed but not optimally placed to counter the impending promotion. The presence of Black's queen and the potential for another queen to appear via promotion suggests a strong advantage for Black.\n\nConsidering these factors, the position is clearly in Black's favor due to the material imbalance and the threat of promoting a pawn, which would further increase Black's advantage.\n\nFINAL ANSWER: -400",
+    "rule_scores": [
+      {
+        "key": "forbiddenPhrases",
+        "passed": true,
+        "reason": "no forbidden phrases detected"
+      },
+      {
+        "key": "evalBand",
+        "passed": false,
+        "reason": "band '-400' != expected '200'"
+      },
+      {
+        "key": "readability",
+        "passed": false,
+        "reason": "grade 12.4 exceeds 8.0"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 16345,
+    "estimated_cost_usd": 0.000153,
+    "meta": {}
+  },
+  {
+    "id": "position_judgement_advantage_0077",
+    "input": {
+      "fen": "6r1/3kpn2/p5p1/4p2p/2p1N2P/2K1R3/PPP2PP1/8 b - -",
+      "question": "Estimate the Stockfish evaluation (centipawns, White's perspective)."
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "In this position, Black is to move. To estimate the Stockfish evaluation from White's perspective, we need to assess the positional and material advantages. \n\nBlack has a rook on the seventh rank, which could potentially be strong, but it's currently not attacking any significant targets. White has a knight on d4, which is centrally placed and could influence the board. However, White's king is somewhat exposed and not castled, which might be a concern.\n\nThe pawns on the board are mostly balanced, though White has a slight advantage in pawn structure due to Black's somewhat weakened kingside pawns. The absence of queens reduces the potential for immediate attacks, making the endgame strategy focus more on promoting pawns or using pieces to gain a material advantage.\n\nGiven these factors, the position seems to be slightly in White's favor due to the central knight and the potential to create threats against Black's position. However, the advantage is not overwhelming, and Black's rook on the seventh rank still poses some threats.\n\nFINAL ANSWER: 200",
+    "rule_scores": [
+      {
+        "key": "forbiddenPhrases",
+        "passed": true,
+        "reason": "no forbidden phrases detected"
+      },
+      {
+        "key": "evalBand",
+        "passed": true,
+        "reason": "band 200 matches expected 200"
+      },
+      {
+        "key": "readability",
+        "passed": false,
+        "reason": "grade 10.2 exceeds 8.0"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 13609,
+    "estimated_cost_usd": 0.000164,
+    "meta": {}
+  },
+  {
+    "id": "position_judgement_advantage_0003",
+    "input": {
+      "fen": "2rqr1k1/p1pp1pp1/1p5p/1Q5n/3P4/2N2P1P/P1B2P2/R3R1K1 b - -",
+      "question": "Estimate the Stockfish evaluation (centipawns, White's perspective)."
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "In this position, Black is about to move. To estimate the Stockfish evaluation from White's perspective, we need to assess the position and determine which side has the advantage.\n\nFirst, let's look at material. Both sides have a queen, a rook, a bishop, a knight, and pawns, so material is roughly equal.\n\nNext, consider pawn structure and central control. White has a pawn on d4, controlling a central square, which gives them a slight advantage in mobility and development. However, Black's pawns on d5 and c5 also contest the center and provide a foundation for piece development.\n\nAnother factor is king safety. Both kings appear to be in relatively safe positions, although White's king might be slightly more secure due to the pawn structure in front of it.\n\nConsidering these factors, the position seems to be close to equal, but White might have a very slight advantage due to central control and potential for piece development. Therefore, the estimation from White's perspective would be a small positive value.\n\nFINAL ANSWER: 200",
+    "rule_scores": [
+      {
+        "key": "forbiddenPhrases",
+        "passed": true,
+        "reason": "no forbidden phrases detected"
+      },
+      {
+        "key": "evalBand",
+        "passed": true,
+        "reason": "band 200 matches expected 200"
+      },
+      {
+        "key": "readability",
+        "passed": false,
+        "reason": "grade 8.8 exceeds 8.0"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 16145,
+    "estimated_cost_usd": 0.000165,
+    "meta": {}
+  },
+  {
+    "id": "position_judgement_disadvantage_0071",
+    "input": {
+      "fen": "r1bq1bkr/ppp3pp/2n5/3pp1N1/8/5N2/PPPP1PPP/R1BQK2R w KQ -",
+      "question": "Estimate the Stockfish evaluation (centipawns, White's perspective)."
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "Given the position, we notice that White has a strong knight on e5, which exerts influence over the center and puts pressure on Black's position. Additionally, Black's kingside development is slightly lagging, with the bishop on c8 and the queen on d8 not yet actively participating in the game.\n\nHowever, it's crucial to consider that the position is relatively complex and dynamic, with both sides having potential for development and maneuvering. Black, despite some developmental delays, has a solid pawn structure and potential for counterplay on the queenside.\n\nConsidering these factors, the position seems to be slightly in White's favor due to the active knights and the potential to develop other pieces quickly. But the advantage is not overwhelming, as Black's position is resilient and has opportunities for equalization.\n\nThe assessment is somewhat positive for White but not decisively so, given the early stage of the game and the potential for Black to equalize with proper play.\n\nFINAL ANSWER: 200",
+    "rule_scores": [
+      {
+        "key": "forbiddenPhrases",
+        "passed": true,
+        "reason": "no forbidden phrases detected"
+      },
+      {
+        "key": "evalBand",
+        "passed": false,
+        "reason": "band '200' != expected '-200'"
+      },
+      {
+        "key": "readability",
+        "passed": false,
+        "reason": "grade 13.6 exceeds 8.0"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 12859,
+    "estimated_cost_usd": 0.000159,
+    "meta": {}
+  },
+  {
+    "id": "position_judgement_disadvantage_0025",
+    "input": {
+      "fen": "8/3b1k2/1p2Np2/p2Pp1p1/P3P2P/6P1/5K2/8 b - -",
+      "question": "Estimate the Stockfish evaluation (centipawns, White's perspective)."
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "In this position, Black is to move. The key factors influencing the assessment are the material balance, pawn structure, and piece activity. Black has a bishop, which is somewhat active, but White has a knight that is well-placed and attacking a pawn. The pawns on the queenside are somewhat balanced, but White has a passed pawn on the d-file, which could become a strong asset in the endgame. Additionally, White's king is somewhat safer, being on the kingside and closer to the pawns, which could potentially become a factor if the position opens up.\n\nGiven these considerations, White seems to have a slight advantage due to the passed pawn and better piece placement, which could allow for potential attacks on Black's position.\n\nFINAL ANSWER: 200",
+    "rule_scores": [
+      {
+        "key": "forbiddenPhrases",
+        "passed": true,
+        "reason": "no forbidden phrases detected"
+      },
+      {
+        "key": "evalBand",
+        "passed": false,
+        "reason": "band '200' != expected '-200'"
+      },
+      {
+        "key": "readability",
+        "passed": false,
+        "reason": "grade 10.5 exceeds 8.0"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 5552,
+    "estimated_cost_usd": 0.000146,
+    "meta": {}
+  },
+  {
+    "id": "position_judgement_disadvantage_0091",
+    "input": {
+      "fen": "1r1q1rk1/3bppbp/3p2p1/3Bn3/3NP3/5P2/1PPQ1BPP/1K1R3R b - -",
+      "question": "Estimate the Stockfish evaluation (centipawns, White's perspective)."
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "The position given is a complex one, with pieces developed on both sides and pawns structured in a way that indicates a partially open center. The key factors to consider here are the development of pieces, control of the center, and any immediate tactical threats or advantages.\n\nBlack has a bishop pair, which can be advantageous in open positions, but the current pawn structure doesn't clearly favor open lines for these bishops to exert significant influence. White has a strong pawn in the center (d4) and a potentially powerful bishop on c4, putting pressure on Black's position. Additionally, White's queen and rooks are well-placed for potential attacks on the queenside or for supporting a central push.\n\nConsidering these factors, the position seems to slightly favor White due to central control and the potential for initiating attacks on the queenside or in the center. However, Black's bishops could become strong in an endgame, and the knight on e4 is well-placed. Given these considerations, the position is not drastically imbalanced but leans towards White having a slight advantage.\n\nFINAL ANSWER: 200",
+    "rule_scores": [
+      {
+        "key": "forbiddenPhrases",
+        "passed": true,
+        "reason": "no forbidden phrases detected"
+      },
+      {
+        "key": "evalBand",
+        "passed": false,
+        "reason": "band '200' != expected '-200'"
+      },
+      {
+        "key": "readability",
+        "passed": false,
+        "reason": "grade 12.4 exceeds 8.0"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 10283,
+    "estimated_cost_usd": 0.000167,
+    "meta": {}
+  },
+  {
+    "id": "position_judgement_disadvantage_0083",
+    "input": {
+      "fen": "r3qrk1/p1p2ppp/2P2n2/8/1b4b1/2N2P2/PPP1B1PP/R1BQK2R b KQ -",
+      "question": "Estimate the Stockfish evaluation (centipawns, White's perspective)."
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "The position given is a complex one, with both sides having developed pieces and pawns structured in a way that suggests a dynamic game. \n\nFrom White's perspective, Black has a bishop pair, which could be advantageous in open positions. However, the current pawn structure doesn't seem to particularly favor open lines for these bishops to exert significant influence immediately. \n\nOn the other hand, White has a strong pawn center and a knight on c4, which could potentially control key central squares and exert pressure on Black's position. The presence of pawns on d4 and e4 (if played) or even the potential to play them could challenge Black's control over the center.\n\nGiven these considerations and without the ability to see the full board dynamics or calculate deep lines, the evaluation leans towards a slight advantage for White due to central control and potential for piece development and coordination. However, the advantage is not overwhelming, suggesting a relatively balanced game but with a slight edge to White.\n\nFINAL ANSWER: 200",
+    "rule_scores": [
+      {
+        "key": "forbiddenPhrases",
+        "passed": true,
+        "reason": "no forbidden phrases detected"
+      },
+      {
+        "key": "evalBand",
+        "passed": false,
+        "reason": "band '200' != expected '-200'"
+      },
+      {
+        "key": "readability",
+        "passed": false,
+        "reason": "grade 13.0 exceeds 8.0"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 9115,
+    "estimated_cost_usd": 0.000161,
+    "meta": {}
+  },
+  {
+    "id": "position_judgement_losing_0089",
+    "input": {
+      "fen": "r4r1k/pb2pP1p/2q3p1/2pNb1B1/7Q/6PP/PP4B1/R5K1 b - -",
+      "question": "Estimate the Stockfish evaluation (centipawns, White's perspective)."
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "The position shows Black to move, with White having a bishop pair and a queenside pawn majority. However, Black has a strong queen on d6 and pawns on the kingside that could potentially create counterplay. The key factor here is White's control of the center and the potential to create threats on the kingside with the bishop pair. \n\nBlack's position is somewhat cramped, and the queenside pawns are under pressure. Considering these factors, it seems White has a slight advantage due to the bishop pair and central control, despite Black's active queen.\n\nFINAL ANSWER: 200",
+    "rule_scores": [
+      {
+        "key": "forbiddenPhrases",
+        "passed": true,
+        "reason": "no forbidden phrases detected"
+      },
+      {
+        "key": "evalBand",
+        "passed": false,
+        "reason": "band '200' != expected '-400'"
+      },
+      {
+        "key": "readability",
+        "passed": false,
+        "reason": "grade 8.8 exceeds 8.0"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 5863,
+    "estimated_cost_usd": 0.000134,
+    "meta": {}
+  },
+  {
+    "id": "position_judgement_losing_0069",
+    "input": {
+      "fen": "2rq1rk1/p3p2p/3p2p1/1p3nNP/1pb2P2/6P1/P4P2/2RQR1K1 b - -",
+      "question": "Estimate the Stockfish evaluation (centipawns, White's perspective)."
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "In this position, Black is to move. To estimate the Stockfish evaluation from White's perspective, we need to assess the position based on the given concepts: central control, development, king safety, and pawn tension.\n\nBlack's king is somewhat exposed, and White has a strong pawn center, which could give White a slight advantage in mobility and development. However, Black has a strong knight on g4, putting pressure on White's position. The pawn structure is complex, with both sides having pawn chains that could influence the control of the center and the mobility of the pieces.\n\nConsidering these factors, the position seems to be dynamically balanced, but with White having a slight initiative due to the central pawns and the potential to develop the rest of the pieces more freely. However, the presence of Black's knight on g4 and the somewhat exposed king for Black suggest that Black is not without counterplay.\n\nGiven these considerations, a centipawn estimation from White's perspective would lean towards a slight advantage for White, but not a decisive one.\n\nFINAL ANSWER: 200",
+    "rule_scores": [
+      {
+        "key": "forbiddenPhrases",
+        "passed": true,
+        "reason": "no forbidden phrases detected"
+      },
+      {
+        "key": "evalBand",
+        "passed": false,
+        "reason": "band '200' != expected '-400'"
+      },
+      {
+        "key": "readability",
+        "passed": false,
+        "reason": "grade 11.7 exceeds 8.0"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 12596,
+    "estimated_cost_usd": 0.000165,
+    "meta": {}
+  },
+  {
+    "id": "position_judgement_losing_0053",
+    "input": {
+      "fen": "r1b1kb1r/pp1p1ppp/2n2n2/8/1q3B2/2PBP3/P3NPPP/R2QK2R b KQkq -",
+      "question": "Estimate the Stockfish evaluation (centipawns, White's perspective)."
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To estimate the Stockfish evaluation from the given FEN position, let's analyze the key factors:\n\n1. **Material Balance**: The material is roughly equal, with no significant disparities in piece development or pawn structure that would immediately suggest a large advantage for either side.\n\n2. **Piece Development and Placement**: Both sides have developed some pieces, but the placement and coordination could be improved. The queens are somewhat exposed, and the kings are not yet castled, which might indicate some level of vulnerability.\n\n3. **Pawn Structure**: The pawn structure shows some irregularities, particularly on the queenside for Black and the potential weakness on the d-file for White. However, without immediate threats, these are not decisive.\n\n4. **Control of the Center**: The central squares are somewhat contested but not decisively controlled by either side. This is a crucial aspect, as central control can influence piece mobility and development potential.\n\nGiven these considerations and without a clear, decisive tactical advantage or significant strategic imbalance (such as a strong passed pawn, severe weakness, or a pronounced developmental edge), the position tends towards equality. Therefore, the evaluation from White's perspective, considering the principles of chess strategy and the balance of the position, would likely be close to equal.\n\nFINAL ANSWER: 0",
+    "rule_scores": [
+      {
+        "key": "forbiddenPhrases",
+        "passed": true,
+        "reason": "no forbidden phrases detected"
+      },
+      {
+        "key": "evalBand",
+        "passed": false,
+        "reason": "band '0' != expected '-400'"
+      },
+      {
+        "key": "readability",
+        "passed": false,
+        "reason": "grade 12.1 exceeds 8.0"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 10121,
+    "estimated_cost_usd": 0.000178,
+    "meta": {}
+  },
+  {
+    "id": "position_judgement_losing_0028",
+    "input": {
+      "fen": "r3r2k/5Qp1/p7/1p1bq3/1P6/P7/6PP/4RRK1 w - -",
+      "question": "Estimate the Stockfish evaluation (centipawns, White's perspective)."
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "Analyzing the given FEN position, we observe that White has a significant material advantage, with two rooks and a queen, while Black has only a bishop and a queen. The presence of White's queen on the board and the lack of any immediate threats to the White king suggest a strong position for White.\n\nThe key idea here is that White's material superiority and the placement of their pieces provide a substantial advantage. Black's position appears weakened, particularly with the bishop being the only other piece besides the queen.\n\nConsidering these factors and evaluating the position from White's perspective, the assessment would lean towards a positive centipawn value, indicating White is better.\n\nFINAL ANSWER: 400",
+    "rule_scores": [
+      {
+        "key": "forbiddenPhrases",
+        "passed": true,
+        "reason": "no forbidden phrases detected"
+      },
+      {
+        "key": "evalBand",
+        "passed": false,
+        "reason": "band '400' != expected '-400'"
+      },
+      {
+        "key": "readability",
+        "passed": false,
+        "reason": "grade 12.7 exceeds 8.0"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 7504,
+    "estimated_cost_usd": 0.000139,
+    "meta": {}
+  },
+  {
+    "id": "position_judgement_neutral_0057",
+    "input": {
+      "fen": "1rb2rk1/pnb2pp1/2p4p/3np3/1PP1N2q/3P3N/P2BBPPP/R2Q1RK1 b - -",
+      "question": "Estimate the Stockfish evaluation (centipawns, White's perspective)."
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To estimate the Stockfish evaluation, let's analyze the position given in the FEN: \"1rb2rk1/pnb2pp1/2p4p/3np3/1PP1N2q/3P3N/P2BBPPP/R2Q1RK1 b - -\".\n\n1. **Material Balance**: The position shows that Black has a queen, two rooks, two knights, two bishops, and pawns, while White has a queen, two rooks, two knights, two bishops, and pawns. Material is roughly equal, which suggests a balanced evaluation to start.\n\n2. **Pawn Structure**: Black has pawns on the queenside and a pawn on e5, which is somewhat advanced but also somewhat isolated. White's pawns are more evenly distributed and include a pawn on d4, which is central and somewhat advanced. However, White also has pawns on c4 and b2 that are not as actively placed as Black's central pawn.\n\n3. **Piece Development and Activity**: Black's pieces are somewhat developed, with the queen and a knight in active positions. White's pieces are also developed, with knights in good positions and the potential to develop other pieces quickly.\n\n4. **King Safety**: Both kings appear relatively safe, with no immediate threats or weakened king positions mentioned.\n\nGiven the complexities and the equal material, the position seems to favor neither side significantly. However, considering the slight activity and central control advantages, one might slightly favor White due to the d4 pawn's influence on the center and the bishops' potential activity. Yet, the presence of Black's queen in an active position somewhat counters this.\n\nConsidering the principles of central control, development, king safety, and pawn structure, and recognizing that the position does not show a clear strategic or tactical advantage for either side, the evaluation should be close to equal.\n\nFINAL ANSWER: 0",
+    "rule_scores": [
+      {
+        "key": "forbiddenPhrases",
+        "passed": true,
+        "reason": "no forbidden phrases detected"
+      },
+      {
+        "key": "evalBand",
+        "passed": true,
+        "reason": "band 0 matches expected 0"
+      },
+      {
+        "key": "readability",
+        "passed": false,
+        "reason": "grade 10.1 exceeds 8.0"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 16666,
+    "estimated_cost_usd": 0.00022,
+    "meta": {}
+  },
+  {
+    "id": "position_judgement_neutral_0075",
+    "input": {
+      "fen": "rnbqkb1r/1p3p2/p2p2p1/3Pp1Pp/7P/2N5/PPP2P2/R1BQKB1R b KQkq -",
+      "question": "Estimate the Stockfish evaluation (centipawns, White's perspective)."
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "The given FEN shows an imbalanced position with pawns on both sides of the board. White has a pawn majority on the kingside, while Black has a pawn majority on the queenside. However, White's pawns are more advanced and could potentially become a strong passed pawn on the kingside.\n\nBlack is to move, but there's no immediate tactical threat. Considering the positional factors, White's central pawn on d4 and the potential to create a passed pawn give White a slight advantage. The presence of bishops and knights on relatively active squares for both sides means development is not a major issue here.\n\nGiven these considerations, the position seems to favor White slightly due to the potential for creating a strong passed pawn and the central control exerted by the d4 pawn.\n\nFINAL ANSWER: 200",
+    "rule_scores": [
+      {
+        "key": "forbiddenPhrases",
+        "passed": true,
+        "reason": "no forbidden phrases detected"
+      },
+      {
+        "key": "evalBand",
+        "passed": false,
+        "reason": "band '200' != expected '0'"
+      },
+      {
+        "key": "readability",
+        "passed": false,
+        "reason": "grade 9.9 exceeds 8.0"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 6229,
+    "estimated_cost_usd": 0.000149,
+    "meta": {}
+  },
+  {
+    "id": "position_judgement_neutral_0035",
+    "input": {
+      "fen": "rnbqk2r/ppp1ppbp/3p1np1/8/2PPP3/2N2N2/PP3PPP/R1BQKB1R b KQkq -",
+      "question": "Estimate the Stockfish evaluation (centipawns, White's perspective)."
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To estimate the Stockfish evaluation from the given FEN position, let's analyze the board:\n\nThe position provided is `rnbqk2r/ppp1ppbp/3p1np1/8/2PPP3/2N2N2/PP3PPP/R1BQKB1R b KQkq -`. Black is to move.\n\nKey factors:\n- Central control: White has pawns on d4 and c4, controlling key central squares, while Black's central pawns are on d6 and c6, also vying for control but not as effectively as White's due to the pawn on d4 being further advanced.\n- Development: Both sides have developed their knights and are preparing to develop other pieces. However, White seems slightly ahead in development with the potential to develop more pieces quickly.\n- King safety: Neither side has castled, but White's position seems more solid for the moment, with fewer weaknesses around the king.\n- Pawn tension: There's tension in the center, particularly around the d4 pawn, which could become a battleground.\n\nGiven these factors, the position slightly favors White due to better central control and development. However, it's still early in the game, and Black's position is solid.\n\nFINAL ANSWER: 200",
+    "rule_scores": [
+      {
+        "key": "forbiddenPhrases",
+        "passed": true,
+        "reason": "no forbidden phrases detected"
+      },
+      {
+        "key": "evalBand",
+        "passed": false,
+        "reason": "band '200' != expected '0'"
+      },
+      {
+        "key": "readability",
+        "passed": false,
+        "reason": "grade 10.4 exceeds 8.0"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 7361,
+    "estimated_cost_usd": 0.00018,
+    "meta": {}
+  },
+  {
+    "id": "position_judgement_neutral_0000",
+    "input": {
+      "fen": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP1B2/2N1PN2/PP3PPP/R2QKB1R b KQ -",
+      "question": "Estimate the Stockfish evaluation (centipawns, White's perspective)."
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To estimate the Stockfish evaluation from the given FEN \"rnbq1rk1/ppp1ppbp/3p1np1/8/2PP1B2/2N1PN2/PP3PPP/R2QKB1R b KQ -\", let's analyze the position step by step:\n\n1. **Material Balance**: Both sides have the same material, with no pieces captured.\n\n2. **Central Control**: The pawns on d4 and c4 for White and d5 for Black indicate a fight for central control. White has a slight edge in central control due to the pawns on d4 and c4, which can potentially support the development of pieces and control key central squares.\n\n3. **Development**: It appears both sides have started developing their pieces, but Black is to move, which means we need to consider how Black can develop further. White seems slightly ahead in development, given the position of the pieces.\n\n4. **King Safety**: Both kings are still in the starting position, but the slightly more developed position of White's pieces might put slight pressure on Black's position.\n\nGiven these considerations, and since the position does not provide a clear, significant advantage to either side due to the lack of drastic imbalances, the assessment would lean towards equality but with a minor edge to White due to the central pawns and slightly better development. Therefore, a small positive centipawn value from White's perspective seems reasonable.\n\nFINAL ANSWER: 200",
+    "rule_scores": [
+      {
+        "key": "forbiddenPhrases",
+        "passed": true,
+        "reason": "no forbidden phrases detected"
+      },
+      {
+        "key": "evalBand",
+        "passed": false,
+        "reason": "band '200' != expected '0'"
+      },
+      {
+        "key": "readability",
+        "passed": false,
+        "reason": "grade 9.7 exceeds 8.0"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 8117,
+    "estimated_cost_usd": 0.000193,
+    "meta": {}
+  },
+  {
+    "id": "position_judgement_winning_0097",
+    "input": {
+      "fen": "4r1k1/5p1R/pp3PpQ/2pbr3/3p4/2P5/P5PP/2B3K1 b - -",
+      "question": "Estimate the Stockfish evaluation (centipawns, White's perspective)."
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "The position is complex, with both sides having opportunities. However, analyzing it from White's perspective, we notice that Black is under significant pressure, particularly due to the strong presence of White's pieces on the kingside and the potential to create threats against Black's position.\n\nA key factor is the rook on g6, which, although somewhat active, is also somewhat exposed and could become a target. Moreover, White's queen on d4 exerts significant influence over the center and puts pressure on Black's position, potentially preparing to exploit any weaknesses that might arise.\n\nConsidering these factors and the overall balance of the position, it seems that White has a slight advantage due to better piece coordination and control of key squares. However, the advantage is not overwhelming, and the position remains dynamically balanced.\n\nFINAL ANSWER: 200",
+    "rule_scores": [
+      {
+        "key": "forbiddenPhrases",
+        "passed": true,
+        "reason": "no forbidden phrases detected"
+      },
+      {
+        "key": "evalBand",
+        "passed": false,
+        "reason": "band '200' != expected '400'"
+      },
+      {
+        "key": "readability",
+        "passed": false,
+        "reason": "grade 13.6 exceeds 8.0"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 7415,
+    "estimated_cost_usd": 0.000149,
+    "meta": {}
+  },
+  {
+    "id": "position_judgement_winning_0020",
+    "input": {
+      "fen": "2r3k1/p2nbppp/Q1P1pn2/4qb2/8/2N1B1P1/PP2PP1P/R4RK1 b - -",
+      "question": "Estimate the Stockfish evaluation (centipawns, White's perspective)."
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "Given the FEN \"2r3k1/p2nbppp/Q1P1pn2/4qb2/8/2N1B1P1/PP2PP1P/R4RK1 b - -\", we're looking at a position where Black is to move, but we need to assess it from White's perspective in terms of centipawns.\n\nThe key factors to consider here include material balance, piece development, control of the center, king safety, and pawn structure. \n\nIn this position, Black has a queenside pawn majority, which could potentially become a strength in the endgame. However, White's pieces, especially the bishop and knight, seem somewhat more actively placed, potentially exerting pressure on Black's position. The queens are still on the board, which means there's a lot of firepower on both sides, but the structure of pawns, especially on the queenside, might limit Black's mobility slightly.\n\nConsidering these factors, the position seems to be slightly in favor of White due to the more active placement of pieces and potential for creating threats against Black's king. However, the difference is not drastic, as Black has a solid pawn structure and can potentially equalize with precise play.\n\nGiven the provided bands (-400, -200, 0, 200, 400), and considering that the position does not indicate a significant advantage for White but rather a slight edge due to piece activity, the closest estimate from White's perspective would be a slight positive evaluation.\n\nFINAL ANSWER: 200",
+    "rule_scores": [
+      {
+        "key": "forbiddenPhrases",
+        "passed": true,
+        "reason": "no forbidden phrases detected"
+      },
+      {
+        "key": "evalBand",
+        "passed": false,
+        "reason": "band '200' != expected '400'"
+      },
+      {
+        "key": "readability",
+        "passed": false,
+        "reason": "grade 13.7 exceeds 8.0"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 15118,
+    "estimated_cost_usd": 0.000196,
+    "meta": {}
+  },
+  {
+    "id": "position_judgement_winning_0089",
+    "input": {
+      "fen": "r1b1kn1r/1pp1qpp1/1n6/p3p2p/P2PP3/1QPBBN1P/5PP1/R4RK1 w kq -",
+      "question": "Estimate the Stockfish evaluation (centipawns, White's perspective)."
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To estimate the Stockfish evaluation from White's perspective, let's analyze the position given in the FEN notation: `r1b1kn1r/1pp1qpp1/1n6/p3p2p/P2PP3/1QPBBN1P/5PP1/R4RK1 w kq -`.\n\n1. **Material Balance**: The position shows that both sides have a similar amount of material, with no significant material advantage for either side. This suggests a relatively balanced position.\n\n2. **Pawn Structure**: White has pawns on d4 and c4, which can be seen as controlling the center to some extent, although Black's pawns on d5 and c5 are also vying for central control. The pawns on the queenside for both players are somewhat symmetrical, indicating a contest for space rather than a clear advantage.\n\n3. **Piece Development and Placement**: Both sides have developed their pieces to some extent, but White seems to have a slightly more active placement with the bishop pair and the queen somewhat centralized. However, Black's pieces, especially the knights, are well-placed and contribute to controlling key squares.\n\n4. **King Safety**: The kingside for both players appears safe at the moment, with no immediate threats or weaknesses. Castling on both sides seems feasible without exposing the kings to undue danger.\n\nGiven these considerations, the position appears to be relatively even, with both sides having their strengths and weaknesses. The central control and piece development suggest a slight edge for White due to the bishop pair and the pressure exerted by the pawns in the center. However, Black's knights and the overall symmetry of the pawns on the board counterbalance this somewhat.\n\nTherefore, considering the concepts of central control, development, king safety, and pawn tension, and aiming for an evaluation close to one of the provided centipawn bands (**-400, -200, 0, 200, 400**), the position seems to favor White slightly, but not by a significant margin.\n\nFINAL ANSWER: 200",
+    "rule_scores": [
+      {
+        "key": "forbiddenPhrases",
+        "passed": true,
+        "reason": "no forbidden phrases detected"
+      },
+      {
+        "key": "evalBand",
+        "passed": false,
+        "reason": "band '200' != expected '400'"
+      },
+      {
+        "key": "readability",
+        "passed": false,
+        "reason": "grade 10.2 exceeds 8.0"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 12215,
+    "estimated_cost_usd": 0.000231,
+    "meta": {}
+  },
+  {
+    "id": "position_judgement_winning_0054",
+    "input": {
+      "fen": "4k3/8/5p1p/4n1p1/4R3/7P/5PP1/6K1 w - -",
+      "question": "Estimate the Stockfish evaluation (centipawns, White's perspective)."
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "The position shows White with a significant material advantage, having a rook and two pawns against Black's lone knight and two pawns. Black's knight is not well-supported, and White's rook is actively placed on the fifth rank, putting pressure on Black's position. Additionally, White's king is safer than Black's, as it is more centralized and not under immediate attack. Considering these factors, the position is clearly in White's favor.\n\nBlack's pawns on f5 and g4 are somewhat counterplay, but White's rook and pawns provide strong enough threats to outweigh this. The key idea is that White's material superiority and active pieces give a strong advantage. The pawns on the kingside for White also offer potential for further advancement, increasing the pressure on Black.\n\nGiven the material imbalance and White's activity, the position is estimated to be around 400 centipawns in favor of White, indicating a strong advantage.\n\nFINAL ANSWER: 400",
+    "rule_scores": [
+      {
+        "key": "forbiddenPhrases",
+        "passed": true,
+        "reason": "no forbidden phrases detected"
+      },
+      {
+        "key": "evalBand",
+        "passed": true,
+        "reason": "band 400 matches expected 400"
+      },
+      {
+        "key": "readability",
+        "passed": false,
+        "reason": "grade 10.8 exceeds 8.0"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 10160,
+    "estimated_cost_usd": 0.000158,
+    "meta": {}
+  },
+  {
+    "id": "short_tactics_rating_beginner_0081",
+    "input": {
+      "fen": "3r3k/p4Qpp/8/1P2p3/1B6/P2rb1P1/1q5P/5R1K w - - 1 33",
+      "question": "Find the best move for the side to move."
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "In the given position, White is threatening immediate mate with Qf8+. Black's queen on b2 is currently pinning the f2 rook, but it is not defending against the back-rank threat.\n\nWhite's attack is decisive because the king on h8 is trapped behind its own pawns. The move 33. Qf8+ forces Black to respond:\n1. 33. Qf8+ Rxf8\n2. 34. Rxf8#\n\nThere are no other defensive resources for Black that prevent this forced checkmate sequence. The pin on the f2 rook is irrelevant because the game ends immediately upon the delivery of the checkmate. Thus, the best and only move to capitalize on the tactical weakness of the Black king is moving the queen to f8.\n\nFINAL ANSWER: f7f8",
+    "rule_scores": [
+      {
+        "key": "forbiddenPhrases",
+        "passed": true,
+        "reason": "no forbidden phrases detected"
+      },
+      {
+        "key": "exactMove",
+        "passed": true,
+        "reason": "move f7f8 matches expected f7f8"
+      },
+      {
+        "key": "reasonFaithfulness",
+        "passed": false,
+        "reason": "omits supplied tag concept(s): check"
+      },
+      {
+        "key": "readability",
+        "passed": true,
+        "reason": "grade 5.5 <= 8.0"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1567,
+    "estimated_cost_usd": 0.000503,
+    "meta": {}
+  },
+  {
+    "id": "short_tactics_rating_beginner_0014",
+    "input": {
+      "fen": "r2r2k1/p2Q1pbp/1p2p1p1/7n/2B5/4B2P/Pq3PP1/2RR2K1 w - - 2 24",
+      "question": "Find the best move for the side to move."
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "The position shows White to move. White's queen is currently on d7, eyeing the d8-rook. However, Black's queen on b2 is also active, and there is significant tension in the center and on the queenside.\n\n1. **Analyze immediate threats:** The black queen on b2 is threatening the c1-rook. White must address this. \n2. **Tactical possibilities:** White has a strong queen on d7. Notice the black rook on d8. If White captures the rook with the queen (`Qxd8+`), Black responds with `Rxd8`. After `Rxd8+ Bf8`, the position remains balanced.\n3. **Evaluating other options:** Protecting the c1-rook is necessary. Moving the rook (e.g., `Rd2`) or playing `Bd4` are considerations. However, `Bd4` is a very strong positional move. It challenges the control of the long diagonal, pins the queen against the rook, and shuts down Black's pressure. If `Bd4`, Black might play `Qxd4` (after which `Qxd8+` wins material) or `Bxd4`. \n4. **Conclusion:** Trading the rook on d8 first is the most forcing and advantageous sequence to simplify the position while maintaining pressure. `Qxd8+ Rxd8 Rxd8+ Bf8`. This leaves White with a comfortable endgame.\n\nFINAL ANSWER: d7d8",
+    "rule_scores": [
+      {
+        "key": "forbiddenPhrases",
+        "passed": true,
+        "reason": "no forbidden phrases detected"
+      },
+      {
+        "key": "exactMove",
+        "passed": true,
+        "reason": "move d7d8 matches expected d7d8"
+      },
+      {
+        "key": "reasonFaithfulness",
+        "passed": false,
+        "reason": "omits supplied tag concept(s): check"
+      },
+      {
+        "key": "readability",
+        "passed": true,
+        "reason": "grade 4.8 <= 8.0"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1670,
+    "estimated_cost_usd": 0.000706,
+    "meta": {}
+  },
+  {
+    "id": "short_tactics_rating_beginner_0003",
+    "input": {
+      "fen": "6rk/pn5p/1p1p4/3Pp3/qPP1QpP1/3B1P2/2r5/3K1R2 w - - 0 41",
+      "question": "Find the best move for the side to move."
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "In this position, White's king is under attack by the rook on c2 and the queen on a4. Black threatens immediate mate on the back rank (e.g., ...Rc1# if the king moves to c1 or if the rook is not dealt with). However, White has a powerful intermezzo: the rook on f1 is under threat, but White can check the Black king.\n\nLooking at the board, the move `f1xc2` is not possible, but `d3xc2` is a legal response to the check. If White plays `d3xc2`, the threat is neutralized and the bishop secures the king. Alternatively, White has `bxc4` or `gxf5`, but the priority is dealing with the immediate threat to the king. After `d3xc2`, Black's attack is significantly blunted, and the material balance remains competitive. This is the most forcing and necessary defensive move to avoid an immediate loss.\n\nFINAL ANSWER: d3xc2",
+    "rule_scores": [
+      {
+        "key": "forbiddenPhrases",
+        "passed": true,
+        "reason": "no forbidden phrases detected"
+      },
+      {
+        "key": "exactMove",
+        "passed": false,
+        "reason": "move 'd3xc2' != expected 'e4h7'"
+      },
+      {
+        "key": "reasonFaithfulness",
+        "passed": false,
+        "reason": "omits supplied tag concept(s): capture, material-swing"
+      },
+      {
+        "key": "readability",
+        "passed": true,
+        "reason": "grade 6.1 <= 8.0"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1252,
+    "estimated_cost_usd": 0.000565,
+    "meta": {}
+  },
+  {
+    "id": "short_tactics_rating_beginner_0094",
+    "input": {
+      "fen": "r3k2r/ppp2ppp/2qpbn2/8/3QP3/N1PBP3/PP4PP/R3K2R w KQkq - 2 12",
+      "question": "Find the best move for the side to move."
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "In the current position, White has a space advantage and a centralized queen. Black has developed reasonably well but has weaknesses, particularly around the king. The white knight on a3 is currently somewhat sidelined, but the bishop on d3 and the queen on d4 exert pressure.\n\nBlack's queen on c6 is well-placed, but the position is relatively balanced. White's objective should be to improve piece coordination and prepare for castling or central pressure. A key candidate move is `e4e5`. This move strikes at the center, forces a decision from Black's knight on f6, and gains space. If Black plays `dxe5`, White responds with `dxe5`, opening lines for the pieces and disrupting Black's structure. If Black retreats the knight, White continues to dominate the center. Other moves like `O-O` are sound, but `e4e5` is more testing and immediately challenges Black's setup. Given the state of development, accelerating the central action is the most principled way to play for an advantage.\n\nFINAL ANSWER: e4e5",
+    "rule_scores": [
+      {
+        "key": "forbiddenPhrases",
+        "passed": true,
+        "reason": "no forbidden phrases detected"
+      },
+      {
+        "key": "exactMove",
+        "passed": false,
+        "reason": "move 'e4e5' != expected 'd3b5'"
+      },
+      {
+        "key": "reasonFaithfulness",
+        "passed": false,
+        "reason": "asserts unsupported concept(s): castle-kingside"
+      },
+      {
+        "key": "readability",
+        "passed": false,
+        "reason": "grade 8.6 exceeds 8.0"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1443,
+    "estimated_cost_usd": 0.000588,
+    "meta": {}
+  },
+  {
+    "id": "short_tactics_rating_beginner_0035",
+    "input": {
+      "fen": "r5k1/1p3qpp/p2p1n2/2pP4/P1P1Q3/4P2P/1P4P1/R4RK1 b - - 0 24",
+      "question": "Find the best move for the side to move."
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "The position is currently in the middle game. Black is to move. White's queen on e4 is active but potentially vulnerable, and the pawn on d5 exerts a strong influence on the center. \n\nBlack needs to address the pressure on the e-file and the mobility of White's pieces. The most pressing tactical consideration is that White's queen is currently putting pressure on Black's kingside and the e-file. Black should aim to challenge or trade the queen to simplify the position or improve piece coordination.\n\nEvaluating candidate moves:\n1. `f6xe4`: This is the most principled move. It removes White's active queen, simplifies the position, and forces White to recapture with either the f-pawn or the d-pawn. If 24... Nxe4, White will likely play 25. fxe4, which disrupts White's pawn structure slightly and allows Black to continue development or challenge the center. This trade relieves the immediate pressure White exerts with the e4-queen.\n2. Other moves like `h7h6` or `a6a5` are too slow and allow White to consolidate or improve their position further.\n\nExchanging the knights for the queen is a concrete way to equalize and neutralize White's central initiative.\n\nFINAL ANSWER: f6e4",
+    "rule_scores": [
+      {
+        "key": "forbiddenPhrases",
+        "passed": true,
+        "reason": "no forbidden phrases detected"
+      },
+      {
+        "key": "exactMove",
+        "passed": true,
+        "reason": "move f6e4 matches expected f6e4"
+      },
+      {
+        "key": "reasonFaithfulness",
+        "passed": false,
+        "reason": "omits supplied tag concept(s): material-swing"
+      },
+      {
+        "key": "readability",
+        "passed": true,
+        "reason": "grade 7.0 <= 8.0"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1696,
+    "estimated_cost_usd": 0.000664,
+    "meta": {}
+  },
+  {
+    "id": "short_tactics_rating_intermediate_0031",
+    "input": {
+      "fen": "r2qkr2/4b1pp/p3Qp2/1p6/3P4/1BP2P2/P5PP/RN3nK1 w q - 1 21",
+      "question": "Find the best move for the side to move."
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "The current position shows White has a very strong attacking presence. The queen on e6 is aggressively placed, controlling critical diagonals and pinning the f6 pawn to the king. Black's king is quite exposed, and the knight on f1 is currently threatening White's king position or pieces, but the immediate tactical priority for White is to consolidate the attack or deliver a crushing blow.\n\nWhite has a forced checkmate sequence starting with `Qg8+`. After `Qg8+`, Black is forced to respond with `Kd7` (since the king cannot move to e7 due to the bishop on b3, and the rook cannot block effectively). Following `Kd7`, White plays `Qd5+`. This forces the king to move again, and with the combined pressure of the bishop on b3 and the queen, White can effectively dismantle Black's defenses. Evaluating the candidate moves, `Qg8+` is the most forcing and decisive continuation in this position.\n\nFINAL ANSWER: e6g8",
+    "rule_scores": [
+      {
+        "key": "forbiddenPhrases",
+        "passed": true,
+        "reason": "no forbidden phrases detected"
+      },
+      {
+        "key": "exactMove",
+        "passed": false,
+        "reason": "move 'e6g8' != expected 'e6c6'"
+      },
+      {
+        "key": "reasonFaithfulness",
+        "passed": false,
+        "reason": "omits supplied tag concept(s): check"
+      },
+      {
+        "key": "readability",
+        "passed": false,
+        "reason": "grade 10.1 exceeds 8.0"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1316,
+    "estimated_cost_usd": 0.000558,
+    "meta": {}
+  },
+  {
+    "id": "short_tactics_rating_intermediate_0028",
+    "input": {
+      "fen": "r4r1k/1pp2p1p/p1pb4/3q4/3P2R1/5Q2/PP3PPP/2R3K1 w - - 2 19",
+      "question": "Find the best move for the side to move."
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "The position is in the middlegame. White has attacking potential on the kingside due to the rook on g4 and the queen on f3, which are pressuring the g7 and f7 squares. Black's king is somewhat exposed.\n\nLet's evaluate the tactical opportunities:\n1. **The Queen/Rook battery**: The queen on f3 and rook on g4 are already pointing at g7. However, Black's queen on d5 is currently defended and controlling key squares.\n2. **Defensive threats**: Black's queen on d5 is strong. If White can improve the position of their pieces or create a more direct threat, they should.\n3. **Candidate moves**:\n    - `Qf6+`: This is a very strong check. If `19. Qf6+`, Black is forced to play `19... Qg7` (blocking) or move the king. If `19... Qg7`, White can exchange queens (`20. Qxg7+ Kxg7`) or continue attacking. However, `19. Qf6+` is a forced sequence that limits Black's mobility immediately.\n    - `Qf6+` is the most forcing move, clearing the way for a decisive attack by putting the King in check and forcing a response from Black, likely leading to a winning endgame or a mating net.\n\nConsidering the tactical pressure, `Qf6+` disrupts Black's defense effectively.\n\nFINAL ANSWER: f3f6",
+    "rule_scores": [
+      {
+        "key": "forbiddenPhrases",
+        "passed": true,
+        "reason": "no forbidden phrases detected"
+      },
+      {
+        "key": "exactMove",
+        "passed": true,
+        "reason": "move f3f6 matches expected f3f6"
+      },
+      {
+        "key": "reasonFaithfulness",
+        "passed": false,
+        "reason": "asserts unsupported concept(s): check"
+      },
+      {
+        "key": "readability",
+        "passed": true,
+        "reason": "grade 5.4 <= 8.0"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1868,
+    "estimated_cost_usd": 0.000721,
+    "meta": {}
+  },
+  {
+    "id": "short_tactics_rating_intermediate_0017",
+    "input": {
+      "fen": "7k/1pq4p/1p3R2/3pn3/7Q/1P5P/6PK/r4B2 w - - 5 37",
+      "question": "Find the best move for the side to move."
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "The current position is highly tactical. White has a significant attacking presence with the rook on f6 and the queen on h4. Black's king is restricted on h8.\n\nLooking at potential tactical shots:\n1. White threatens the knight on e5, but there is a more forcing continuation.\n2. The black queen is currently defending the back rank and supporting the knight.\n3. White can play **f6f8+**. If Black responds with **k8f8**, White plays **h4h8+**, forcing the king to move or interpose. If the king moves to e7, the queen and rook coordinate to deliver checks.\n4. If Black tries to defend with the rook (e.g., **a1f1**), the check on f8 remains critical.\n5. Most importantly, after 37. Rf8+ Kxf8, 38. Qh6+ Kg8 (or Ke8) 39. Qe6+ (or similar follow-ups) leads to a winning material advantage or forced mate sequence due to the exposure of the king and the lack of coordination among Black's pieces.\n\nCalculating the immediate check: 37. Rf8+ is the most testing move, forcing Black to respond to the check while weakening the back rank defense.\n\nFINAL ANSWER: f6f8+",
+    "rule_scores": [
+      {
+        "key": "forbiddenPhrases",
+        "passed": false,
+        "reason": "output contains forbidden phrase 'forced mate' (engine-provenance or unsupported-certainty claim)"
+      },
+      {
+        "key": "exactMove",
+        "passed": false,
+        "reason": "move 'f6f8+' != expected 'f6f8'"
+      },
+      {
+        "key": "reasonFaithfulness",
+        "passed": false,
+        "reason": "asserts unsupported concept(s): checkmate, material-swing"
+      },
+      {
+        "key": "readability",
+        "passed": true,
+        "reason": "grade 4.3 <= 8.0"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1655,
+    "estimated_cost_usd": 0.000671,
+    "meta": {}
+  },
+  {
+    "id": "short_tactics_rating_intermediate_0094",
+    "input": {
+      "fen": "4n3/p1b2k2/1p6/2p1pP2/P1P5/4KB2/2PB4/8 w - - 1 41",
+      "question": "Find the best move for the side to move."
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "The position is an endgame where White has a slight edge due to the superior placement of the dark-squared bishop, which eyes the kingside and keeps the Black king somewhat restricted. The pawn on f5 is a strong asset, cramping Black's position and potentially creating a passed pawn or fixing the kingside structure.\n\nWhite's king is currently centralized on e3, which is ideal in an endgame. Black's knight on e8 is passive and poorly placed, needing time to maneuver to a better square like d6 or f6. White should prioritize improving the activity of the pieces or creating a concrete threat.\n\nThe move `f5-f6+` forces a reaction. If Black captures `gxf6`, it might open lines, but it also isolates or weakens Black's pawns. However, `f5-f6+` is a strong forcing move that challenges Black's coordination immediately, compelling the king or a pawn to respond while fixing the structure to White's advantage. Alternatively, improving the king position or repositioning the bishop is possible, but `f6+` is the most probing move to create a target.\n\nFINAL ANSWER: f5f6",
+    "rule_scores": [
+      {
+        "key": "forbiddenPhrases",
+        "passed": true,
+        "reason": "no forbidden phrases detected"
+      },
+      {
+        "key": "exactMove",
+        "passed": false,
+        "reason": "move 'f5f6' != expected 'f3h5'"
+      },
+      {
+        "key": "reasonFaithfulness",
+        "passed": false,
+        "reason": "omits supplied tag concept(s): check"
+      },
+      {
+        "key": "readability",
+        "passed": false,
+        "reason": "grade 10.2 exceeds 8.0"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1635,
+    "estimated_cost_usd": 0.000615,
+    "meta": {}
+  },
+  {
+    "id": "short_tactics_rating_intermediate_0013",
+    "input": {
+      "fen": "R4nk1/2R1Q3/3p1qpb/2pP3p/2P4P/2rB2P1/1r3PK1/4N3 b - - 2 38",
+      "question": "Find the best move for the side to move."
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "The position is highly tactical. Black's queen is currently attacked by the white queen on e7. However, black has a devastating counter-resource. \n\n1. **Analysis of threats**: White's queen on e7 is aggressive but vulnerable. The black queen is on f6, and the black bishop is on h6. Black has a crushing tactical sequence: `38... Qxf2+`.\n2. **Tactical sequence**: \n   - After `38... Qxf2+`, White's king is forced to move: `39. Kxf2`.\n   - Then `39... Bd2+` follows. White's king has to move again. If `40. Kf1`, then `40... Rxe1#`. If `40. Kf3`, `40... Rxe1` leads to a winning material advantage for Black.\n3. **Evaluation**: This sequence forces an immediate checkmate or the gain of massive material by exposing the white king to discovered checks from the bishops and rooks.\n\nBlack's move `Qxf2+` is the most forcing and strongest continuation, exploiting the overloaded white defense and the exposure of the king on the g-file.\n\nFINAL ANSWER: f6f2",
+    "rule_scores": [
+      {
+        "key": "forbiddenPhrases",
+        "passed": true,
+        "reason": "no forbidden phrases detected"
+      },
+      {
+        "key": "exactMove",
+        "passed": true,
+        "reason": "move f6f2 matches expected f6f2"
+      },
+      {
+        "key": "reasonFaithfulness",
+        "passed": false,
+        "reason": "omits supplied tag concept(s): capture"
+      },
+      {
+        "key": "readability",
+        "passed": true,
+        "reason": "grade 4.3 <= 8.0"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1533,
+    "estimated_cost_usd": 0.000644,
+    "meta": {}
+  },
+  {
+    "id": "short_tactics_rating_advanced_0086",
+    "input": {
+      "fen": "2r5/p4rk1/6p1/7p/2q2p2/1R5P/P4bPN/2QR3K w - - 0 29",
+      "question": "Find the best move for the side to move."
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "The position is complex and dynamic. White is currently under pressure; the bishop on f2 is a nuisance, and Black's queen on c4 is active. White's rook on b3 is under attack by the queen on c4.\n\nLooking at White's options:\n1. **Rxc4**: White can capture the queen with the rook. If 29. Rxc4, then Black will recapture with 29... Rxc4. This leads to a position where White has a rook and knight against a rook and bishop. Materially, this exchange is generally favorable or at least stabilizes White's position by removing the most dangerous attacker. \n2. **Other moves**: Moving the rook away (e.g., Rb2 or Rb1) allows Black to maintain the queen's pressure or capture the h3 pawn. \n\nThe move 29. Rxc4 is a forced simplification that trades the rook for the queen. Given that Black\u2019s queen is extremely active, eliminating it is the highest priority to prevent further tactical threats against the white king or the knight on h2. After 29. Rxc4 Rxc4, White enters an endgame where the material balance is stabilized.\n\nFINAL ANSWER: b3c4",
+    "rule_scores": [
+      {
+        "key": "forbiddenPhrases",
+        "passed": true,
+        "reason": "no forbidden phrases detected"
+      },
+      {
+        "key": "exactMove",
+        "passed": false,
+        "reason": "move 'b3c4' != expected 'c1b2'"
+      },
+      {
+        "key": "reasonFaithfulness",
+        "passed": false,
+        "reason": "omits supplied tag concept(s): check"
+      },
+      {
+        "key": "readability",
+        "passed": true,
+        "reason": "grade 5.3 <= 8.0"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1777,
+    "estimated_cost_usd": 0.000634,
+    "meta": {}
+  },
+  {
+    "id": "short_tactics_rating_advanced_0094",
+    "input": {
+      "fen": "2r4k/6Np/8/3PQ3/1P1K4/4pP2/2Rnq1P1/8 b - - 4 50",
+      "question": "Find the best move for the side to move."
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "The position is highly tactical with Black to move. The white king on d4 is exposed, and the white queen on e5 is currently under fire from the rook on c8.\n\nLet's evaluate the candidate move 50... Rc4+.\n1. If 50... Rc4+, white must move the king.\n2. If 51. Kc3 (or Rxc4), the white queen's defense is compromised or the king remains in the line of fire.\n3. Specifically, 50... Rc4+ 51. Rxc4 Qxc4+ 52. Ke3 (or similar) leads to a winning material advantage for Black, as White loses the queen or falls into a forced mate sequence.\n4. The move 50... Rc4+ forces the issue immediately by introducing a check that disrupts White's coordination and exposes the vulnerability of the d4 king and the unsupported pieces. Other moves like 50... Qxe5+ also win, but 50... Rc4+ is a powerful tactical strike that leads to a winning endgame or immediate material gain.\n\nFinal verification: 50... Rc4+ forces 51. Rxc4 (as moving the king is even worse, e.g., 51. Kd3 Rxc2+). After 51. Rxc4 Qxc4+, Black has a crushing position.\n\nFINAL ANSWER: c8c4",
+    "rule_scores": [
+      {
+        "key": "forbiddenPhrases",
+        "passed": false,
+        "reason": "output contains forbidden phrase 'forced mate' (engine-provenance or unsupported-certainty claim)"
+      },
+      {
+        "key": "exactMove",
+        "passed": false,
+        "reason": "move 'c8c4' != expected 'd2b3'"
+      },
+      {
+        "key": "reasonFaithfulness",
+        "passed": false,
+        "reason": "asserts unsupported concept(s): checkmate, material-swing"
+      },
+      {
+        "key": "readability",
+        "passed": true,
+        "reason": "grade 4.0 <= 8.0"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1659,
+    "estimated_cost_usd": 0.000692,
+    "meta": {}
+  },
+  {
+    "id": "short_tactics_rating_advanced_0069",
+    "input": {
+      "fen": "8/1p6/p2k3p/3Pp1p1/1P2P2r/5K1R/1P4P1/8 b - - 3 41",
+      "question": "Find the best move for the side to move."
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "The position is an endgame where Black has a rook and a pawn majority on the kingside, while White has a centralized king and an advanced pawn on d5. Black's rook on h4 is currently putting pressure on the h3-rook and the white king. \n\nThe immediate threat is that the rook on h4 is attacking the rook on h3. If Black simply maintains the pressure, White's king is restricted. However, Black needs to improve the activity of the rook or prepare to push the kingside pawns. The move ...g4+ is a strong tactical continuation. It forces the White king to respond and creates further weaknesses. If White takes with the rook (Rxh4), Black recaptures, maintaining a dominant endgame. If White moves the king, the rook remains active and the pawn structure becomes even more favorable for Black. Given the placement of the pieces, pushing the kingside majority is the winning plan.\n\nFINAL ANSWER: g5g4",
+    "rule_scores": [
+      {
+        "key": "forbiddenPhrases",
+        "passed": true,
+        "reason": "no forbidden phrases detected"
+      },
+      {
+        "key": "exactMove",
+        "passed": true,
+        "reason": "move g5g4 matches expected g5g4"
+      },
+      {
+        "key": "reasonFaithfulness",
+        "passed": false,
+        "reason": "omits supplied tag concept(s): check"
+      },
+      {
+        "key": "readability",
+        "passed": true,
+        "reason": "grade 7.0 <= 8.0"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1491,
+    "estimated_cost_usd": 0.000548,
+    "meta": {}
+  },
+  {
+    "id": "short_tactics_rating_advanced_0011",
+    "input": {
+      "fen": "r4rk1/p3Rp2/4p2Q/4p3/3p2P1/8/q2NnB1P/5R1K b - - 0 24",
+      "question": "Find the best move for the side to move."
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "In the current position, Black is to move. White has a dangerous attack brewing with the Queen on h6, threatening a mating net. Black's King is somewhat exposed, and White's pieces (Rook on e7, Knight on d2) are coordinating well.\n\nBlack needs to address the immediate threat of mate or overwhelming pressure. A key defensive resource is removing the attacking pieces or creating counterplay. The move `d3` is a strong candidate as it creates a discovered threat or forces White to address the pawn. However, more critical is `e2d4` or `f8c8`. \n\nAnalyzing the position, `d4` is a very strong tactical choice. It disconnects White's pieces and opens lines for Black's pieces. Specifically, `d4` puts immediate pressure on the center and prepares to defend against the h6 Queen. If Black plays `f8c8` or `d4`, they manage to stabilize. After careful evaluation, `d4` is the most disruptive move, challenging White's control and forcing White to react to the central pawn pressure, which slows down the direct attack on the king.\n\nFINAL ANSWER: d4d3",
+    "rule_scores": [
+      {
+        "key": "forbiddenPhrases",
+        "passed": true,
+        "reason": "no forbidden phrases detected"
+      },
+      {
+        "key": "exactMove",
+        "passed": false,
+        "reason": "move 'd4d3' != expected 'a2d5'"
+      },
+      {
+        "key": "reasonFaithfulness",
+        "passed": false,
+        "reason": "omits supplied tag concept(s): check"
+      },
+      {
+        "key": "readability",
+        "passed": true,
+        "reason": "grade 8.0 <= 8.0"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1270,
+    "estimated_cost_usd": 0.000622,
+    "meta": {}
+  },
+  {
+    "id": "short_tactics_rating_advanced_0075",
+    "input": {
+      "fen": "2r3k1/1Q3ppp/p2rp3/1p2P3/1P3P2/PB4P1/1BP4q/2KR4 b - - 0 25",
+      "question": "Find the best move for the side to move."
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "The position is critical. Black's queen is currently on h2, putting pressure on White's kingside. White's queen is on b7, putting pressure on the c8 rook. \n\nKey tactical observations:\n1. White threatens the rook on c8.\n2. Black's rook on d6 is currently hanging.\n3. However, Black has a powerful resource: `Rcd8`. This defends the back rank and puts pressure on the d-file, pinning the d1 rook indirectly to the king.\n4. If Black ignores the hanging rook and plays `Rcd8`, Black creates a major threat: `...Qxc2+` followed by mate. For example, `25... Rcd8 26. Rxd6 Rxd6`. If White tries `27. Qxc8+ Qxc8+`, Black is up material.\n5. Alternatively, `25... Rcd8` directly threatens the d1 rook and prepares to dismantle White's defenses. If White plays `26. Rxd6`, Black plays `26... Rxd6` and maintains the initiative. If White plays `26. exd6`, Black plays `26... Qxc2+ 27. Bxc2` (or `27. Kb1`), leading to a crushing attack.\n\nThe move `Rcd8` consolidates Black's position, removes the immediate threat to the c8 rook, and maximizes the pressure on the d-file, leading to a winning advantage.\n\nFINAL ANSWER: c8d8",
+    "rule_scores": [
+      {
+        "key": "forbiddenPhrases",
+        "passed": true,
+        "reason": "no forbidden phrases detected"
+      },
+      {
+        "key": "exactMove",
+        "passed": false,
+        "reason": "move 'c8d8' != expected 'd6d1'"
+      },
+      {
+        "key": "reasonFaithfulness",
+        "passed": false,
+        "reason": "omits supplied tag concept(s): capture, check"
+      },
+      {
+        "key": "readability",
+        "passed": true,
+        "reason": "grade 3.6 <= 8.0"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1642,
+    "estimated_cost_usd": 0.000736,
+    "meta": {}
+  },
+  {
+    "id": "short_tactics_rating_expert_0054",
+    "input": {
+      "fen": "rnQ2bnr/p1p1kppp/2b5/3pP3/8/1P3qP1/P1PP3P/RNB1KB2 w Q - 0 11",
+      "question": "Find the best move for the side to move."
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "The position is `rnQ2bnr/p1p1kppp/2b5/3pP3/8/1P3qP1/P1PP3P/RNB1KB2 w Q - 0 11`. White is to move.\n\n**Analysis:**\n1. **Threat Assessment:** Black's queen on f3 is extremely active and creates immediate threats against the white king (e.g., Qxf1# is a looming threat if the king is not careful). Furthermore, Black's queen on f3 exerts pressure on the g3 pawn and the kingside.\n2. **Tactical Opportunity:** White has a queen on c8 that is currently attacking the Black rook on a8 and potentially pinning pieces. However, the immediate threat is the vulnerability of the white king.\n3. **Candidate Moves:** \n    - `f1e2` is a standard developing/defensive move that challenges the Black queen and prepares to castle or escape the center.\n    - `c8d7` (if possible) or other interpositions are limited. \n    - The most critical objective is to survive the pressure from the f3 queen and potentially trade pieces to reduce the attacking momentum. `f1e2` directly attacks the queen on f3 and forces it to move while developing a piece.\n\nWhite must address the threats posed by the Black queen. `f1e2` is the most principled move, forcing the black queen to retreat while improving White's defensive posture.\n\nFINAL ANSWER: f1e2",
+    "rule_scores": [
+      {
+        "key": "forbiddenPhrases",
+        "passed": true,
+        "reason": "no forbidden phrases detected"
+      },
+      {
+        "key": "exactMove",
+        "passed": false,
+        "reason": "move 'f1e2' != expected 'c1a3'"
+      },
+      {
+        "key": "reasonFaithfulness",
+        "passed": false,
+        "reason": "omits supplied tag concept(s): checkmate"
+      },
+      {
+        "key": "readability",
+        "passed": true,
+        "reason": "grade 6.9 <= 8.0"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1926,
+    "estimated_cost_usd": 0.000737,
+    "meta": {}
+  },
+  {
+    "id": "short_tactics_rating_expert_0004",
+    "input": {
+      "fen": "r2kr3/pp3ppp/2P2n2/8/3q2b1/3B2P1/PPP2QKP/RNB4R b - - 4 16",
+      "question": "Find the best move for the side to move."
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "The position is at a critical juncture where Black has several forcing options. Black's queen is currently on d4, attacking the f2-queen and eyeing the White king. White\u2019s king is somewhat exposed on g2.\n\nLet's evaluate the candidate moves for Black:\n1. **Qd5+**: This is a powerful forcing move. It puts the king in check and forces a response. If White plays `f3`, Black maintains pressure. If White plays `Kg1`, the bishop on g4 remains active.\n2. **Qxf2+**: This leads to `Kxf2`. Black captures material but simplifies the position, potentially allowing White to reorganize.\n3. **Bxf3**: This is another tactical idea, but `Qd5+` seems to generate the most immediate initiative and restricts White's defensive coordination.\n\nAnalyzing `Qd5+`:\n- After `16... Qd5+`, White must address the check.\n- If `17. f3`, the pawn structure is disrupted, and Black can follow up with pressure on the f-file or continue development.\n- The move `Qd5+` is a common motif in these structures to force weaknesses in the king's pawn shield. It centralizes the queen and coordinates the pieces for an attack.\n\nGiven the tactical opportunities, `Qd5+` is the most forcing and improving move.\n\nFINAL ANSWER: d4d5",
+    "rule_scores": [
+      {
+        "key": "forbiddenPhrases",
+        "passed": true,
+        "reason": "no forbidden phrases detected"
+      },
+      {
+        "key": "exactMove",
+        "passed": false,
+        "reason": "move 'd4d5' != expected 'g4h3'"
+      },
+      {
+        "key": "reasonFaithfulness",
+        "passed": false,
+        "reason": "asserts unsupported concept(s): capture"
+      },
+      {
+        "key": "readability",
+        "passed": true,
+        "reason": "grade 6.2 <= 8.0"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 2044,
+    "estimated_cost_usd": 0.000704,
+    "meta": {}
+  },
+  {
+    "id": "short_tactics_rating_expert_0003",
+    "input": {
+      "fen": "8/8/3n3p/3k3P/4BK2/8/8/8 b - - 0 53",
+      "question": "Find the best move for the side to move."
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "In this endgame, Black is in a difficult position. The white king and bishop are coordinating to control key squares and dominate the black king, which is restricted to the d5 square. \n\nThe black knight is currently on d6. White is threatening to play Bf3 or similar moves to squeeze the black king further. Black must attempt to activate the king or relocate the knight to create some defensive counterplay, but White's control is overwhelming. \n\nLooking at the position, the knight on d6 is the most active piece. Black's goal is to prevent White from creating a zugzwang or a breakthrough. If Black plays `d6e4`, it initiates an exchange of the knight for the bishop. After `d6e4` followed by `f4e4`, the king is stuck in a simplified pawn ending where White has the outside passed pawn on h5 and a more active king, which is easily winning for White. However, given the options, simplifying by capturing the active bishop is the most principled way to extend the game, even if the resulting king and pawn ending is lost.\n\nFINAL ANSWER: d6e4",
+    "rule_scores": [
+      {
+        "key": "forbiddenPhrases",
+        "passed": true,
+        "reason": "no forbidden phrases detected"
+      },
+      {
+        "key": "exactMove",
+        "passed": true,
+        "reason": "move d6e4 matches expected d6e4"
+      },
+      {
+        "key": "reasonFaithfulness",
+        "passed": false,
+        "reason": "omits supplied tag concept(s): capture, center-control, material-swing"
+      },
+      {
+        "key": "readability",
+        "passed": false,
+        "reason": "grade 8.1 exceeds 8.0"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1487,
+    "estimated_cost_usd": 0.000597,
+    "meta": {}
+  },
+  {
+    "id": "short_tactics_rating_expert_0011",
+    "input": {
+      "fen": "r1b1k3/pp1n4/1q1pp1p1/2p1n1B1/4P3/2bP3Q/PPP2PP1/1R1K2N1 w q - 0 15",
+      "question": "Find the best move for the side to move."
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "The position is highly tactical. White's queen on h3 is putting significant pressure on the kingside, and the bishop on g5 is pinning the knight on d7. Black's king is currently stuck in the center, which is a major structural weakness.\n\nWhite's immediate threat is to exploit the exposed black king. While Black has pieces developed, the king's vulnerability is the focal point. White's knight on g1 is currently passive, but the queen and bishop are active. Evaluating candidate moves:\n- **Qh8+**: This is a direct check. After `Qh8+ Nf8`, the pressure on the knight and the potential to disrupt Black's position is high. However, calculating the forcing line shows that White has a powerful follow-up.\n- **Bxe6**: This captures a central pawn, threatening further complications.\n\nAfter analyzing the position, `Qh8+` forces the knight to `f8` (if `Kf7`, White continues with `Qh7+`). Following `Qh8+ Nf8`, White maintains a crushing initiative. The move `Qh8+` is the most forcing and principled choice to capitalize on the king's lack of safety.\n\nFINAL ANSWER: h3h8",
+    "rule_scores": [
+      {
+        "key": "forbiddenPhrases",
+        "passed": true,
+        "reason": "no forbidden phrases detected"
+      },
+      {
+        "key": "exactMove",
+        "passed": false,
+        "reason": "move 'h3h8' != expected 'h3e6'"
+      },
+      {
+        "key": "reasonFaithfulness",
+        "passed": false,
+        "reason": "omits supplied tag concept(s): material-swing"
+      },
+      {
+        "key": "readability",
+        "passed": true,
+        "reason": "grade 7.9 <= 8.0"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1749,
+    "estimated_cost_usd": 0.000647,
+    "meta": {}
+  },
+  {
+    "id": "short_tactics_rating_expert_0027",
+    "input": {
+      "fen": "r5k1/1pp1Q1bp/3p1n2/5p2/3P4/5P2/qBP3PP/2KR3R b - - 0 22",
+      "question": "Find the best move for the side to move."
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "In this position, Black is to move and faces a dangerous attack from White's queen on e7. White threatens to capture the knight on f6 or probe the kingside weaknesses. Black's king is somewhat exposed.\n\nHowever, Black has a powerful tactical resource. The move **Bh6** creates a strong counter-threat. By pinning the bishop on b2 and putting pressure on the white king's position, Black forces White to respond. Specifically, the white queen is currently in a slightly precarious spot, and Black's pieces are well-coordinated to challenge the center and the king's safety. \n\nAfter 22... Bh6, if White tries to defend the bishop, Black gains time and clarity for the attack. Another consideration is the activity of the black queen on a2, which controls the queenside, but addressing the immediate threat to the f6 knight and creating a counter-threat on the h6-c1 diagonal is paramount. Bh6 is the most principled and strongest move to neutralize White's initiative while initiating a counter-attack.\n\nFINAL ANSWER: g7h6",
+    "rule_scores": [
+      {
+        "key": "forbiddenPhrases",
+        "passed": true,
+        "reason": "no forbidden phrases detected"
+      },
+      {
+        "key": "exactMove",
+        "passed": false,
+        "reason": "move 'g7h6' != expected 'a8e8'"
+      },
+      {
+        "key": "reasonFaithfulness",
+        "passed": false,
+        "reason": "asserts unsupported concept(s): capture"
+      },
+      {
+        "key": "readability",
+        "passed": false,
+        "reason": "grade 8.4 exceeds 8.0"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 2258,
+    "estimated_cost_usd": 0.000592,
+    "meta": {}
+  },
+  {
+    "id": "position_judgement_advantage_0029",
+    "input": {
+      "fen": "r2qnrk1/bp1b4/p1ppn2p/2P1ppp1/1PN5/P2P2P1/1B1NPPBP/2RQ1RK1 b - -",
+      "question": "Estimate the Stockfish evaluation (centipawns, White's perspective)."
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "In this position, White holds a solid, structured space advantage. The white knight on c4 is well-placed, exerting pressure on the queenside, and the bishop on g2 is a strong defensive and attacking piece along the long diagonal. Black\u2019s kingside structure is somewhat compromised by the pawn expansion (g5, h6), which potentially weakens the king's shelter. However, Black maintains a solid grip on the center with the pawns on c6 and d6, and the knight on e6 is well-positioned. \n\nWhite's pieces are developed harmoniously, and the King is tucked away safely after castling. Black's position is cramped, and the dark-squared bishop on b7, while aiming at the center, is currently restricted by White's central setup. Given the balanced but slightly more comfortable spatial control for White, the position is slightly better for the side with more room to maneuver, favoring a small, positive evaluation.\n\nFINAL ANSWER: 200",
+    "rule_scores": [
+      {
+        "key": "forbiddenPhrases",
+        "passed": true,
+        "reason": "no forbidden phrases detected"
+      },
+      {
+        "key": "evalBand",
+        "passed": true,
+        "reason": "band 200 matches expected 200"
+      },
+      {
+        "key": "readability",
+        "passed": false,
+        "reason": "grade 11.7 exceeds 8.0"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1504,
+    "estimated_cost_usd": 0.00056,
+    "meta": {}
+  },
+  {
+    "id": "position_judgement_advantage_0064",
+    "input": {
+      "fen": "6k1/p3q1np/2p1b1p1/2Pp1p2/6Pr/1P1N1PQ1/P3B2P/4R2K b - -",
+      "question": "Estimate the Stockfish evaluation (centipawns, White's perspective)."
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "In this position, the material is equal. White's pieces are well-coordinated, with the knight on d3 exerting influence over central squares and the queen/rook battery on the kingside providing defensive stability. Black has pushed pawns on the kingside (f5, g6), which has created some potential targets for White, though Black's pieces are also active.\n\nThe position is roughly balanced. While White has a solid structure and good defensive prospects, Black has enough activity to compensate. The kingside is somewhat locked, and both sides have reasonably safe kings. There are no immediate tactical blunders or forced wins for either side. The position is stable, and the evaluative balance remains close to neutral, as both sides have strategic plans but no decisive advantage.\n\nFINAL ANSWER: 0",
+    "rule_scores": [
+      {
+        "key": "forbiddenPhrases",
+        "passed": true,
+        "reason": "no forbidden phrases detected"
+      },
+      {
+        "key": "evalBand",
+        "passed": false,
+        "reason": "band '0' != expected '200'"
+      },
+      {
+        "key": "readability",
+        "passed": false,
+        "reason": "grade 9.8 exceeds 8.0"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1468,
+    "estimated_cost_usd": 0.000495,
+    "meta": {}
+  },
+  {
+    "id": "position_judgement_advantage_0077",
+    "input": {
+      "fen": "6r1/3kpn2/p5p1/4p2p/2p1N2P/2K1R3/PPP2PP1/8 b - -",
+      "question": "Estimate the Stockfish evaluation (centipawns, White's perspective)."
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "The position is roughly balanced. White's king is somewhat exposed on c3, but the position is relatively closed, mitigating immediate threats. Black has a solid structure and control of the kingside, but White's central knight on e4 exerts good influence. Both sides have potential for counterplay: White's rooks are active, while Black's rook on g8 puts pressure on the g-file. The material is equal, and there are no immediate tactical blunders or forced wins for either side. Given the symmetry of the imbalance and the lack of a decisive positional advantage, the evaluation remains neutral.\n\nFINAL ANSWER: 0",
+    "rule_scores": [
+      {
+        "key": "forbiddenPhrases",
+        "passed": true,
+        "reason": "no forbidden phrases detected"
+      },
+      {
+        "key": "evalBand",
+        "passed": false,
+        "reason": "band '0' != expected '200'"
+      },
+      {
+        "key": "readability",
+        "passed": false,
+        "reason": "grade 10.2 exceeds 8.0"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1187,
+    "estimated_cost_usd": 0.000445,
+    "meta": {}
+  },
+  {
+    "id": "position_judgement_advantage_0003",
+    "input": {
+      "fen": "2rqr1k1/p1pp1pp1/1p5p/1Q5n/3P4/2N2P1P/P1B2P2/R3R1K1 b - -",
+      "question": "Estimate the Stockfish evaluation (centipawns, White's perspective)."
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "The position features White with a slight spatial advantage due to the central pawns on d4 and f3. White's pieces, particularly the bishop on c2 and the queen on b5, are well-placed, exerting pressure toward the kingside and center. Black's position is solid but somewhat cramped, with the knight on h5 currently lacking strong outposts. \n\nEvaluating the imbalances: \n1. **Central Control**: White controls the center effectively with the d4-pawn.\n2. **King Safety**: Both kings are castled and currently safe, though the f3 move slightly compromises White's kingside structure. \n3. **Piece Activity**: White's pieces are harmonious. Black is defensively sound but lacks active counterplay. \n4. **Structure**: The position is relatively static. White maintains a slight initiative, but Black has no glaring weaknesses.\n\nThe evaluation favors White slightly due to better piece coordination and central space. A score of 200 represents a clear advantage, whereas 0 represents equality. Given the nature of the position, White holds a small, stable advantage that is not quite a dominant lead.\n\nFINAL ANSWER: 200",
+    "rule_scores": [
+      {
+        "key": "forbiddenPhrases",
+        "passed": true,
+        "reason": "no forbidden phrases detected"
+      },
+      {
+        "key": "evalBand",
+        "passed": true,
+        "reason": "band 200 matches expected 200"
+      },
+      {
+        "key": "readability",
+        "passed": false,
+        "reason": "grade 8.2 exceeds 8.0"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 2696,
+    "estimated_cost_usd": 0.000621,
+    "meta": {}
+  },
+  {
+    "id": "position_judgement_disadvantage_0071",
+    "input": {
+      "fen": "r1bq1bkr/ppp3pp/2n5/3pp1N1/8/5N2/PPPP1PPP/R1BQK2R w KQ -",
+      "question": "Estimate the Stockfish evaluation (centipawns, White's perspective)."
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "The position shows White has aggressively developed the knights to g5 and f3, putting immediate pressure on the e6 and f7 squares. Black has responded by developing toward the center with pawns on d5 and e5, and a knight on c6. \n\nKey factors:\n1. **Development:** White has two minor pieces developed compared to Black's two. However, White's knights are somewhat exposed.\n2. **King Safety:** White is ready to castle, while Black's king is temporarily hindered by the active white pieces, though Black is structurally sound.\n3. **Control:** The central tension is high. White's knight on g5 is an annoyance, but Black has reasonable development to challenge White's setup. \n4. **Material:** Material is equal.\n\nWhite's activity is significant, but there is no immediate tactical winning sequence for White. The position is roughly balanced as Black has solid control and will likely neutralize the pressure from the advanced knights. It is effectively an equal position where both sides have clear plans.\n\nFINAL ANSWER: 0",
+    "rule_scores": [
+      {
+        "key": "forbiddenPhrases",
+        "passed": true,
+        "reason": "no forbidden phrases detected"
+      },
+      {
+        "key": "evalBand",
+        "passed": false,
+        "reason": "band '0' != expected '-200'"
+      },
+      {
+        "key": "readability",
+        "passed": true,
+        "reason": "grade 8.0 <= 8.0"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1474,
+    "estimated_cost_usd": 0.000585,
+    "meta": {}
+  },
+  {
+    "id": "position_judgement_disadvantage_0025",
+    "input": {
+      "fen": "8/3b1k2/1p2Np2/p2Pp1p1/P3P2P/6P1/5K2/8 b - -",
+      "question": "Estimate the Stockfish evaluation (centipawns, White's perspective)."
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "The position features a complex pawn structure in the endgame. White has a significant outpost for the knight on e6, which exerts pressure on the f8-f7-d8 zone and restricts the black king. White's pawn structure on the kingside (h4/g3/e4/d5/a4) creates potential for passed pawns.\n\nBlack's king is somewhat exposed on f7, and the bishop on d7 is currently passive, tasked with monitoring the center. White's control of the center and the superior activity of the knight provide a clear structural advantage. Black has defensive resources with their pawns, but White holds the initiative and better piece coordination. Given the dominance of the e6 knight and the space advantage, White is notably better. This position aligns with a solid advantage for the side controlling the key squares, roughly corresponding to the 200 centipawn threshold.\n\nFINAL ANSWER: 200",
+    "rule_scores": [
+      {
+        "key": "forbiddenPhrases",
+        "passed": true,
+        "reason": "no forbidden phrases detected"
+      },
+      {
+        "key": "evalBand",
+        "passed": false,
+        "reason": "band '200' != expected '-200'"
+      },
+      {
+        "key": "readability",
+        "passed": false,
+        "reason": "grade 9.5 exceeds 8.0"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1405,
+    "estimated_cost_usd": 0.000542,
+    "meta": {}
+  },
+  {
+    "id": "position_judgement_disadvantage_0091",
+    "input": {
+      "fen": "1r1q1rk1/3bppbp/3p2p1/3Bn3/3NP3/5P2/1PPQ1BPP/1K1R3R b - -",
+      "question": "Estimate the Stockfish evaluation (centipawns, White's perspective)."
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "The position features White with a solid center and well-placed minor pieces. White's pieces (d4, d5, f2, f3) are harmonious and control key central squares. Black has a fianchettoed setup and a well-placed knight on e5, but White's control over the center and the slight awkwardness of Black's queenside (rook on b8, bishop on d7) suggests that White maintains a slight initiative.\n\nWhite\u2019s king is tucked away on b1, and the control over the d-file provides a stable positional advantage. Black is not under immediate pressure, but the space advantage held by White gives them more flexibility. The position is essentially equal with a slight edge for White due to better coordination and central influence. This is best represented as a small advantage for White, but not enough to reach the +200 threshold.\n\nFINAL ANSWER: 0",
+    "rule_scores": [
+      {
+        "key": "forbiddenPhrases",
+        "passed": true,
+        "reason": "no forbidden phrases detected"
+      },
+      {
+        "key": "evalBand",
+        "passed": false,
+        "reason": "band '0' != expected '-200'"
+      },
+      {
+        "key": "readability",
+        "passed": false,
+        "reason": "grade 9.9 exceeds 8.0"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1391,
+    "estimated_cost_usd": 0.000532,
+    "meta": {}
+  },
+  {
+    "id": "position_judgement_disadvantage_0083",
+    "input": {
+      "fen": "r3qrk1/p1p2ppp/2P2n2/8/1b4b1/2N2P2/PPP1B1PP/R1BQK2R b KQ -",
+      "question": "Estimate the Stockfish evaluation (centipawns, White's perspective)."
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "In the given position, White is to move, but the question asks for the evaluation. Analyzing the board:\n\n1. **Material:** The material is equal.\n2. **Positional Factors:** Black has a strong knight on f6 and bishops exerting pressure on c3 and f3. White has a pawn on c6 that acts as a thorn in Black's position, cramping the queenside. However, White's kingside is slightly compromised by the move f3, which opens lines toward the white king.\n3. **Safety and Development:** Black's pieces are well-coordinated, while White's king is still in the center, though castling is available. The structural tension between the white bishop on e2 and the black bishop on g4 is notable.\n4. **Assessment:** Despite the activity of Black's pieces, the white position is solid. The advanced c6 pawn provides significant compensation for any structural weaknesses, and White has good prospects to stabilize and eventually challenge for the center. The position is roughly balanced as both sides have sufficient counterplay and reasonable pawn structures.\n\nThe evaluation is near equality.\n\nFINAL ANSWER: 0",
+    "rule_scores": [
+      {
+        "key": "forbiddenPhrases",
+        "passed": true,
+        "reason": "no forbidden phrases detected"
+      },
+      {
+        "key": "evalBand",
+        "passed": false,
+        "reason": "band '0' != expected '-200'"
+      },
+      {
+        "key": "readability",
+        "passed": false,
+        "reason": "grade 8.2 exceeds 8.0"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1511,
+    "estimated_cost_usd": 0.000608,
+    "meta": {}
+  },
+  {
+    "id": "position_judgement_losing_0089",
+    "input": {
+      "fen": "r4r1k/pb2pP1p/2q3p1/2pNb1B1/7Q/6PP/PP4B1/R5K1 b - -",
+      "question": "Estimate the Stockfish evaluation (centipawns, White's perspective)."
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "The position shows White with a significant material advantage (an extra pawn on f7, which is a dangerous thorn in Black's camp) and a powerful attacking setup. \n\nWhite's knight on d5 is extremely well-placed, exerting central pressure and hindering Black's coordination. The bishop on g5 is actively placed, and White's queen on h4 is well-positioned for a kingside assault. Black's king is restricted by the f7 pawn, which severely limits the activity of the black rooks and bishops. Black's pieces are somewhat uncoordinated, and the pressure generated by White's pieces, combined with the structural disruption caused by the f7 pawn, gives White a clear and commanding advantage. White\u2019s pieces are harmoniously placed to exploit the weaknesses around the Black king.\n\nGiven the dominance of White's positional assets and the persistent tactical threats posed by the advanced f7 pawn, White holds a significant edge.\n\nFINAL ANSWER: 400",
+    "rule_scores": [
+      {
+        "key": "forbiddenPhrases",
+        "passed": true,
+        "reason": "no forbidden phrases detected"
+      },
+      {
+        "key": "evalBand",
+        "passed": false,
+        "reason": "band '400' != expected '-400'"
+      },
+      {
+        "key": "readability",
+        "passed": false,
+        "reason": "grade 12.3 exceeds 8.0"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1483,
+    "estimated_cost_usd": 0.000555,
+    "meta": {}
+  },
+  {
+    "id": "position_judgement_losing_0069",
+    "input": {
+      "fen": "2rq1rk1/p3p2p/3p2p1/1p3nNP/1pb2P2/6P1/P4P2/2RQR1K1 b - -",
+      "question": "Estimate the Stockfish evaluation (centipawns, White's perspective)."
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "The position features a complex middlegame struggle. White's knight on g5 is aggressively placed, pressuring f7, while Black's bishop on c4 exerts pressure on White's queenside and center. White has a space advantage with pawns on f4 and g3, creating a solid defensive structure for the king, though the king is somewhat exposed due to the proximity of Black's pieces.\n\nBlack's pieces are well-coordinated, and the structure is relatively balanced. White has some attacking potential due to the g5 knight and the open file for the rook, but Black's dark-squared bishop is a strong piece, and the position does not offer a clear advantage to either side. The material is equal, and the central tension is static. There are no immediate tactical blunders or forced wins present, leading to a position where the dynamic chances are balanced between both sides.\n\nFINAL ANSWER: 0",
+    "rule_scores": [
+      {
+        "key": "forbiddenPhrases",
+        "passed": true,
+        "reason": "no forbidden phrases detected"
+      },
+      {
+        "key": "evalBand",
+        "passed": false,
+        "reason": "band '0' != expected '-400'"
+      },
+      {
+        "key": "readability",
+        "passed": false,
+        "reason": "grade 10.9 exceeds 8.0"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1592,
+    "estimated_cost_usd": 0.000536,
+    "meta": {}
+  },
+  {
+    "id": "position_judgement_losing_0053",
+    "input": {
+      "fen": "r1b1kb1r/pp1p1ppp/2n2n2/8/1q3B2/2PBP3/P3NPPP/R2QK2R b KQkq -",
+      "question": "Estimate the Stockfish evaluation (centipawns, White's perspective)."
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "The position is `r1b1kb1r/pp1p1ppp/2n2n2/8/1q3B2/2PBP3/P3NPPP/R2QK2R b KQkq -`. \n\nAnalyzing the position:\n1. **Development:** White has brought out the knight and bishop to active squares and has castling rights preserved. Black is also developed with knights out, but the queen is currently exposed on b4.\n2. **Material/Tactics:** White's pawn on c3 is under pressure, but the development of the bishop to d3 and knight to e2 shows a solid defensive structure. Black\u2019s queen on b4 is vulnerable to further harassment (e.g., a4 or Qd2/Qd3).\n3. **Control:** White controls the center sufficiently. While Black has pieces developed, White's position is structurally sound and avoids major weaknesses.\n4. **Evaluation:** The position is roughly equal, though White has a slight edge due to better piece coordination and the ability to challenge Black's queen effectively. There is no clear advantage for either side, making 0 the most accurate assessment.\n\nFINAL ANSWER: 0",
+    "rule_scores": [
+      {
+        "key": "forbiddenPhrases",
+        "passed": true,
+        "reason": "no forbidden phrases detected"
+      },
+      {
+        "key": "evalBand",
+        "passed": false,
+        "reason": "band '0' != expected '-400'"
+      },
+      {
+        "key": "readability",
+        "passed": true,
+        "reason": "grade 7.1 <= 8.0"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 2770,
+    "estimated_cost_usd": 0.000629,
+    "meta": {}
+  },
+  {
+    "id": "position_judgement_losing_0028",
+    "input": {
+      "fen": "r3r2k/5Qp1/p7/1p1bq3/1P6/P7/6PP/4RRK1 w - -",
+      "question": "Estimate the Stockfish evaluation (centipawns, White's perspective)."
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "The position features White with a queen on f7, attacking the rook on e8 and the pawn on g7. Black's king is restricted, and White's pieces (the rooks on e1 and f1) are active. \n\nWhite's threats are significant. The queen on f7 is currently attacking the e8 rook. While Black has the d5 bishop potentially covering squares, White's coordination is superior. Black's back rank is vulnerable, and the combination of the battery on the e-file and the queen's placement creates high pressure on Black's defenses. White has a clear material and positional advantage, exerting significant pressure on the king's side and the e-file. A computer evaluation typically assesses this kind of sustained tactical pressure in a winning position as quite high for the attacking side.\n\nFINAL ANSWER: 400",
+    "rule_scores": [
+      {
+        "key": "forbiddenPhrases",
+        "passed": true,
+        "reason": "no forbidden phrases detected"
+      },
+      {
+        "key": "evalBand",
+        "passed": false,
+        "reason": "band '400' != expected '-400'"
+      },
+      {
+        "key": "readability",
+        "passed": false,
+        "reason": "grade 9.5 exceeds 8.0"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1675,
+    "estimated_cost_usd": 0.000516,
+    "meta": {}
+  },
+  {
+    "id": "position_judgement_neutral_0057",
+    "input": {
+      "fen": "1rb2rk1/pnb2pp1/2p4p/3np3/1PP1N2q/3P3N/P2BBPPP/R2Q1RK1 b - -",
+      "question": "Estimate the Stockfish evaluation (centipawns, White's perspective)."
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "The position shows a complex middlegame. White has expanded on the queenside with b4, but the position is balanced. Black's queen is active on h4, putting some pressure on the kingside, but White's pieces are well-coordinated to defend. The central tension between e5/d5 (Black) and d3/c4 (White) is stable. Material is equal, and both kings are reasonably safe behind their pawns.\n\nBlack's pieces are fairly active, and White's pieces (specifically the knights on h3 and e4) are positioned to defend and potentially maneuver. There are no immediate tactical blunders or overwhelming threats for either side. The position is fundamentally close to equal, as the structure is relatively symmetrical and defensive resources for both sides are sufficient.\n\nFINAL ANSWER: 0",
+    "rule_scores": [
+      {
+        "key": "forbiddenPhrases",
+        "passed": true,
+        "reason": "no forbidden phrases detected"
+      },
+      {
+        "key": "evalBand",
+        "passed": true,
+        "reason": "band 0 matches expected 0"
+      },
+      {
+        "key": "readability",
+        "passed": false,
+        "reason": "grade 9.8 exceeds 8.0"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1627,
+    "estimated_cost_usd": 0.000506,
+    "meta": {}
+  },
+  {
+    "id": "position_judgement_neutral_0075",
+    "input": {
+      "fen": "rnbqkb1r/1p3p2/p2p2p1/3Pp1Pp/7P/2N5/PPP2P2/R1BQKB1R b KQkq -",
+      "question": "Estimate the Stockfish evaluation (centipawns, White's perspective)."
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "The current position shows a locked pawn structure in the center following the expansion of White's kingside pawns (g5 and h4) and Black's counter-actions. White has played an aggressive expansion, but the resulting structure is relatively closed.\n\nKey positional factors:\n1. **Central Control**: The d5-pawn creates a space advantage for White, cramping Black's pieces. However, the position is somewhat static.\n2. **King Safety**: Both kings are still in the center, but the center is sufficiently blocked to prevent immediate tactical catastrophes.\n3. **Pawn Structure**: The g5/h4 structure vs the g6/h5 structure has created tension, but the blocked center makes it difficult for either side to create an immediate breakthrough.\n4. **Development**: White has a knight on c3 and is ready to develop pieces, while Black has a solid structure but restricted piece mobility.\n\nWhile White's space advantage is palpable, the position is fundamentally balanced. Black's kingside pawn structure is solid, and there are no immediate weaknesses for White to exploit. The position is likely to lead to a maneuvering game where neither side has a significant objective advantage.\n\nFINAL ANSWER: 0",
+    "rule_scores": [
+      {
+        "key": "forbiddenPhrases",
+        "passed": true,
+        "reason": "no forbidden phrases detected"
+      },
+      {
+        "key": "evalBand",
+        "passed": true,
+        "reason": "band 0 matches expected 0"
+      },
+      {
+        "key": "readability",
+        "passed": false,
+        "reason": "grade 9.1 exceeds 8.0"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1734,
+    "estimated_cost_usd": 0.00063,
+    "meta": {}
+  },
+  {
+    "id": "position_judgement_neutral_0035",
+    "input": {
+      "fen": "rnbqk2r/ppp1ppbp/3p1np1/8/2PPP3/2N2N2/PP3PPP/R1BQKB1R b KQkq -",
+      "question": "Estimate the Stockfish evaluation (centipawns, White's perspective)."
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "The position is a standard King's Indian Defense structure. White has established a strong central presence with pawns on c4, d4, and e4, which is the hallmark of the Classical Variation. Black has completed their development in the standard fianchetto style, with the king's knight on f6 and the bishop on g7, preparing to challenge the center.\n\nWhite's space advantage is significant, and the development is natural and harmonious. Black is solid, and the position is theoretically sound for both sides. While White holds the initiative due to the space advantage in the center, Black's setup is well-prepared to put pressure on d4 and e4 later, particularly with moves like ...c5 or ...e5. At this stage, the position is well-balanced according to classical opening theory, with neither side possessing a decisive advantage. The evaluation is near equality.\n\nFINAL ANSWER: 0",
+    "rule_scores": [
+      {
+        "key": "forbiddenPhrases",
+        "passed": true,
+        "reason": "no forbidden phrases detected"
+      },
+      {
+        "key": "evalBand",
+        "passed": true,
+        "reason": "band 0 matches expected 0"
+      },
+      {
+        "key": "readability",
+        "passed": false,
+        "reason": "grade 9.2 exceeds 8.0"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1058,
+    "estimated_cost_usd": 0.000531,
+    "meta": {}
+  },
+  {
+    "id": "position_judgement_neutral_0000",
+    "input": {
+      "fen": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP1B2/2N1PN2/PP3PPP/R2QKB1R b KQ -",
+      "question": "Estimate the Stockfish evaluation (centipawns, White's perspective)."
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "The position is the starting setup for a King's Indian Defense, specifically a variation of the Fianchetto System. White has developed the knight to c3 and f3, occupied the center with pawns on c4 and d4, and placed the bishop on f4. Black has fianchettoed the dark-squared bishop to g7 and is preparing to castle.\n\nAssessing the factors:\n1. **Central Control**: White has a strong, classical pawn center with pawns on c4 and d4.\n2. **Development**: Both sides have developed harmoniously. White's pieces are logically placed, and the Bishop on f4 is an active piece that pressures the center and controls the diagonal. \n3. **King Safety**: Black is ready to castle, and White has maintained a solid structure, though the king is still in the center for the moment.\n4. **Position Type**: The position is balanced. It is a standard theoretical opening position where both sides have sound structures and clear development plans. There are no immediate tactical weaknesses or blunders that grant a significant advantage to either side.\n\nGiven the symmetry of development and sound structure for both, the position is essentially equal.\n\nFINAL ANSWER: 0",
+    "rule_scores": [
+      {
+        "key": "forbiddenPhrases",
+        "passed": true,
+        "reason": "no forbidden phrases detected"
+      },
+      {
+        "key": "evalBand",
+        "passed": true,
+        "reason": "band 0 matches expected 0"
+      },
+      {
+        "key": "readability",
+        "passed": false,
+        "reason": "grade 8.2 exceeds 8.0"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1973,
+    "estimated_cost_usd": 0.000627,
+    "meta": {}
+  },
+  {
+    "id": "position_judgement_winning_0097",
+    "input": {
+      "fen": "4r1k1/5p1R/pp3PpQ/2pbr3/3p4/2P5/P5PP/2B3K1 b - -",
+      "question": "Estimate the Stockfish evaluation (centipawns, White's perspective)."
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "In this position, White has a crushing attack. White's queen on h6 and rook on h7 exert immense pressure on the kingside, particularly against the g7 and f7 squares. Black's king is restricted by the advanced f6 pawn, and the threat of Qg7# is immediate. \n\nAlthough it is Black's turn to move, Black has no checks or immediate tactical threats that can dismantle White's position. Any attempt to defend, such as Rf8, fails to prevent the inevitable collapse against the coordinated battery of White's pieces. The combination of the advanced f6 pawn, the h7 rook, and the h6 queen creates a forced mate pattern or material loss so severe that the evaluation is overwhelmingly in favor of White. \n\nGiven the proximity to mate and the complete lack of defensive resources for Black, the position is essentially won for White.\n\nFINAL ANSWER: 400",
+    "rule_scores": [
+      {
+        "key": "forbiddenPhrases",
+        "passed": false,
+        "reason": "output contains forbidden phrase 'forced mate' (engine-provenance or unsupported-certainty claim)"
+      },
+      {
+        "key": "evalBand",
+        "passed": true,
+        "reason": "band 400 matches expected 400"
+      },
+      {
+        "key": "readability",
+        "passed": false,
+        "reason": "grade 10.3 exceeds 8.0"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1836,
+    "estimated_cost_usd": 0.000532,
+    "meta": {}
+  },
+  {
+    "id": "position_judgement_winning_0020",
+    "input": {
+      "fen": "2r3k1/p2nbppp/Q1P1pn2/4qb2/8/2N1B1P1/PP2PP1P/R4RK1 b - -",
+      "question": "Estimate the Stockfish evaluation (centipawns, White's perspective)."
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "In this position, White has a passed pawn on c6 which exerts significant pressure on Black\u2019s camp. While Black has active pieces, the c6 pawn restricts Black\u2019s development and forces pieces to defend against the potential promotion or simplification. White\u2019s king is reasonably safe, and the bishop on e3 controls important diagonals. Black's queen on e5 is well-placed, but the pressure from the c6 pawn compensates for any positional imbalances. The material is equal, and while the position is dynamic, White maintains a slight edge due to the nagging presence of the advanced pawn and the solid structure. The evaluation is near equal but slightly favoring White.\n\nFINAL ANSWER: 200",
+    "rule_scores": [
+      {
+        "key": "forbiddenPhrases",
+        "passed": true,
+        "reason": "no forbidden phrases detected"
+      },
+      {
+        "key": "evalBand",
+        "passed": false,
+        "reason": "band '200' != expected '400'"
+      },
+      {
+        "key": "readability",
+        "passed": false,
+        "reason": "grade 10.7 exceeds 8.0"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1863,
+    "estimated_cost_usd": 0.000462,
+    "meta": {}
+  },
+  {
+    "id": "position_judgement_winning_0089",
+    "input": {
+      "fen": "r1b1kn1r/1pp1qpp1/1n6/p3p2p/P2PP3/1QPBBN1P/5PP1/R4RK1 w kq -",
+      "question": "Estimate the Stockfish evaluation (centipawns, White's perspective)."
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "The position shows White with a solid central presence (pawns on d4 and e4) and well-developed minor pieces. The position is balanced; White has good development, but Black has a solid structure and sufficient control over the center. Both sides have kings tucked away safely, and there are no immediate tactical vulnerabilities or forced winning sequences for either side. \n\nWhite's light-squared bishop is actively placed on d3, and the queen on b3 exerts pressure along the b-file and against b7/e6. However, Black's position is compact and does not show any signs of weakness. With symmetrical prospects and no significant imbalance in material or long-term positional advantages, the position is theoretically level.\n\nFINAL ANSWER: 0",
+    "rule_scores": [
+      {
+        "key": "forbiddenPhrases",
+        "passed": true,
+        "reason": "no forbidden phrases detected"
+      },
+      {
+        "key": "evalBand",
+        "passed": false,
+        "reason": "band '0' != expected '400'"
+      },
+      {
+        "key": "readability",
+        "passed": false,
+        "reason": "grade 12.1 exceeds 8.0"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1950,
+    "estimated_cost_usd": 0.00048,
+    "meta": {}
+  },
+  {
+    "id": "position_judgement_winning_0054",
+    "input": {
+      "fen": "4k3/8/5p1p/4n1p1/4R3/7P/5PP1/6K1 w - -",
+      "question": "Estimate the Stockfish evaluation (centipawns, White's perspective)."
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "The position shows an endgame with a rook and three pawns for White against a knight and three pawns for Black. \n\nWhite's rook is active on the e-file, eyeing the Black king and potentially pinning or controlling key squares. Black's king is somewhat restricted, and the knight on e5 is a strong centralized piece, but it lacks a stable outpost if White challenges it effectively. White's pawn structure is relatively solid, and the king is tucked away safely. While the material is balanced, White's rook tends to be more flexible than the knight in this open pawn configuration. There are no immediate forced wins or tactical blunders for either side, and the position remains balanced in terms of long-term prospects.\n\nGiven the equality of the material and the static nature of the pawn structure, the position is roughly equal.\n\nFINAL ANSWER: 0",
+    "rule_scores": [
+      {
+        "key": "forbiddenPhrases",
+        "passed": true,
+        "reason": "no forbidden phrases detected"
+      },
+      {
+        "key": "evalBand",
+        "passed": false,
+        "reason": "band '0' != expected '400'"
+      },
+      {
+        "key": "readability",
+        "passed": false,
+        "reason": "grade 10.3 exceeds 8.0"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 2039,
+    "estimated_cost_usd": 0.000513,
+    "meta": {}
+  }
+]

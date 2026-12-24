@@ -1,0 +1,3702 @@
+[
+  {
+    "id": "spider_dev_0046",
+    "input": {
+      "question": "How many pets have a greater weight than 10?",
+      "db_id": "pets_1"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To answer this question, we need to find the number of pets that have a weight greater than 10. This can be achieved by querying the \"pets\" table, where the weight of each pet is stored. We will use a simple SELECT statement with a WHERE clause to filter the pets with a weight greater than 10 and then use the COUNT function to count the number of such pets.\n\n```sql\nSELECT COUNT(*) FROM pets WHERE weight > 10;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 4758,
+    "estimated_cost_usd": 0.000114,
+    "meta": {
+      "hardness": "easy",
+      "split": "hillclimb",
+      "db_id": "pets_1",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0056",
+    "input": {
+      "question": "How many different types of pet are there?",
+      "db_id": "pets_1"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To find the number of different types of pets, we need to look at the \"pets\" table, which contains a \"PetType\" column. We can use the `COUNT` function with `DISTINCT` to count the number of unique pet types. Since the question asks for the number of different types, we don't need to join this table with any other tables.\n\n```sql\nSELECT COUNT(DISTINCT PetType) FROM pets;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 4978,
+    "estimated_cost_usd": 0.000113,
+    "meta": {
+      "hardness": "easy",
+      "split": "hillclimb",
+      "db_id": "pets_1",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0117",
+    "input": {
+      "question": "What is the average miles per gallon(mpg) of the cars with 4 cylinders?",
+      "db_id": "car_1"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To find the average miles per gallon (mpg) of the cars with 4 cylinders, we need to focus on the \"CARS_DATA\" table, as it contains the relevant columns \"MPG\" and \"Cylinders\". Since the \"MPG\" column is of type text, we will need to convert it to a numeric type to perform the average calculation. We can filter the cars with 4 cylinders using the \"Cylinders\" column.\n\n```sql\nSELECT AVG(CAST(REPLACE(MPG, '.', '') AS REAL)) \nFROM CARS_DATA \nWHERE Cylinders = 4;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": false,
+        "reason": "result differs from gold \u2014 1 rows vs gold 1"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 5748,
+    "estimated_cost_usd": 0.000163,
+    "meta": {
+      "hardness": "easy",
+      "split": "hillclimb",
+      "db_id": "car_1",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0118",
+    "input": {
+      "question": "What is the average miles per gallon of all the cards with 4 cylinders?",
+      "db_id": "car_1"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To find the average miles per gallon of all the cards with 4 cylinders, we need to filter the `CARS_DATA` table to only include rows where `Cylinders` equals 4 and then calculate the average of the `MPG` column. Since the `MPG` column is of type `text`, we'll need to convert it to a numeric type before calculating the average.\n\n```sql\nSELECT AVG(CAST(REPLACE(MPG, '.', '') AS REAL)) \nFROM CARS_DATA \nWHERE Cylinders = 4;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": false,
+        "reason": "result differs from gold \u2014 1 rows vs gold 1"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 5775,
+    "estimated_cost_usd": 0.000158,
+    "meta": {
+      "hardness": "easy",
+      "split": "hillclimb",
+      "db_id": "car_1",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0144",
+    "input": {
+      "question": "What is the number of cars with more than 4 cylinders?",
+      "db_id": "car_1"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To answer the user's question, we need to find the number of cars with more than 4 cylinders in the database. The relevant table here is \"CARS_DATA\" as it contains information about the number of cylinders for each car. We can use a simple `SELECT COUNT` statement to count the number of rows where the number of cylinders is greater than 4.\n\n```sql\nSELECT COUNT(*) FROM CARS_DATA WHERE Cylinders > 4\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 4746,
+    "estimated_cost_usd": 0.000152,
+    "meta": {
+      "hardness": "easy",
+      "split": "hillclimb",
+      "db_id": "car_1",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0381",
+    "input": {
+      "question": "How many teachers are there?",
+      "db_id": "course_teach"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To find the number of teachers, we can directly query the \"teacher\" table, which contains information about each teacher. The question does not specify any conditions for the teachers to be counted, so we will count all rows in the \"teacher\" table. This can be achieved with a simple SELECT statement using the COUNT function.\n\n```sql\nSELECT COUNT(*) FROM teacher;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 2568,
+    "estimated_cost_usd": 9.9e-05,
+    "meta": {
+      "hardness": "easy",
+      "split": "hillclimb",
+      "db_id": "course_teach",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0384",
+    "input": {
+      "question": "What are the names of the teachers ordered by ascending age?",
+      "db_id": "course_teach"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To answer the question, we first identify the relevant table, which is \"teacher\" since it contains the names and ages of the teachers. We then use the \"Name\" and \"Age\" columns from this table to construct a query that orders the names by ascending age. The \"Age\" column is of type text, so we will need to use the COLLATE keyword to ensure the sorting is done numerically.\n\n```sql\nSELECT Name\nFROM teacher\nORDER BY CAST(REPLACE(Age,'years old', '') AS INTEGER) ASC;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (7 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 3835,
+    "estimated_cost_usd": 0.000111,
+    "meta": {
+      "hardness": "easy",
+      "split": "hillclimb",
+      "db_id": "course_teach",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0388",
+    "input": {
+      "question": "What are the names of the teachers whose hometown is not `` Little Lever Urban District '' ?",
+      "db_id": "course_teach"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To answer this question, we need to find the names of teachers whose hometown is not \"Little Lever Urban District\". We will use the \"teacher\" table to access the teacher's information. Since \"Little Lever Urban District\" does not appear in the provided example rows, we can assume it may exist in the actual data. We will use a SQL query with a `SELECT` statement and a `WHERE` clause to filter out teachers with the specified hometown.\n\n```sql\nSELECT Name FROM teacher WHERE Hometown!= 'Little Lever Urban District'\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": false,
+        "reason": "result differs from gold \u2014 6 rows vs gold 7"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 3668,
+    "estimated_cost_usd": 0.000111,
+    "meta": {
+      "hardness": "easy",
+      "split": "hillclimb",
+      "db_id": "course_teach",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0411",
+    "input": {
+      "question": "How many visitors below age 30 are there?",
+      "db_id": "museum_visit"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To answer this question, we need to identify the relevant table and column that stores information about visitors and their ages. The \"visitor\" table has a column named \"Age\" which stores the age of each visitor. We can use a simple SQL query with a WHERE clause to filter visitors below the age of 30 and count them.\n\nWe will use the \"visitor\" table and its \"Age\" column to find the number of visitors below 30 years old.\n\n```sql\nSELECT COUNT(ID) FROM visitor WHERE Age < 30\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 4952,
+    "estimated_cost_usd": 0.000117,
+    "meta": {
+      "hardness": "easy",
+      "split": "hillclimb",
+      "db_id": "museum_visit",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0413",
+    "input": {
+      "question": "What is the average age of the visitors whose membership level is not higher than 4?",
+      "db_id": "museum_visit"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To find the average age of the visitors whose membership level is not higher than 4, we need to filter the visitors based on their membership level and then calculate the average age. We can do this by selecting the age from the visitor table where the level of membership is less than or equal to 4, and then using the AVG function to calculate the average age.\n\n```sql\nSELECT AVG(Age) FROM visitor WHERE Level_of_membership <= 4\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 2705,
+    "estimated_cost_usd": 0.000113,
+    "meta": {
+      "hardness": "easy",
+      "split": "hillclimb",
+      "db_id": "museum_visit",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0416",
+    "input": {
+      "question": "Find the average number of staff working for the museums that were open before 2009.",
+      "db_id": "museum_visit"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To find the average number of staff working for the museums that were open before 2009, we need to filter the museums based on their open year and then calculate the average number of staff. We will use the `museum` table to achieve this. \n\nThe `Open_Year` column in the `museum` table stores the year when each museum was opened, and the `Num_of_Staff` column stores the number of staff working in each museum. We will use the `AVG` function to calculate the average number of staff and the `WHERE` clause to filter the museums that were open before 2009.\n\n```sql\nSELECT AVG(Num_of_Staff) \nFROM museum \nWHERE Open_Year < '2009';\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 6209,
+    "estimated_cost_usd": 0.000132,
+    "meta": {
+      "hardness": "easy",
+      "split": "hillclimb",
+      "db_id": "museum_visit",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0491",
+    "input": {
+      "question": "How many ships ended up being 'Captured'?",
+      "db_id": "battle_death"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To determine the number of ships that ended up being 'Captured', we need to look at the `ship` table, specifically the `disposition_of_ship` column, which indicates the final status of each ship. We can use a simple `SELECT` query with a `COUNT` function to count the number of ships where `disposition_of_ship` is 'Captured'.\n\n```sql\nSELECT COUNT(*) \nFROM ship \nWHERE disposition_of_ship = 'Captured';\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 3893,
+    "estimated_cost_usd": 0.000124,
+    "meta": {
+      "hardness": "easy",
+      "split": "hillclimb",
+      "db_id": "battle_death",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0495",
+    "input": {
+      "question": "What is the average number of injuries caused each time?",
+      "db_id": "battle_death"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To find the average number of injuries caused each time, we need to look at the `death` table, which contains information about the number of people injured. Since each row in the `death` table represents a single event, we can calculate the average number of injuries by summing up all the `injured` values and dividing by the total number of rows. The `battle` and `ship` tables are not directly relevant to this question, as they do not contain information about injuries.\n\nWe will use the `AVG` function in SQLite to calculate the average number of injuries.\n\n```sql\nSELECT AVG(injured) FROM death;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 9681,
+    "estimated_cost_usd": 0.000135,
+    "meta": {
+      "hardness": "easy",
+      "split": "hillclimb",
+      "db_id": "battle_death",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0502",
+    "input": {
+      "question": "How many different results are there for the battles?",
+      "db_id": "battle_death"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To answer the question, we need to identify the table that contains information about battles and their results. The \"battle\" table has a column named \"result\" which stores the outcome of each battle. We can use the DISTINCT keyword in SQL to count the number of unique results.\n\n```sql\nSELECT COUNT(DISTINCT result) FROM battle\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 5051,
+    "estimated_cost_usd": 0.000115,
+    "meta": {
+      "hardness": "easy",
+      "split": "hillclimb",
+      "db_id": "battle_death",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0511",
+    "input": {
+      "question": "How is the math course described?",
+      "db_id": "student_transcripts_tracking"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To answer the question \"How is the math course described?\", we need to find the table that contains information about courses and their descriptions. In the given schema, the `Courses` table has a column named `course_description` which is likely to contain the description of each course. We can filter the courses by their name to find the math course.\n\n```sql\nSELECT course_description \nFROM Courses \nWHERE course_name ='math';\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 6798,
+    "estimated_cost_usd": 0.000277,
+    "meta": {
+      "hardness": "easy",
+      "split": "hillclimb",
+      "db_id": "student_transcripts_tracking",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0568",
+    "input": {
+      "question": "How many transcripts are listed?",
+      "db_id": "student_transcripts_tracking"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To answer the question \"How many transcripts are listed?\", we need to find the total count of transcripts in the database. The `Transcripts` table contains information about each transcript, and its primary key `transcript_id` uniquely identifies each transcript. Therefore, we can simply count the number of rows in the `Transcripts` table to find the total number of transcripts listed.\n\n```sql\nSELECT COUNT(*) FROM Transcripts;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 4993,
+    "estimated_cost_usd": 0.000277,
+    "meta": {
+      "hardness": "easy",
+      "split": "hillclimb",
+      "db_id": "student_transcripts_tracking",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0687",
+    "input": {
+      "question": "How many states are there?",
+      "db_id": "voter_1"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To find the number of states, we need to look at the \"state\" column in the \"votes\" table, as it directly contains the state information for each vote. Since we're interested in the count of unique states, we can use the DISTINCT keyword in conjunction with the COUNT function. \n\nWe will use the \"votes\" table because it contains the most direct information about states.\n\n```sql\nSELECT COUNT(DISTINCT state) FROM votes\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": false,
+        "reason": "result differs from gold \u2014 1 rows vs gold 1"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 5377,
+    "estimated_cost_usd": 0.000106,
+    "meta": {
+      "hardness": "easy",
+      "split": "hillclimb",
+      "db_id": "voter_1",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0691",
+    "input": {
+      "question": "What is last date created of votes from the state 'CA'?",
+      "db_id": "voter_1"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To find the last date created of votes from the state 'CA', we need to query the `votes` table and filter the results to only include votes from California. We can use the `MAX` function to get the most recent date.\n\n```sql\nSELECT MAX(created) AS last_date_created\nFROM votes\nWHERE state = 'CA';\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 3307,
+    "estimated_cost_usd": 0.0001,
+    "meta": {
+      "hardness": "easy",
+      "split": "hillclimb",
+      "db_id": "voter_1",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0834",
+    "input": {
+      "question": "How many different nationalities do conductors have?",
+      "db_id": "orchestra"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To answer this question, we need to find the table that contains information about conductors' nationalities. The \"conductor\" table has a column named \"Nationality\" which stores this information. We can use the `COUNT` function with the `DISTINCT` keyword to count the number of different nationalities. \n\nWe will select the \"Nationality\" column from the \"conductor\" table and use `COUNT(DISTINCT Nationality)` to count the number of unique nationalities.\n\n```sql\nSELECT COUNT(DISTINCT Nationality) FROM conductor\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 5117,
+    "estimated_cost_usd": 0.000149,
+    "meta": {
+      "hardness": "easy",
+      "split": "hillclimb",
+      "db_id": "orchestra",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0835",
+    "input": {
+      "question": "Count the number of different nationalities of conductors.",
+      "db_id": "orchestra"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To answer this question, we need to count the number of different nationalities of conductors, which can be found in the \"conductor\" table. We will use the DISTINCT keyword to select unique nationalities and then count them. \n\n```sql\nSELECT COUNT(DISTINCT Nationality) FROM conductor\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 3516,
+    "estimated_cost_usd": 0.000133,
+    "meta": {
+      "hardness": "easy",
+      "split": "hillclimb",
+      "db_id": "orchestra",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0869",
+    "input": {
+      "question": "Return the grade for the high schooler named Kyle.",
+      "db_id": "network_1"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To find the grade for the high schooler named Kyle, we need to look at the \"Highschooler\" table, which contains information about each high schooler, including their name and grade. We will use a simple SELECT statement to retrieve the grade for the student with the name 'Kyle'. \n\n```sql\nSELECT grade FROM Highschooler WHERE name = 'Kyle'\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 2988,
+    "estimated_cost_usd": 9.8e-05,
+    "meta": {
+      "hardness": "easy",
+      "split": "hillclimb",
+      "db_id": "network_1",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0873",
+    "input": {
+      "question": "What is Kyle's id?",
+      "db_id": "network_1"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To find Kyle's ID, we first need to look at the \"Highschooler\" table since it contains information about each high school student, including their name and ID. We will use the \"name\" column to find Kyle's ID. \n\n```sql\nSELECT ID FROM Highschooler WHERE name = 'Kyle'\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 3754,
+    "estimated_cost_usd": 9.4e-05,
+    "meta": {
+      "hardness": "easy",
+      "split": "hillclimb",
+      "db_id": "network_1",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0967",
+    "input": {
+      "question": "Count the number of dogs that went through a treatment.",
+      "db_id": "dog_kennels"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To answer the question, we need to count the number of dogs that have undergone a treatment. This requires accessing the \"Treatments\" table, which contains information about each treatment, including the dog ID. We can use the \"dog_id\" column in the \"Treatments\" table to identify the dogs that have undergone a treatment. Since a dog can have multiple treatments, we need to use the DISTINCT keyword to count each dog only once.\n\n```sql\nSELECT COUNT(DISTINCT dog_id) FROM Treatments;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 3740,
+    "estimated_cost_usd": 0.00027,
+    "meta": {
+      "hardness": "easy",
+      "split": "hillclimb",
+      "db_id": "dog_kennels",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0969",
+    "input": {
+      "question": "Find the number of professionals who have ever treated dogs.",
+      "db_id": "dog_kennels"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To find the number of professionals who have ever treated dogs, we need to look at the `Treatments` table, which contains information about the treatments given to dogs, including the `professional_id` of the professional who administered the treatment. We can use this table to count the number of unique professionals who have treated dogs.\n\nWe will use a `SELECT` statement with a `COUNT(DISTINCT)` function to count the number of unique `professional_id` values in the `Treatments` table.\n\n```sql\nSELECT COUNT(DISTINCT professional_id) \nFROM Treatments;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 6619,
+    "estimated_cost_usd": 0.000275,
+    "meta": {
+      "hardness": "easy",
+      "split": "hillclimb",
+      "db_id": "dog_kennels",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0992",
+    "input": {
+      "question": "How much does the most expensive charge type costs?",
+      "db_id": "dog_kennels"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To find the most expensive charge type, we need to look at the `Charges` table, which contains the `charge_type` and `charge_amount` columns. We can use the `MAX` function to find the maximum `charge_amount` and then select the corresponding `charge_type`. \n\n```sql\nSELECT charge_type \nFROM Charges \nORDER BY charge_amount DESC \nLIMIT 1;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": false,
+        "reason": "result differs from gold \u2014 1 rows vs gold 1"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 3431,
+    "estimated_cost_usd": 0.000262,
+    "meta": {
+      "hardness": "easy",
+      "split": "hillclimb",
+      "db_id": "dog_kennels",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0072",
+    "input": {
+      "question": "What is the average and maximum age for each pet type?",
+      "db_id": "pets_1"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To answer this question, we'll focus on the \"pets\" table since it contains the pet type and age information. We will use the AVG and MAX functions in SQL to calculate the average and maximum age for each pet type. \n\nWe'll use a GROUP BY statement to group the results by pet type.\n\n```sql\nSELECT PetType, AVG(pet_age) AS average_age, MAX(pet_age) AS max_age\nFROM pets\nGROUP BY PetType;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (2 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 4693,
+    "estimated_cost_usd": 0.000115,
+    "meta": {
+      "hardness": "medium",
+      "split": "hillclimb",
+      "db_id": "pets_1",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0076",
+    "input": {
+      "question": "What are the different first names and ages of the students who do have pets?",
+      "db_id": "pets_1"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To find the different first names and ages of the students who have pets, we need to join the \"student\" table with the \"has_pet\" table. The \"has_pet\" table contains the student IDs of students who have pets, and the \"student\" table contains the first names and ages of the students.\n\n```sql\nSELECT DISTINCT S.Fname, S.Age\nFROM student S\nJOIN has_pet HP ON S.StuID = HP.StuID\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (3 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 6574,
+    "estimated_cost_usd": 0.000116,
+    "meta": {
+      "hardness": "medium",
+      "split": "hillclimb",
+      "db_id": "pets_1",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0110",
+    "input": {
+      "question": "What is the number of car models that are produced by each maker and what is the id and full name of each maker?",
+      "db_id": "car_1"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To find the number of car models produced by each maker, along with the maker's ID and full name, we need to join the relevant tables based on their relationships. The `CAR_NAMES` table contains the model information and is linked to the `CAR_MAKERS` table indirectly through the `model_list` table. However, since `CAR_NAMES` has a \"Make\" column that directly matches the \"Maker\" in `CAR_MAKERS`, we can directly join these two tables.\n\n```sql\nSELECT cm.Id, cm.FullName, COUNT(cn.Model) as Number_of_Models\nFROM CAR_MAKERS cm\nJOIN model_list ml ON cm.Id = ml.Maker\nJOIN CAR_NAMES cn ON ml.Model = cn.Model\nGROUP BY cm.Id, cm.FullName\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": false,
+        "reason": "result differs from gold \u2014 21 rows vs gold 23"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 6280,
+    "estimated_cost_usd": 0.000174,
+    "meta": {
+      "hardness": "medium",
+      "split": "hillclimb",
+      "db_id": "car_1",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0128",
+    "input": {
+      "question": "What is the average weight and year for each year?",
+      "db_id": "car_1"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To answer this question, we first need to identify the relevant tables and columns in the given schema. The question asks for the average weight and year for each year, so we need to focus on the \"Weight\" and \"Year\" columns in the \"CARS_DATA\" table. We can use the AVG function in SQLite to calculate the average weight for each year.\n\n```sql\nSELECT Year, AVG(Weight) AS average_weight\nFROM CARS_DATA\nGROUP BY Year\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (3 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 5762,
+    "estimated_cost_usd": 0.000153,
+    "meta": {
+      "hardness": "medium",
+      "split": "hillclimb",
+      "db_id": "car_1",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0161",
+    "input": {
+      "question": "How many countries has more than 2 car makers ?",
+      "db_id": "car_1"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To determine the number of countries with more than 2 car makers, we need to join the `CAR_MAKERS` table with the `COUNTRIES` table based on the `Country` field in `CAR_MAKERS` and the `CountryId` field in `COUNTRIES`. We then use a `GROUP BY` clause to count the number of car makers per country and filter the results to only include countries with more than 2 car makers.\n\n```sql\nSELECT COUNT(*) \nFROM (\n  SELECT c.CountryName \n  FROM CAR_MAKERS cm \n  JOIN COUNTRIES c ON cm.Country = c.CountryId \n  GROUP BY c.CountryName \n  HAVING COUNT(cm.Id) > 2\n)\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": false,
+        "reason": "result differs from gold \u2014 1 rows vs gold 4"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 20647,
+    "estimated_cost_usd": 0.00017,
+    "meta": {
+      "hardness": "medium",
+      "split": "hillclimb",
+      "db_id": "car_1",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0386",
+    "input": {
+      "question": "What is the age and hometown of every teacher?",
+      "db_id": "course_teach"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To answer the question, we need to find the relevant table that contains information about teachers, which is the \"teacher\" table. The question asks for the age and hometown of every teacher, so we will select the \"Age\" and \"Hometown\" columns from the \"teacher\" table. We do not need to join any tables since all the required information is in the \"teacher\" table.\n\n```sql\nSELECT Age, Hometown FROM teacher\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (7 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 4583,
+    "estimated_cost_usd": 0.000105,
+    "meta": {
+      "hardness": "medium",
+      "split": "hillclimb",
+      "db_id": "course_teach",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0389",
+    "input": {
+      "question": "Show the name of teachers aged either 32 or 33?",
+      "db_id": "course_teach"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To answer this question, we first identify the relevant table, which is the \"teacher\" table, as it contains the teacher's name and age. We then use a simple SELECT statement with a WHERE clause to filter the results to only include teachers aged 32 or 33. The Age column in the teacher table is of type text, so we need to compare it to the desired ages as strings.\n\n```sql\nSELECT Name FROM teacher WHERE Age = '32' OR Age = '33'\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (2 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 5045,
+    "estimated_cost_usd": 0.000108,
+    "meta": {
+      "hardness": "medium",
+      "split": "hillclimb",
+      "db_id": "course_teach",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0390",
+    "input": {
+      "question": "What are the names of the teachers who are aged either 32 or 33?",
+      "db_id": "course_teach"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To answer this question, we need to find the names of teachers who are either 32 or 33 years old. This requires querying the \"teacher\" table, which stores information about each teacher, including their age. We can filter the results to only include teachers with the specified ages.\n\nThe relevant table is \"teacher\", and the relevant columns are \"Name\" and \"Age\". We will use a simple SELECT statement with a WHERE clause to filter the results.\n\n```sql\nSELECT Name FROM teacher WHERE Age = '32' OR Age = '33'\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (2 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 19734,
+    "estimated_cost_usd": 0.000112,
+    "meta": {
+      "hardness": "medium",
+      "split": "hillclimb",
+      "db_id": "course_teach",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0415",
+    "input": {
+      "question": "Find the id and name of the museum that has the most staff members?",
+      "db_id": "museum_visit"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To find the museum with the most staff members, we need to query the `museum` table, which contains the `Num_of_Staff` column. Since we're looking for the museum with the maximum number of staff, we'll use the `MAX` function and `ORDER BY` to sort the results. We'll also use `LIMIT 1` to return only the top result.\n\n```sql\nSELECT Museum_ID, Name\nFROM museum\nORDER BY Num_of_Staff DESC\nLIMIT 1;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 5621,
+    "estimated_cost_usd": 0.000116,
+    "meta": {
+      "hardness": "medium",
+      "split": "hillclimb",
+      "db_id": "museum_visit",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0424",
+    "input": {
+      "question": "What are the average and maximum number of tickets bought in all visits?",
+      "db_id": "museum_visit"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To answer this question, we need to find the average and maximum number of tickets bought in all visits. The relevant table is \"visit\" which contains the column \"Num_of_Ticket\". We can use the AVG and MAX functions in SQL to calculate these values. \n\nWe will use the \"visit\" table to calculate the average and maximum number of tickets bought.\n\n```sql\nSELECT AVG(Num_of_Ticket) AS average_tickets, MAX(Num_of_Ticket) AS max_tickets\nFROM visit;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 4297,
+    "estimated_cost_usd": 0.000115,
+    "meta": {
+      "hardness": "medium",
+      "split": "hillclimb",
+      "db_id": "museum_visit",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0425",
+    "input": {
+      "question": "What is the total ticket expense of the visitors whose membership level is 1?",
+      "db_id": "museum_visit"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To answer this question, we need to find the total ticket expense of visitors with a membership level of 1. This requires joining the \"visit\" table with the \"visitor\" table on the \"visitor_ID\" column, and then filtering the results to only include rows where the \"Level_of_membership\" is 1. We can then sum up the \"Total_spent\" column to get the total ticket expense.\n\nWe will use a SELECT statement with a JOIN and a WHERE clause to achieve this.\n\n```sql\nSELECT SUM(T1.Total_spent) \nFROM visit AS T1 \nJOIN visitor AS T2 \nON T1.visitor_ID = T2.ID \nWHERE T2.Level_of_membership = 1;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 5375,
+    "estimated_cost_usd": 0.00013,
+    "meta": {
+      "hardness": "medium",
+      "split": "hillclimb",
+      "db_id": "museum_visit",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0492",
+    "input": {
+      "question": "List the name and tonnage ordered by in descending alphaetical order for the names.",
+      "db_id": "battle_death"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To answer the question, we need to find the table that contains the name and tonnage columns, which is the \"ship\" table. We will then use a SELECT statement to retrieve the name and tonnage columns and order the results in descending alphabetical order by name.\n\n```sql\nSELECT name, tonnage FROM ship ORDER BY name DESC;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (7 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 3166,
+    "estimated_cost_usd": 0.000116,
+    "meta": {
+      "hardness": "medium",
+      "split": "hillclimb",
+      "db_id": "battle_death",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0497",
+    "input": {
+      "question": "What are the name and results of the battles when the bulgarian commander is not 'Boril'",
+      "db_id": "battle_death"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To answer this question, we need to find the battles where the Bulgarian commander is not 'Boril'. This requires selecting the `name` and `result` columns from the `battle` table where the `bulgarian_commander` is not 'Boril'. Since the `battle` table contains the required information, we don't need to join any other tables.\n\n```sql\nSELECT name, result FROM battle WHERE bulgarian_commander!= 'Boril'\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (6 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 3929,
+    "estimated_cost_usd": 0.000126,
+    "meta": {
+      "hardness": "medium",
+      "split": "hillclimb",
+      "db_id": "battle_death",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0498",
+    "input": {
+      "question": "What are the different ids and names of the battles that lost any 'Brig' type shipes?",
+      "db_id": "battle_death"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To find the different ids and names of the battles that lost any 'Brig' type ships, we need to join the `battle` table with the `ship` table on the battle id. We then filter the ships to only include those of type 'Brig'. The distinct battle ids and names that had 'Brig' ships lost in them can be found using the `SELECT DISTINCT` statement.\n\n```sql\nSELECT DISTINCT b.id, b.name \nFROM battle b \nJOIN ship s ON b.id = s.lost_in_battle \nWHERE s.ship_type = 'Brig';\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (5 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 4875,
+    "estimated_cost_usd": 0.000133,
+    "meta": {
+      "hardness": "medium",
+      "split": "hillclimb",
+      "db_id": "battle_death",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0553",
+    "input": {
+      "question": "What is the phone number of the man with the first name Timmothy and the last name Ward?",
+      "db_id": "student_transcripts_tracking"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To find the phone number of the man with the first name Timmothy and the last name Ward, we need to look at the \"students\" table, which contains student information including names and phone numbers. We will filter the results to only include students with the specified first and last names.\n\n```sql\nSELECT cell_mobile_number FROM students WHERE first_name = 'Timmothy' AND last_name = 'Ward';\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 8235,
+    "estimated_cost_usd": 0.000278,
+    "meta": {
+      "hardness": "medium",
+      "split": "hillclimb",
+      "db_id": "student_transcripts_tracking",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0556",
+    "input": {
+      "question": "What is the first, middle, and last name of the first student to register?",
+      "db_id": "student_transcripts_tracking"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To find the first, middle, and last name of the first student to register, we need to identify the table that stores student information and the column that indicates the registration date. The \"students\" table contains the necessary information, with \"first_name\", \"middle_name\", and \"last_name\" columns for the names and \"date_first_registered\" for the registration date. We will use the MIN function on the \"date_first_registered\" column to find the first student to register.\n\n```sql\nSELECT first_name, middle_name, last_name \nFROM students \nORDER BY date_first_registered ASC \nLIMIT 1;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 11642,
+    "estimated_cost_usd": 0.00029,
+    "meta": {
+      "hardness": "medium",
+      "split": "hillclimb",
+      "db_id": "student_transcripts_tracking",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0690",
+    "input": {
+      "question": "What are the maximum and minimum values of area codes?",
+      "db_id": "voter_1"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To answer this question, we need to find the maximum and minimum values of area codes in the database. The area codes are stored in the \"area_code_state\" table. We can use the built-in SQL functions `MAX` and `MIN` to find these values. \n\nWe will use the \"area_code\" column from the \"area_code_state\" table.\n\n```sql\nSELECT MAX(area_code) AS max_area_code, MIN(area_code) AS min_area_code FROM area_code_state;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 5665,
+    "estimated_cost_usd": 0.00011,
+    "meta": {
+      "hardness": "medium",
+      "split": "hillclimb",
+      "db_id": "voter_1",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0701",
+    "input": {
+      "question": "Return the names of the contestants whose names contain the substring 'Al' .",
+      "db_id": "voter_1"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To answer this question, we need to find the names of contestants that contain the substring 'Al'. We can achieve this by querying the `contestants` table and using the `LIKE` operator to filter the results. The `LIKE` operator is used to search for a specified pattern in a column.\n\n```sql\nSELECT contestant_name \nFROM contestants \nWHERE contestant_name LIKE '%Al%';\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (4 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 5352,
+    "estimated_cost_usd": 0.000104,
+    "meta": {
+      "hardness": "medium",
+      "split": "hillclimb",
+      "db_id": "voter_1",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0850",
+    "input": {
+      "question": "Please show the record formats of orchestras in ascending order of count.",
+      "db_id": "orchestra"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To answer this question, we need to find the record formats of orchestras and show them in ascending order of count. The `Major_Record_Format` column in the `orchestra` table contains the record formats. We can use the `COUNT` function to count the occurrences of each record format and then order the results in ascending order.\n\nWe will use a `SELECT` statement with the `COUNT` function and `GROUP BY` clause to achieve this.\n\n```sql\nSELECT Major_Record_Format, COUNT(*) as count\nFROM orchestra\nGROUP BY Major_Record_Format\nORDER BY count ASC;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": false,
+        "reason": "result differs from gold \u2014 3 rows vs gold 3; 2 columns vs gold 1 (row order checked: gold has ORDER BY)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 7749,
+    "estimated_cost_usd": 0.000152,
+    "meta": {
+      "hardness": "medium",
+      "split": "hillclimb",
+      "db_id": "orchestra",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0858",
+    "input": {
+      "question": "Find the number of orchestras whose record format is \"CD\" or \"DVD\".",
+      "db_id": "orchestra"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To answer this question, we need to find the number of orchestras whose record format is \"CD\" or \"DVD\". This information is available in the \"orchestra\" table, specifically in the \"Major_Record_Format\" column. We will use a SELECT query with a COUNT function to count the number of rows that meet this condition.\n\nWe will use a WHERE clause to filter the results to only include rows where the \"Major_Record_Format\" is either \"CD\" or \"DVD\". Since the \"Major_Record_Format\" can contain multiple formats separated by a slash, we will use the LIKE operator to match the formats.\n\n```sql\nSELECT COUNT(*) \nFROM orchestra \nWHERE Major_Record_Format LIKE '%CD%' OR Major_Record_Format LIKE '%DVD%';\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": false,
+        "reason": "result differs from gold \u2014 1 rows vs gold 1"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 9192,
+    "estimated_cost_usd": 0.000163,
+    "meta": {
+      "hardness": "medium",
+      "split": "hillclimb",
+      "db_id": "orchestra",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0893",
+    "input": {
+      "question": "Count the number of friends Kyle has.",
+      "db_id": "network_1"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To answer this question, I first identified the relevant tables and columns in the provided schema. Since we need to count the number of friends Kyle has, we need to find Kyle's ID in the \"Highschooler\" table and then use the \"Friend\" table to find all instances where Kyle's ID appears as either the \"student_id\" or the \"friend_id\". \n\n```sql\nSELECT COUNT(*) \nFROM Friend \nWHERE student_id = (SELECT ID FROM Highschooler WHERE name = 'Kyle') \nOR friend_id = (SELECT ID FROM Highschooler WHERE name = 'Kyle')\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": false,
+        "reason": "result differs from gold \u2014 1 rows vs gold 1"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 5580,
+    "estimated_cost_usd": 0.000112,
+    "meta": {
+      "hardness": "medium",
+      "split": "hillclimb",
+      "db_id": "network_1",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0912",
+    "input": {
+      "question": "How many likes does Kyle have?",
+      "db_id": "network_1"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To answer the question \"How many likes does Kyle have?\", we first need to find Kyle's ID in the \"Highschooler\" table. Then, we need to count the number of rows in the \"Likes\" table where Kyle's ID appears as the \"liked_id\". This will give us the total number of likes Kyle has. \n\n```sql\nSELECT COUNT(*) \nFROM Likes \nWHERE liked_id = (SELECT ID FROM Highschooler WHERE name = 'Kyle');\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 4457,
+    "estimated_cost_usd": 0.000104,
+    "meta": {
+      "hardness": "medium",
+      "split": "hillclimb",
+      "db_id": "network_1",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0947",
+    "input": {
+      "question": "What are the date and the operating professional's first name of each treatment?",
+      "db_id": "dog_kennels"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To answer the question, we first identify the relevant tables in the schema, which are \"Treatments\" and \"professionals\". The \"Treatments\" table contains the date of treatment and a foreign key referencing the \"professionals\" table, which contains the first name of the operating professional. We can join these two tables on the \"professional_id\" column to get the required information.\n\n```sql\nSELECT T.date_of_treatment, P.first_name\nFROM Treatments T\nJOIN professionals P ON T.professional_id = P.professional_id;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (15 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 6633,
+    "estimated_cost_usd": 0.000273,
+    "meta": {
+      "hardness": "medium",
+      "split": "hillclimb",
+      "db_id": "dog_kennels",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0965",
+    "input": {
+      "question": "List the arrival date and the departure date for all the dogs.",
+      "db_id": "dog_kennels"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To answer the question, we first identify the relevant table, which is \"dogs\" since it contains information about dogs. The question asks for the arrival date and departure date for all dogs, which can be found in the \"date_arrived\" and \"date_departed\" columns of the \"dogs\" table.\n\n```sql\nSELECT date_arrived, date_departed FROM dogs;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (15 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 3859,
+    "estimated_cost_usd": 0.000261,
+    "meta": {
+      "hardness": "medium",
+      "split": "hillclimb",
+      "db_id": "dog_kennels",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0990",
+    "input": {
+      "question": "How much does each charge type costs? List both charge type and amount.",
+      "db_id": "dog_kennels"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To find the cost of each charge type, we need to look at the \"Charges\" table, which contains the \"charge_type\" and \"charge_amount\" columns. Since the question asks for both charge type and amount, we can use a simple SELECT statement to retrieve this information.\n\n```sql\nSELECT charge_type, charge_amount FROM Charges;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (3 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 3579,
+    "estimated_cost_usd": 0.000259,
+    "meta": {
+      "hardness": "medium",
+      "split": "hillclimb",
+      "db_id": "dog_kennels",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0053",
+    "input": {
+      "question": "Find the number of dog pets that are raised by female students (with sex F).",
+      "db_id": "pets_1"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To answer this question, we need to join the \"student\", \"has_pet\", and \"pets\" tables based on their respective keys. We filter the results to only include rows where the student's sex is 'F' and the pet type is 'dog'. We then count the number of rows that satisfy these conditions.\n\n```sql\nSELECT COUNT(*) \nFROM student \nJOIN has_pet ON student.StuID = has_pet.StuID\nJOIN pets ON has_pet.PetID = pets.PetID\nWHERE student.Sex = 'F' AND pets.PetType = 'dog';\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 5841,
+    "estimated_cost_usd": 0.000124,
+    "meta": {
+      "hardness": "hard",
+      "split": "hillclimb",
+      "db_id": "pets_1",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0063",
+    "input": {
+      "question": "Find the id of students who do not have a cat pet.",
+      "db_id": "pets_1"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To find the id of students who do not have a cat pet, we first need to identify students who have a cat. This can be done by joining the \"has_pet\" table with the \"pets\" table on the \"PetID\" column and filtering for \"PetType\" equals to 'cat'. Then, we can use the \"student\" table to find all students and exclude those who have a cat pet by using a NOT IN or NOT EXISTS condition. \n\nWe will use a SELECT statement with a NOT IN condition to achieve this.\n\n```sql\nSELECT StuID \nFROM student \nWHERE StuID NOT IN (\n  SELECT hp.StuID \n  FROM has_pet hp \n  JOIN pets p ON hp.PetID = p.PetID \n  WHERE p.PetType = 'cat'\n)\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (33 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 25353,
+    "estimated_cost_usd": 0.000138,
+    "meta": {
+      "hardness": "hard",
+      "split": "hillclimb",
+      "db_id": "pets_1",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0084",
+    "input": {
+      "question": "What is the last name of the student who has a cat that is 3 years old?",
+      "db_id": "pets_1"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To answer this question, we need to find the student who has a cat that is 3 years old. This requires joining the `has_pet`, `pets`, and `student` tables based on their respective keys. We can filter the results to only include pets that are cats and 3 years old.\n\n```sql\nSELECT S.LName \nFROM student S \nJOIN has_pet HP ON S.StuID = HP.StuID \nJOIN pets P ON HP.PetID = P.PetID \nWHERE P.PetType = 'cat' AND P.pet_age = 3;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 5119,
+    "estimated_cost_usd": 0.000124,
+    "meta": {
+      "hardness": "hard",
+      "split": "hillclimb",
+      "db_id": "pets_1",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0105",
+    "input": {
+      "question": "How many car makers are there in each continents? List the continent name and the count.",
+      "db_id": "car_1"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To answer the question, we need to join the `CAR_MAKERS` table with the `COUNTRIES` table to get the continent for each car maker, and then use the `CONTINENTS` table to get the continent name. We will use a `GROUP BY` clause to count the number of car makers in each continent.\n\n```sql\nSELECT C.Continent, COUNT(CM.Id) \nFROM CAR_MAKERS CM \nJOIN COUNTRIES CO ON CM.Country = CO.CountryId \nJOIN CONTINENTS C ON CO.Continent = C.ContId \nGROUP BY C.Continent\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (3 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 5092,
+    "estimated_cost_usd": 0.000162,
+    "meta": {
+      "hardness": "hard",
+      "split": "hillclimb",
+      "db_id": "car_1",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0115",
+    "input": {
+      "question": "How many car models are produced in the usa?",
+      "db_id": "car_1"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To determine how many car models are produced in the USA, we need to find the relationship between the country of production and the car models. The `CAR_MAKERS` table contains the country information for each maker, and the `CAR_NAMES` table contains the model information for each maker. We can join these tables on the `MakeId` or `Maker` column to get the models produced by makers in the USA. \n\nWe then need to filter the results to only include makers from the USA, which can be done by joining the `COUNTRIES` table on the `Country` column and selecting rows where the `CountryName` is 'usa'. \n\n```sql\nSELECT COUNT(DISTINCT cn.Model) \nFROM CAR_NAMES cn \nJOIN CAR_MAKERS cm ON cn.Make = cm.Maker \nJOIN COUNTRIES c ON cm.Country = c.CountryId \nWHERE c.CountryName = 'usa';\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": false,
+        "reason": "result differs from gold \u2014 1 rows vs gold 1"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 24562,
+    "estimated_cost_usd": 0.000182,
+    "meta": {
+      "hardness": "hard",
+      "split": "hillclimb",
+      "db_id": "car_1",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0174",
+    "input": {
+      "question": "What are the names of the countries with no car makers?",
+      "db_id": "car_1"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To answer this question, we first identify the relevant tables and columns. The `COUNTRIES` table contains the list of countries, while the `CAR_MAKERS` table has the foreign key `Country` referencing `CountryId` in `COUNTRIES`. We can find the countries with no car makers by finding countries that do not appear in the `Country` column of `CAR_MAKERS`. \n\nWe use a `SELECT` statement with a `LEFT JOIN` or a `NOT IN` or `NOT EXISTS` condition to filter out countries that have at least one car maker associated with them. However, since we only need the names of the countries, we can simply select `CountryName` from `COUNTRIES` where `CountryId` does not appear in the `Country` column of `CAR_MAKERS`.\n\n```sql\nSELECT CountryName\nFROM COUNTRIES\nWHERE CountryId NOT IN (SELECT Country FROM CAR_MAKERS);\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": false,
+        "reason": "result differs from gold \u2014 0 rows vs gold 7"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 15771,
+    "estimated_cost_usd": 0.000185,
+    "meta": {
+      "hardness": "hard",
+      "split": "hillclimb",
+      "db_id": "car_1",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0395",
+    "input": {
+      "question": "List the most common hometown of teachers.",
+      "db_id": "course_teach"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To find the most common hometown of teachers, we need to count the occurrences of each hometown in the `teacher` table and then find the one with the highest count. We can achieve this by using a combination of the `COUNT` aggregation function and the `GROUP BY` clause to group the results by hometown.\n\n```sql\nSELECT Hometown\nFROM teacher\nGROUP BY Hometown\nORDER BY COUNT(Hometown) DESC\nLIMIT 1;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 11653,
+    "estimated_cost_usd": 0.000104,
+    "meta": {
+      "hardness": "hard",
+      "split": "hillclimb",
+      "db_id": "course_teach",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0403",
+    "input": {
+      "question": "Show the name of the teacher for the math course.",
+      "db_id": "course_teach"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To answer the question, we need to find the teacher's name for the math course. We start with the `course` table to find the `Course_ID` for the math course, then join the `course_arrange` table to find the corresponding `Teacher_ID`, and finally join the `teacher` table to find the teacher's name. We use the foreign keys to join the tables.\n\n```sql\nSELECT T1.Name \nFROM teacher AS T1 \nJOIN course_arrange AS T2 ON T1.Teacher_ID = T2.Teacher_ID \nJOIN course AS T3 ON T2.Course_ID = T3.Course_ID \nWHERE T3.Course = 'Math';\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (2 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 14868,
+    "estimated_cost_usd": 0.00012,
+    "meta": {
+      "hardness": "hard",
+      "split": "hillclimb",
+      "db_id": "course_teach",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0410",
+    "input": {
+      "question": "What are the names of the teachers whose courses have not been arranged?",
+      "db_id": "course_teach"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To answer this question, I'll first identify the relevant tables, which are `teacher`, `course`, and `course_arrange`. The `course_arrange` table links teachers to the courses they are assigned to. I'll use a `LEFT JOIN` or a subquery to find the teachers whose courses have not been arranged, meaning they don't have an entry in the `course_arrange` table for any course.\n\nThe approach involves selecting teachers from the `teacher` table who do not have a corresponding entry in the `course_arrange` table, which indicates that none of their courses have been arranged.\n\n```sql\nSELECT T.Name\nFROM teacher T\nWHERE T.Teacher_ID NOT IN (SELECT Teacher_ID FROM course_arrange)\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (2 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 12202,
+    "estimated_cost_usd": 0.000124,
+    "meta": {
+      "hardness": "hard",
+      "split": "hillclimb",
+      "db_id": "course_teach",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0418",
+    "input": {
+      "question": "find the names of museums which have more staff than the minimum staff number of all museums opened after 2010.",
+      "db_id": "museum_visit"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To solve this, we first identify the relevant tables and columns. The `museum` table contains the necessary information about museum names, staff numbers, and opening years. We need to find the minimum staff number of museums opened after 2010 and then select the names of museums with more staff than this minimum. This involves using a subquery to calculate the minimum staff number and then filtering the museum names based on this value.\n\n```sql\nSELECT Name \nFROM museum \nWHERE Num_of_Staff > (SELECT MIN(Num_of_Staff) \n                       FROM museum \n                       WHERE Open_Year > '2010')\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (3 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 11758,
+    "estimated_cost_usd": 0.000124,
+    "meta": {
+      "hardness": "hard",
+      "split": "hillclimb",
+      "db_id": "museum_visit",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0422",
+    "input": {
+      "question": "What is the name of the museum that had no visitor yet?",
+      "db_id": "museum_visit"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To answer this question, I need to find the museums that have no visitors. This can be achieved by using a `LEFT JOIN` between the `museum` and `visit` tables, then selecting the museums where there are no matches in the `visit` table. Alternatively, I can use a `NOT IN` or `NOT EXISTS` clause to filter out museums that have visitors.\n\n```sql\nSELECT Name \nFROM museum \nWHERE Museum_ID NOT IN (SELECT Museum_ID FROM visit);\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (4 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 8272,
+    "estimated_cost_usd": 0.000115,
+    "meta": {
+      "hardness": "hard",
+      "split": "hillclimb",
+      "db_id": "museum_visit",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0423",
+    "input": {
+      "question": "Find the name and age of the visitor who bought the most tickets at once.",
+      "db_id": "museum_visit"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To solve this problem, we need to find the visitor who bought the most tickets at once. This requires joining the \"visit\" table with the \"visitor\" table and selecting the visitor with the maximum \"Num_of_Ticket\". We can achieve this by using a subquery to find the maximum \"Num_of_Ticket\" and then selecting the visitor's name and age from the \"visitor\" table.\n\n```sql\nSELECT v.Name, v.Age\nFROM visitor v\nJOIN visit vst ON v.ID = vst.visitor_ID\nWHERE vst.Num_of_Ticket = (SELECT MAX(Num_of_Ticket) FROM visit)\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 4554,
+    "estimated_cost_usd": 0.000124,
+    "meta": {
+      "hardness": "hard",
+      "split": "hillclimb",
+      "db_id": "museum_visit",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0499",
+    "input": {
+      "question": "What are the ids and names of the battles that led to more than 10 people killed in total.",
+      "db_id": "battle_death"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To answer this question, we need to join the \"battle\" table with the \"ship\" table and then with the \"death\" table to get the total number of people killed in each battle. We can achieve this by using a subquery to calculate the total killed for each battle and then selecting the battle ids and names where the total killed is more than 10.\n\n```sql\nSELECT b.id, b.name\nFROM battle b\nJOIN ship s ON b.id = s.lost_in_battle\nJOIN death d ON s.id = d.caused_by_ship_id\nGROUP BY b.id, b.name\nHAVING SUM(d.killed) > 10;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (3 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 5016,
+    "estimated_cost_usd": 0.000138,
+    "meta": {
+      "hardness": "hard",
+      "split": "hillclimb",
+      "db_id": "battle_death",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0535",
+    "input": {
+      "question": "Who is enrolled in a Bachelor degree program? List the first name, middle name, last name.",
+      "db_id": "student_transcripts_tracking"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To answer the question of who is enrolled in a Bachelor degree program, we need to find the relevant information in the provided database schema. The `Degree_Programs` table does not explicitly mention the degree level (e.g., Bachelor, Master), but we can infer that we are looking for students enrolled in any degree program and then filter based on the degree name if 'Bachelor' is present in the `degree_summary_name` or `degree_summary_description`. \n\nGiven the lack of explicit 'Bachelor' degree programs in the provided schema example rows, we will proceed with the assumption that a filter on 'Bachelor' might be needed if such rows exist in the actual data. The main tables of interest are `Student_Enrolment`, `Degree_Programs`, and `students`, as they contain the student enrollment information and the degree programs they are enrolled in.\n\n```sql\nSELECT s.first_name, s.middle_name, s.last_name\nFROM students s\nJOIN Student_Enrolment se ON s.student_id = se.student_id\nJOIN Degree_Programs dp ON se.degree_program_id = dp.degree_program_id\nWHERE dp.degree_summary_name LIKE '%Bachelor%' OR dp.degree_summary_description LIKE '%Bachelor%';\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (8 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 11649,
+    "estimated_cost_usd": 0.000329,
+    "meta": {
+      "hardness": "hard",
+      "split": "hillclimb",
+      "db_id": "student_transcripts_tracking",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0544",
+    "input": {
+      "question": "What is the name of the semester with no students enrolled?",
+      "db_id": "student_transcripts_tracking"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To answer the question \"What is the name of the semester with no students enrolled?\", we first need to find the semesters with no students enrolled. We can do this by finding the semesters that do not appear in the `Student_Enrolment` table, which links students to semesters.\n\n```sql\nSELECT semester_name\nFROM Semesters\nWHERE semester_id NOT IN (\n  SELECT semester_id\n  FROM Student_Enrolment\n);\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (6 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 4744,
+    "estimated_cost_usd": 0.000279,
+    "meta": {
+      "hardness": "hard",
+      "split": "hillclimb",
+      "db_id": "student_transcripts_tracking",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0583",
+    "input": {
+      "question": "Find the first name of the students who permanently live in the country Haiti or have the cell phone number 09700166582 .",
+      "db_id": "student_transcripts_tracking"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To answer this question, we need to find the students who either permanently live in Haiti or have the cell phone number 09700166582. We can achieve this by joining the \"students\" table with the \"Addresses\" table on the \"permanent_address_id\" field and then filtering the results based on the country and cell phone number conditions.\n\nThe SQLite query to accomplish this would involve selecting the \"first_name\" from the \"students\" table where the permanent address is in Haiti or the cell phone number matches the given number.\n\n```sql\nSELECT first_name \nFROM students \nWHERE permanent_address_id IN (\n  SELECT address_id \n  FROM Addresses \n  WHERE country = 'Haiti'\n) \nOR cell_mobile_number = '09700166582';\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": false,
+        "reason": "result differs from gold \u2014 2+ rows vs gold 1"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 8107,
+    "estimated_cost_usd": 0.0003,
+    "meta": {
+      "hardness": "hard",
+      "split": "hillclimb",
+      "db_id": "student_transcripts_tracking",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0852",
+    "input": {
+      "question": "List the record company shared by the most number of orchestras.",
+      "db_id": "orchestra"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To answer this question, we first need to identify the relevant table and column in the schema. The question asks about the record company shared by the most number of orchestras, which implies we need to look at the \"orchestra\" table and specifically the \"Record_Company\" column. We then need to write a query that counts the occurrences of each record company and returns the one with the highest count.\n\n```sql\nSELECT Record_Company\nFROM orchestra\nGROUP BY Record_Company\nORDER BY COUNT(Orchestra_ID) DESC\nLIMIT 1\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 6140,
+    "estimated_cost_usd": 0.00015,
+    "meta": {
+      "hardness": "hard",
+      "split": "hillclimb",
+      "db_id": "orchestra",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0855",
+    "input": {
+      "question": "What are the orchestras that do not have any performances?",
+      "db_id": "orchestra"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To find the orchestras that do not have any performances, we need to identify the orchestras that do not have a matching entry in the `performance` table. We can achieve this by using a `LEFT JOIN` or a `NOT IN` clause. Here, we will use a `NOT IN` clause to select the `Orchestra` names from the `orchestra` table where the `Orchestra_ID` does not exist in the `performance` table.\n\n```sql\nSELECT Orchestra\nFROM orchestra\nWHERE Orchestra_ID NOT IN (SELECT Orchestra_ID FROM performance);\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 6571,
+    "estimated_cost_usd": 0.000151,
+    "meta": {
+      "hardness": "hard",
+      "split": "hillclimb",
+      "db_id": "orchestra",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0856",
+    "input": {
+      "question": "Show the record companies shared by orchestras founded before 2003 and after 2003.",
+      "db_id": "orchestra"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To find the record companies shared by orchestras founded before 2003 and after 2003, we need to query the \"orchestra\" table for the \"Record_Company\" column, filtering the results based on the \"Year_of_Founded\" column. We will use a SELECT statement with a subquery to achieve this.\n\n```sql\nSELECT Record_Company\nFROM orchestra\nWHERE Year_of_Founded < 2003\nAND Record_Company IN (\n  SELECT Record_Company\n  FROM orchestra\n  WHERE Year_of_Founded > 2003\n)\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 5186,
+    "estimated_cost_usd": 0.000151,
+    "meta": {
+      "hardness": "hard",
+      "split": "hillclimb",
+      "db_id": "orchestra",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0894",
+    "input": {
+      "question": "Show ids of all students who do not have any friends.",
+      "db_id": "network_1"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To find the ids of all students who do not have any friends, we need to identify students in the \"Highschooler\" table who do not appear in the \"Friend\" table as either a student_id or a friend_id. This involves selecting all IDs from the \"Highschooler\" table and then excluding those IDs that are present in the \"Friend\" table.\n\nWe can achieve this by using a SELECT statement with a WHERE clause that filters out IDs found in the \"Friend\" table.\n\n```sql\nSELECT ID \nFROM Highschooler \nWHERE ID NOT IN (SELECT student_id FROM Friend) \nAND ID NOT IN (SELECT friend_id FROM Friend);\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": false,
+        "reason": "result differs from gold \u2014 0 rows vs gold 2"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 6636,
+    "estimated_cost_usd": 0.000117,
+    "meta": {
+      "hardness": "hard",
+      "split": "hillclimb",
+      "db_id": "network_1",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0895",
+    "input": {
+      "question": "What are the ids of high school students who do not have friends?",
+      "db_id": "network_1"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To find the ids of high school students who do not have friends, we first identify the relevant tables, which are `Highschooler` and `Friend`. The `Friend` table stores information about friendships between students, with `student_id` and `friend_id` referencing the `ID` column in the `Highschooler` table. We need to select the `ID` from the `Highschooler` table where the `ID` does not appear in the `Friend` table as either a `student_id` or a `friend_id`, indicating the student has no friends.\n\n```sql\nSELECT ID\nFROM Highschooler\nWHERE ID NOT IN (SELECT student_id FROM Friend)\nAND ID NOT IN (SELECT friend_id FROM Friend);\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": false,
+        "reason": "result differs from gold \u2014 0 rows vs gold 2"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 7058,
+    "estimated_cost_usd": 0.000123,
+    "meta": {
+      "hardness": "hard",
+      "split": "hillclimb",
+      "db_id": "network_1",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0897",
+    "input": {
+      "question": "What are the names of students who have no friends?",
+      "db_id": "network_1"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To find the names of students who have no friends, we first identify the tables involved, which are \"Highschooler\" for student information and \"Friend\" for friendship relationships. We note that a student with no friends will not have any entries in the \"Friend\" table as either a student_id or a friend_id. \n\n```sql\nSELECT name \nFROM Highschooler \nWHERE ID NOT IN (SELECT student_id FROM Friend) \nAND ID NOT IN (SELECT friend_id FROM Friend)\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": false,
+        "reason": "result differs from gold \u2014 0 rows vs gold 2"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 10632,
+    "estimated_cost_usd": 0.000106,
+    "meta": {
+      "hardness": "hard",
+      "split": "hillclimb",
+      "db_id": "network_1",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0920",
+    "input": {
+      "question": "What is the average age of the dogs who have gone through any treatments?",
+      "db_id": "dog_kennels"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To find the average age of dogs that have undergone any treatments, we first need to join the `dogs` table with the `Treatments` table to identify dogs with treatments. Then, we select the ages of these dogs and calculate the average age. The relevant tables are `dogs` for dog information and `Treatments` for treatment history.\n\n```sql\nSELECT AVG(d.age) \nFROM dogs d\nWHERE d.dog_id IN (SELECT t.dog_id FROM Treatments t);\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 4538,
+    "estimated_cost_usd": 0.00027,
+    "meta": {
+      "hardness": "hard",
+      "split": "hillclimb",
+      "db_id": "dog_kennels",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0921",
+    "input": {
+      "question": "Find the average age of the dogs who went through treatments.",
+      "db_id": "dog_kennels"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To find the average age of dogs who went through treatments, we need to join the \"dogs\" table with the \"Treatments\" table based on the \"dog_id\" column. This will allow us to filter the dogs who have undergone treatments and then calculate the average age of these dogs.\n\n```sql\nSELECT AVG(d.age) \nFROM dogs d\nJOIN Treatments t ON d.dog_id = t.dog_id;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": false,
+        "reason": "result differs from gold \u2014 1 rows vs gold 1"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 3633,
+    "estimated_cost_usd": 0.000265,
+    "meta": {
+      "hardness": "hard",
+      "split": "hillclimb",
+      "db_id": "dog_kennels",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0927",
+    "input": {
+      "question": "Find the first names that are used for professionals or owners but are not used as dog names.",
+      "db_id": "dog_kennels"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To find the first names that are used for professionals or owners but are not used as dog names, we need to compare the first names in the `professionals` and `owners` tables with the names in the `dogs` table. We can use a `SELECT` statement with `UNION` to combine the first names from `professionals` and `owners`, and then use a `NOT IN` clause to exclude the names that are used for dogs.\n\n```sql\nSELECT first_name\nFROM (\n  SELECT first_name FROM professionals\n  UNION\n  SELECT first_name FROM owners\n)\nWHERE first_name NOT IN (SELECT name FROM dogs)\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (30 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 7029,
+    "estimated_cost_usd": 0.00028,
+    "meta": {
+      "hardness": "hard",
+      "split": "hillclimb",
+      "db_id": "dog_kennels",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0061",
+    "input": {
+      "question": "Find the major and age of students who do not have a cat pet.",
+      "db_id": "pets_1"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To find the major and age of students who do not have a cat pet, we first need to identify students who have a cat pet and then exclude them from the list of all students. The \"has_pet\" table connects students with their pets, and the \"pets\" table provides information about each pet, including its type. We can use a LEFT JOIN and a WHERE clause to filter out students with a cat pet.\n\n```sql\nSELECT s.Major, s.Age\nFROM student s\nLEFT JOIN has_pet hp ON s.StuID = hp.StuID\nLEFT JOIN pets p ON hp.PetID = p.PetID\nWHERE p.PetID IS NULL OR p.PetType!= 'cat'\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": false,
+        "reason": "result differs from gold \u2014 34 rows vs gold 33"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 5502,
+    "estimated_cost_usd": 0.000132,
+    "meta": {
+      "hardness": "extra",
+      "split": "hillclimb",
+      "db_id": "pets_1",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0062",
+    "input": {
+      "question": "What major is every student who does not own a cat as a pet, and also how old are they?",
+      "db_id": "pets_1"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To solve this problem, we first identify the relevant tables and columns: `student` for student information, `has_pet` for pet ownership, and `pets` for pet details. We then recognize that we need to find students who do not own a cat, which involves a join between `has_pet`, `pets`, and `student` tables, using a subquery or join to exclude students with cats. \n\nWe will select the `Major` and `Age` of students who do not have a cat as a pet.\n\n```sql\nSELECT s.Major, s.Age\nFROM student s\nWHERE s.StuID NOT IN (\n  SELECT hp.StuID\n  FROM has_pet hp\n  JOIN pets p ON hp.PetID = p.PetID\n  WHERE p.PetType = 'cat'\n)\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (33 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 6084,
+    "estimated_cost_usd": 0.00014,
+    "meta": {
+      "hardness": "extra",
+      "split": "hillclimb",
+      "db_id": "pets_1",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0085",
+    "input": {
+      "question": "Find the average age of students who do not have any pet .",
+      "db_id": "pets_1"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To find the average age of students who do not have any pet, we first need to identify students who have pets and then exclude them from the calculation. We can do this by selecting students who do not appear in the \"has_pet\" table. The average age can then be calculated from the remaining students in the \"student\" table. \n\nWe will use a subquery to select StuID from the \"has_pet\" table and then use this result to filter out students who have pets from the \"student\" table.\n\n```sql\nSELECT AVG(Age) \nFROM student \nWHERE StuID NOT IN (SELECT StuID FROM has_pet);\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 6061,
+    "estimated_cost_usd": 0.000128,
+    "meta": {
+      "hardness": "extra",
+      "split": "hillclimb",
+      "db_id": "pets_1",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0166",
+    "input": {
+      "question": "For all of the 4 cylinder cars, which model has the most horsepower?",
+      "db_id": "car_1"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To answer the question, we first identify the relevant tables and columns. The `CARS_DATA` table contains information about the cars, including the number of cylinders and horsepower. The `CAR_NAMES` table contains information about the car models. We need to join these tables to find the model with the most horsepower among the 4-cylinder cars.\n\nWe join `CARS_DATA` with `CAR_NAMES` on the `Id` column in `CARS_DATA` and the `MakeId` column in `CAR_NAMES`. Then, we filter the results to include only the 4-cylinder cars and find the model with the maximum horsepower.\n\n```sql\nSELECT T2.Model\nFROM CARS_DATA AS T1\nJOIN CAR_NAMES AS T2 ON T1.Id = T2.MakeId\nWHERE T1.Cylinders = 4\nORDER BY T1.Horsepower DESC\nLIMIT 1\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 6710,
+    "estimated_cost_usd": 0.000182,
+    "meta": {
+      "hardness": "extra",
+      "split": "hillclimb",
+      "db_id": "car_1",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0172",
+    "input": {
+      "question": "What are the different models wthat are lighter than 3500 but were not built by the Ford Motor Company?",
+      "db_id": "car_1"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To answer this question, we need to identify the tables and columns that refer to car models, their weights, and the manufacturers. The `CAR_NAMES` table contains the model names, the `CARS_DATA` table contains the weight information, and the `CAR_MAKERS` table contains the manufacturer information. We can join these tables to find the models that are lighter than 3500 and were not built by the Ford Motor Company.\n\n```sql\nSELECT CN.Model \nFROM CAR_NAMES CN \nJOIN CARS_DATA CD ON CN.MakeId = CD.Id \nJOIN CAR_MAKERS CM ON CN.Make = CM.Maker \nWHERE CD.Weight < 3500 AND CM.FullName!= 'Ford Motor Company';\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": false,
+        "reason": "result differs from gold \u2014 0 rows vs gold 5"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 5095,
+    "estimated_cost_usd": 0.000169,
+    "meta": {
+      "hardness": "extra",
+      "split": "hillclimb",
+      "db_id": "car_1",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0176",
+    "input": {
+      "question": "What are the ids and makers of all car makers that produce at least 2 models and make more than 3 cars?",
+      "db_id": "car_1"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To answer this question, we first need to find the tables that contain the required information. The question asks for the ids and makers of car makers that produce at least 2 models and make more than 3 cars. The `CAR_MAKERS` table contains the maker information, the `model_list` table contains the model information, and the `CARS_DATA` table contains the car production information. We can join these tables based on the maker id to get the required information. We will use a subquery to count the number of models and cars for each maker and then select the makers that meet the conditions.\n\n```sql\nSELECT cm.Id, cm.Maker\nFROM CAR_MAKERS cm\nJOIN model_list ml ON cm.Id = ml.Maker\nJOIN CARS_DATA cd ON ml.Model = cd.MPG\nWHERE cm.Id IN (\n  SELECT ml.Maker\n  FROM model_list ml\n  GROUP BY ml.Maker\n  HAVING COUNT(ml.Model) > 1\n)\nAND cm.Id IN (\n  SELECT cd.Id\n  FROM CARS_DATA cd\n  GROUP BY cd.Id\n  HAVING COUNT(cd.Id) > 3\n)\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": false,
+        "reason": "result differs from gold \u2014 0 rows vs gold 6"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 7223,
+    "estimated_cost_usd": 0.0002,
+    "meta": {
+      "hardness": "extra",
+      "split": "hillclimb",
+      "db_id": "car_1",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0420",
+    "input": {
+      "question": "What are the id, name and membership level of visitors who have spent the largest amount of money in total in all museum tickets?",
+      "db_id": "museum_visit"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To answer this question, we need to find the visitors who have spent the largest amount of money in total on museum tickets. This requires joining the `visit` and `visitor` tables to link visitor information with their spending data. We will use the `SUM` function to calculate the total amount spent by each visitor and then find the maximum value.\n\n```sql\nSELECT v.ID, v.Name, v.Level_of_membership\nFROM visitor v\nJOIN (\n  SELECT visitor_ID, SUM(Total_spent) as total_spent\n  FROM visit\n  GROUP BY visitor_ID\n) sub\nON v.ID = sub.visitor_ID\nORDER BY sub.total_spent DESC\nLIMIT 1\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 14811,
+    "estimated_cost_usd": 0.000129,
+    "meta": {
+      "hardness": "extra",
+      "split": "hillclimb",
+      "db_id": "museum_visit",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0421",
+    "input": {
+      "question": "What are the id and name of the museum visited most times?",
+      "db_id": "museum_visit"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To find the museum visited most times, we first need to count how many times each museum was visited. This can be achieved by counting the number of rows in the `visit` table for each `Museum_ID`. Then, we join this result with the `museum` table to get the name of the museum. Finally, we use a subquery or a window function to find the museum(s) with the maximum count. \n\nWe will use the `ROW_NUMBER()` or `RANK()` window function to handle the case where there are multiple museums with the same maximum visit count, but since we're only asked for \"the museum\" and not \"all museums\" in case of a tie, using `LIMIT` with the maximum count will suffice for simplicity.\n\n```sql\nSELECT m.Museum_ID, m.Name\nFROM museum m\nJOIN (\n  SELECT Museum_ID, COUNT(visitor_ID) as visit_count\n  FROM visit\n  GROUP BY Museum_ID\n) v ON m.Museum_ID = v.Museum_ID\nORDER BY v.visit_count DESC\nLIMIT 1;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 17283,
+    "estimated_cost_usd": 0.000153,
+    "meta": {
+      "hardness": "extra",
+      "split": "hillclimb",
+      "db_id": "museum_visit",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0427",
+    "input": {
+      "question": "Find the number of visitors who did not visit any museum opened after 2010.",
+      "db_id": "museum_visit"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To find the number of visitors who did not visit any museum opened after 2010, we need to first identify the museums that were opened after 2010 and then find the visitors who did not visit these museums. We can achieve this by using a subquery to get the visitor IDs of those who visited museums opened after 2010 and then selecting the count of visitors who are not in this list.\n\n```sql\nSELECT COUNT(*) \nFROM visitor \nWHERE ID NOT IN (\n  SELECT T1.visitor_ID \n  FROM visit AS T1 \n  INNER JOIN museum AS T2 \n  ON T1.Museum_ID = T2.Museum_ID \n  WHERE T2.Open_Year > '2010'\n)\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 4723,
+    "estimated_cost_usd": 0.00013,
+    "meta": {
+      "hardness": "extra",
+      "split": "hillclimb",
+      "db_id": "museum_visit",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0500",
+    "input": {
+      "question": "What is the ship id and name that caused most total injuries?",
+      "db_id": "battle_death"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To answer this question, we need to find the ship id and name that caused the most total injuries. This information can be found by joining the \"ship\" table with the \"death\" table on the \"caused_by_ship_id\" and \"id\" columns, and then grouping the results by ship id and name. We can use the SUM function to calculate the total injuries for each ship.\n\n```sql\nSELECT s.id, s.name\nFROM ship s\nJOIN death d ON s.id = d.caused_by_ship_id\nGROUP BY s.id, s.name\nORDER BY SUM(d.injured) DESC\nLIMIT 1;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": false,
+        "reason": "result differs from gold \u2014 1 rows vs gold 1 (row order checked: gold has ORDER BY)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 5587,
+    "estimated_cost_usd": 0.000135,
+    "meta": {
+      "hardness": "extra",
+      "split": "hillclimb",
+      "db_id": "battle_death",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0504",
+    "input": {
+      "question": "List the name and date the battle that has lost the ship named 'Lettice' and the ship named 'HMS Atalanta'",
+      "db_id": "battle_death"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To list the name and date of the battle where the ships 'Lettice' and 'HMS Atalanta' were lost, we need to join the 'ship' table with the 'battle' table based on the 'lost_in_battle' foreign key. We will select the 'name' and 'date' from the 'battle' table where the 'name' of the ship in the 'ship' table matches 'Lettice' or 'HMS Atalanta'. \n\n```sql\nSELECT b.name, b.date\nFROM ship s\nJOIN battle b ON s.lost_in_battle = b.id\nWHERE s.name IN ('Lettice', 'HMS Atalanta')\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": false,
+        "reason": "result differs from gold \u2014 2 rows vs gold 1"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 4711,
+    "estimated_cost_usd": 0.000142,
+    "meta": {
+      "hardness": "extra",
+      "split": "hillclimb",
+      "db_id": "battle_death",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0505",
+    "input": {
+      "question": "Show names, results and bulgarian commanders of the battles with no ships lost in the 'English Channel'.",
+      "db_id": "battle_death"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To answer this question, we need to join the `battle`, `ship` tables on the condition that the battle has no ships lost in it, which means that there should be no rows in the `ship` table where `lost_in_battle` equals the `id` of the battle in question and `location` equals 'English Channel'. We then select the names, results, and Bulgarian commanders of these battles.\n\n```sql\nSELECT b.name, b.result, b.bulgarian_commander \nFROM battle b \nWHERE b.name NOT IN (\n  SELECT b.name \n  FROM battle b \n  JOIN ship s ON b.id = s.lost_in_battle \n  WHERE s.location = 'English Channel'\n)\nAND b.name IN (\n  SELECT b.name \n  FROM battle b \n  JOIN ship s ON b.id = s.lost_in_battle \n  WHERE s.location = 'English Channel'\n  GROUP BY b.name \n  HAVING COUNT(s.lost_in_battle) = 0\n)\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": false,
+        "reason": "result differs from gold \u2014 0 rows vs gold 3"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 10656,
+    "estimated_cost_usd": 0.000161,
+    "meta": {
+      "hardness": "extra",
+      "split": "hillclimb",
+      "db_id": "battle_death",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0530",
+    "input": {
+      "question": "For each semester, what is the name and id of the one with the most students registered?",
+      "db_id": "student_transcripts_tracking"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To answer this question, we first identify the relevant tables, which are `Semesters` and `Student_Enrolment`. The `Student_Enrolment` table contains the foreign key `semester_id` that references the `semester_id` in the `Semesters` table, allowing us to join these two tables. We are looking for the name and id of the semester with the most students registered, which means we need to count the number of students in each semester and then find the semester with the maximum count.\n\n```sql\nSELECT S.semester_name, S.semester_id\nFROM Semesters S\nJOIN Student_Enrolment SE ON S.semester_id = SE.semester_id\nGROUP BY S.semester_id, S.semester_name\nORDER BY COUNT(SE.student_id) DESC\nLIMIT 1;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 7782,
+    "estimated_cost_usd": 0.000304,
+    "meta": {
+      "hardness": "extra",
+      "split": "hillclimb",
+      "db_id": "student_transcripts_tracking",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0561",
+    "input": {
+      "question": "Which address holds the most number of students currently? List the address id and all lines.",
+      "db_id": "student_transcripts_tracking"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To find the address that holds the most number of students currently, we need to count the number of students at each address and then find the address with the maximum count. This involves joining the \"students\" table with the \"Addresses\" table on the \"current_address_id\" field, grouping by address, and counting the number of students at each address. \n\nWe will use a subquery to first find the address with the maximum count of students and then select all details for this address from the \"Addresses\" table.\n\n```sql\nSELECT address_id, line_1, line_2, line_3, city, zip_postcode, state_province_county, country, other_address_details\nFROM Addresses\nWHERE address_id = (\n  SELECT current_address_id\n  FROM students\n  GROUP BY current_address_id\n  ORDER BY COUNT(student_id) DESC\n  LIMIT 1\n);\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": false,
+        "reason": "result differs from gold \u2014 1 rows vs gold 1; 9 columns vs gold 3 (row order checked: gold has ORDER BY)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 8376,
+    "estimated_cost_usd": 0.000308,
+    "meta": {
+      "hardness": "extra",
+      "split": "hillclimb",
+      "db_id": "student_transcripts_tracking",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0573",
+    "input": {
+      "question": "Show the date of the transcript which shows the least number of results, also list the id.",
+      "db_id": "student_transcripts_tracking"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To answer the question, we first need to find the table that stores information about transcripts, which is the `Transcripts` table. This table has a column `transcript_date` that stores the date of each transcript. We also need to find the column that stores the id of each transcript, which is `transcript_id`. To find the transcript with the least number of results, we need to count the number of results for each transcript, which can be done by joining the `Transcripts` table with the `Transcript_Contents` table and counting the number of rows for each transcript.\n\n```sql\nSELECT t.transcript_id, t.transcript_date\nFROM Transcripts t\nJOIN Transcript_Contents tc ON t.transcript_id = tc.transcript_id\nGROUP BY t.transcript_id, t.transcript_date\nORDER BY COUNT(tc.student_course_id)\nLIMIT 1;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 4353,
+    "estimated_cost_usd": 0.000308,
+    "meta": {
+      "hardness": "extra",
+      "split": "hillclimb",
+      "db_id": "student_transcripts_tracking",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0695",
+    "input": {
+      "question": "Of all the contestants who got voted, what is the contestant number and name of the contestant who got least votes?",
+      "db_id": "voter_1"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To find the contestant with the least votes, we need to join the `contestants` table with the `votes` table and count the votes for each contestant. We can then use the `MIN` function to find the contestant with the least votes. \n\nSince we are looking for the contestant number and name of the contestant who got the least votes, we will use a subquery to first count the votes for each contestant and then select the contestant with the minimum count.\n\n```sql\nSELECT c.contestant_number, c.contestant_name\nFROM contestants c\nJOIN (\n  SELECT contestant_number, COUNT(vote_id) as vote_count\n  FROM votes\n  GROUP BY contestant_number\n) v ON c.contestant_number = v.contestant_number\nORDER BY v.vote_count\nLIMIT 1;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 4472,
+    "estimated_cost_usd": 0.000132,
+    "meta": {
+      "hardness": "extra",
+      "split": "hillclimb",
+      "db_id": "voter_1",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0700",
+    "input": {
+      "question": "List the area codes in which voters voted both for the contestant 'Tabatha Gehling' and the contestant 'Kelly Clauss'.",
+      "db_id": "voter_1"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To answer this question, we need to identify the area codes where voters voted for both 'Tabatha Gehling' and 'Kelly Clauss'. We can do this by finding the intersection of area codes from the votes table where the contestant_number matches 'Tabatha Gehling' and 'Kelly Clauss'. We will use the contestants table to get the contestant_numbers for 'Tabatha Gehling' and 'Kelly Clauss', and then use these numbers to filter the votes table.\n\n```sql\nSELECT DISTINCT T1.area_code\nFROM area_code_state AS T1\nJOIN votes AS T2 ON T1.state = T2.state\nWHERE T2.contestant_number = (SELECT contestant_number FROM contestants WHERE contestant_name = 'Tabatha Gehling')\nAND T1.area_code IN (\n  SELECT T1.area_code\n  FROM area_code_state AS T1\n  JOIN votes AS T2 ON T1.state = T2.state\n  WHERE T2.contestant_number = (SELECT contestant_number FROM contestants WHERE contestant_name = 'Kelly Clauss')\n)\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (14 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 10601,
+    "estimated_cost_usd": 0.000148,
+    "meta": {
+      "hardness": "extra",
+      "split": "hillclimb",
+      "db_id": "voter_1",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0844",
+    "input": {
+      "question": "Show the name of the conductor that has conducted the most number of orchestras.",
+      "db_id": "orchestra"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To answer this question, we need to find the conductor that has conducted the most number of orchestras. This can be achieved by joining the \"conductor\" and \"orchestra\" tables on the \"Conductor_ID\" column, and then counting the number of distinct orchestras for each conductor. We then select the conductor with the maximum count.\n\n```sql\nSELECT c.Name\nFROM conductor c\nJOIN orchestra o ON c.Conductor_ID = o.Conductor_ID\nGROUP BY c.Name\nORDER BY COUNT(DISTINCT o.Orchestra_ID) DESC\nLIMIT 1;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": false,
+        "reason": "result differs from gold \u2014 1 rows vs gold 1 (row order checked: gold has ORDER BY)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 5849,
+    "estimated_cost_usd": 0.000151,
+    "meta": {
+      "hardness": "extra",
+      "split": "hillclimb",
+      "db_id": "orchestra",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0845",
+    "input": {
+      "question": "What is the name of the conductor who has conducted the most orchestras?",
+      "db_id": "orchestra"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To answer the question, we need to find the conductor who has conducted the most orchestras. This can be achieved by joining the \"conductor\" and \"orchestra\" tables based on the \"Conductor_ID\" column, and then counting the number of distinct orchestras for each conductor. We can use the `GROUP BY` clause to group the results by conductor and the `COUNT` function to count the number of orchestras. Finally, we can use the `ORDER BY` clause to sort the results in descending order and select the conductor with the most orchestras.\n\nThe query will involve selecting the \"Name\" column from the \"conductor\" table and counting the number of distinct \"Orchestra\" columns from the \"orchestra\" table. \n\n```sql\nSELECT c.Name\nFROM conductor c\nJOIN orchestra o ON c.Conductor_ID = o.Conductor_ID\nGROUP BY c.Name\nORDER BY COUNT(DISTINCT o.Orchestra) DESC\nLIMIT 1;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": false,
+        "reason": "result differs from gold \u2014 1 rows vs gold 1 (row order checked: gold has ORDER BY)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 8272,
+    "estimated_cost_usd": 0.000178,
+    "meta": {
+      "hardness": "extra",
+      "split": "hillclimb",
+      "db_id": "orchestra",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0886",
+    "input": {
+      "question": "What is the name of the high schooler who has the greatest number of friends?",
+      "db_id": "network_1"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To answer this question, we need to find the high schooler who has the greatest number of friends. We can do this by joining the \"Highschooler\" table with the \"Friend\" table and counting the number of friends for each high schooler. The high schooler with the most friends will be the one with the highest count.\n\nWe will use the \"Friend\" table to count the number of friends for each high schooler, and then join this result with the \"Highschooler\" table to get the name of the high schooler with the most friends.\n\n```sql\nSELECT H1.name\nFROM Highschooler H1\nJOIN (\n  SELECT student_id, COUNT(friend_id) as num_friends\n  FROM Friend\n  GROUP BY student_id\n) F1 ON H1.ID = F1.student_id\nORDER BY F1.num_friends DESC\nLIMIT 1;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 8334,
+    "estimated_cost_usd": 0.000133,
+    "meta": {
+      "hardness": "extra",
+      "split": "hillclimb",
+      "db_id": "network_1",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0906",
+    "input": {
+      "question": "What is the name of the high schooler who has the greatest number of likes?",
+      "db_id": "network_1"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To answer this question, we need to find the high schooler with the greatest number of likes, which involves querying the \"Likes\" table to count the number of times each student is liked, and then joining this result with the \"Highschooler\" table to get the name of the student. We will use the `liked_id` column in the \"Likes\" table to count the likes for each student, and then select the student with the maximum count.\n\n```sql\nSELECT H.name\nFROM Highschooler H\nJOIN (\n  SELECT liked_id, COUNT(*) as like_count\n  FROM Likes\n  GROUP BY liked_id\n) L ON H.ID = L.liked_id\nORDER BY L.like_count DESC\nLIMIT 1;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": false,
+        "reason": "result differs from gold \u2014 1 rows vs gold 1 (row order checked: gold has ORDER BY)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 6944,
+    "estimated_cost_usd": 0.000123,
+    "meta": {
+      "hardness": "extra",
+      "split": "hillclimb",
+      "db_id": "network_1",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0917",
+    "input": {
+      "question": "What is the lowest grade of students who do not have any friends?",
+      "db_id": "network_1"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To solve this problem, we first identify the relevant tables, which are \"Highschooler\" for student information and \"Friend\" for friendship relationships. We need to find students who do not have any friends, which means they do not appear in the \"Friend\" table as either \"student_id\" or \"friend_id\". Then, we find the lowest grade among these students.\n\n```sql\nSELECT MIN(grade) \nFROM Highschooler \nWHERE ID NOT IN (SELECT student_id FROM Friend) \nAND ID NOT IN (SELECT friend_id FROM Friend)\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": false,
+        "reason": "result differs from gold \u2014 1 rows vs gold 1"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 5516,
+    "estimated_cost_usd": 0.000111,
+    "meta": {
+      "hardness": "extra",
+      "split": "hillclimb",
+      "db_id": "network_1",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0922",
+    "input": {
+      "question": "Which professionals live in the state of Indiana or have done treatment on more than 2 treatments? List his or her id, last name and cell phone.",
+      "db_id": "dog_kennels"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To answer this question, we first identify the relevant tables and columns. The question asks for professionals who live in Indiana or have done more than 2 treatments. The \"professionals\" table contains information about professionals, including their location, and the \"Treatments\" table contains information about treatments done by professionals. We will need to join these tables to get the required information.\n\nWe will use the \"state\" column in the \"professionals\" table to find professionals who live in Indiana, and we will use the \"professional_id\" column in the \"Treatments\" table to count the number of treatments done by each professional.\n\n```sql\nSELECT p.professional_id, p.last_name, p.cell_number\nFROM professionals p\nWHERE p.state = 'Indiana'\nUNION\nSELECT p.professional_id, p.last_name, p.cell_number\nFROM professionals p\nJOIN (\n  SELECT professional_id\n  FROM Treatments\n  GROUP BY professional_id\n  HAVING COUNT(treatment_id) > 2\n) t ON p.professional_id = t.professional_id;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (3 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 8215,
+    "estimated_cost_usd": 0.000309,
+    "meta": {
+      "hardness": "extra",
+      "split": "hillclimb",
+      "db_id": "dog_kennels",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0931",
+    "input": {
+      "question": "Return the owner id, first name and last name of the owner who has the most dogs.",
+      "db_id": "dog_kennels"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To answer this question, we need to find the owner who has the most dogs. We can do this by joining the \"Owners\" table with the \"dogs\" table on the \"owner_id\" column, then grouping by owner and counting the number of dogs each owner has. Finally, we can order the results by the count in descending order and limit to the top result.\n\n```sql\nSELECT O.owner_id, O.first_name, O.last_name\nFROM Owners O\nJOIN dogs D ON O.owner_id = D.owner_id\nGROUP BY O.owner_id, O.first_name, O.last_name\nORDER BY COUNT(D.dog_id) DESC\nLIMIT 1;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 4839,
+    "estimated_cost_usd": 0.000281,
+    "meta": {
+      "hardness": "extra",
+      "split": "hillclimb",
+      "db_id": "dog_kennels",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0937",
+    "input": {
+      "question": "Tell me the owner id and last name of the owner who spent the most on treatments of his or her dogs.",
+      "db_id": "dog_kennels"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To solve this problem, I need to find the owner who spent the most on treatments for their dogs. This involves joining the `Owners`, `dogs`, and `Treatments` tables based on the `owner_id` and `dog_id` columns. I will then calculate the total cost of treatments for each owner and order the results in descending order to find the owner with the highest total cost.\n\n```sql\nSELECT O.owner_id, O.last_name\nFROM Owners O\nJOIN dogs D ON O.owner_id = D.owner_id\nJOIN Treatments T ON D.dog_id = T.dog_id\nGROUP BY O.owner_id, O.last_name\nORDER BY SUM(T.cost_of_treatment) DESC\nLIMIT 1;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": false,
+        "reason": "result differs from gold \u2014 1 rows vs gold 1 (row order checked: gold has ORDER BY)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 8030,
+    "estimated_cost_usd": 0.000285,
+    "meta": {
+      "hardness": "extra",
+      "split": "hillclimb",
+      "db_id": "dog_kennels",
+      "sampleRows": 3
+    }
+  }
+]

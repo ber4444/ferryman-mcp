@@ -1,7 +1,7 @@
 ---
 name: hello-repo
 description: Summarise the current repository by reading key files through a filesystem MCP tool. The MVP skill — proves the skill→provider→tool loop end to end.
-provider: zai-glm
+provider: gemini
 ---
 
 # hello-repo

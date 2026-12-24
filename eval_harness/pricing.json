@@ -1,16 +1,6 @@
 {
   "_comment": "Recorded per-token pricing for providers the harness can score cost against. Every entry cites a sourceUrl and dateChecked — do not hardcode a price from memory, re-verify against the live docs before trusting it.",
   "providers": {
-    "zai-glm": {
-      "model": "glm-5-turbo",
-      "family": "glm",
-      "inputPricePerMillionTokens": 1.20,
-      "outputPricePerMillionTokens": 4.00,
-      "cachedInputPricePerMillionTokens": 0.24,
-      "cachedInputNote": "limited availability; harness uses the uncached input price by default",
-      "dateChecked": "2026-07-16",
-      "sourceUrl": "https://docs.z.ai/guides/overview/pricing"
-    },
     "gemini": {
       "model": "gemini-3.1-flash-lite",
       "family": "gemini",
@@ -18,18 +8,18 @@
       "outputPricePerMillionTokens": 1.50,
       "cachedInputPricePerMillionTokens": 0.025,
       "cachedInputNote": "context caching tier; harness uses the uncached input price by default",
-      "dateChecked": "2026-07-16",
+      "dateChecked": "2026-12-23",
       "sourceUrl": "https://ai.google.dev/gemini-api/docs/pricing"
     },
     "hf-llama": {
-      "model": "meta-llama/Meta-Llama-3.1-70B-Instruct-Turbo",
+      "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
       "family": "llama",
-      "inputPricePerMillionTokens": 0.59,
-      "outputPricePerMillionTokens": 0.79,
+      "inputPricePerMillionTokens": 0.10,
+      "outputPricePerMillionTokens": 0.32,
       "cachedInputPricePerMillionTokens": null,
       "cachedInputNote": "DeepInfra direct; no input caching",
-      "dateChecked": "2026-07-15",
-      "sourceUrl": "https://deepinfra.com/pricing"
+      "dateChecked": "2026-12-23",
+      "sourceUrl": "https://api.deepinfra.com/models/meta-llama/Llama-3.3-70B-Instruct-Turbo"
     }
   }
 }

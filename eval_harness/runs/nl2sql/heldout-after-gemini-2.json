@@ -1,0 +1,3702 @@
+[
+  {
+    "id": "spider_dev_0001",
+    "input": {
+      "question": "What is the total number of singers?",
+      "db_id": "concert_singer"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To find the total number of singers, I will use the `COUNT` function on the `Singer_ID` column from the `singer` table.\n\n```sql\nSELECT count(*) FROM singer;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1178,
+    "estimated_cost_usd": 0.000404,
+    "meta": {
+      "hardness": "easy",
+      "split": "heldout",
+      "db_id": "concert_singer",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0008",
+    "input": {
+      "question": "What are all distinct countries where singers above age 20 are from?",
+      "db_id": "concert_singer"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To retrieve the distinct countries, we query the `Country` column from the `singer` table while applying a filter condition where the `Age` is greater than 20. We use the `DISTINCT` keyword to ensure each country is listed only once.\n\n```sql\nSELECT DISTINCT Country FROM singer WHERE Age > 20;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (6 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 931,
+    "estimated_cost_usd": 0.000447,
+    "meta": {
+      "hardness": "easy",
+      "split": "heldout",
+      "db_id": "concert_singer",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0009",
+    "input": {
+      "question": "What are  the different countries with singers above age 20?",
+      "db_id": "concert_singer"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To find the unique countries of singers older than 20, I query the `singer` table for the `Country` column while applying a filter on the `Age` column. I use the `DISTINCT` keyword to ensure each country is listed only once.\n\n```sql\nSELECT DISTINCT Country FROM singer WHERE Age > 20;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (6 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1010,
+    "estimated_cost_usd": 0.000449,
+    "meta": {
+      "hardness": "easy",
+      "split": "heldout",
+      "db_id": "concert_singer",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0179",
+    "input": {
+      "question": "Which country does Airline \"JetBlue Airways\" belong to?",
+      "db_id": "flight_2"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "I will query the `AIRLINES` table to select the `Country` column where the `Airline` column matches \"JetBlue Airways\".\n\n```sql\nSELECT Country FROM AIRLINES WHERE Airline = 'JetBlue Airways';\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1398,
+    "estimated_cost_usd": 0.000338,
+    "meta": {
+      "hardness": "easy",
+      "split": "heldout",
+      "db_id": "flight_2",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0180",
+    "input": {
+      "question": "What country is Jetblue Airways affiliated with?",
+      "db_id": "flight_2"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To find the country associated with Jetblue Airways, I will query the `AIRLINES` table and filter by the `Airline` column.\n\n```sql\nSELECT Country FROM AIRLINES WHERE Airline = 'Jetblue Airways';\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": false,
+        "reason": "result differs from gold \u2014 0 rows vs gold 1"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1313,
+    "estimated_cost_usd": 0.000337,
+    "meta": {
+      "hardness": "easy",
+      "split": "heldout",
+      "db_id": "flight_2",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0248",
+    "input": {
+      "question": "Give the flight numbers of flights leaving from APG.",
+      "db_id": "flight_2"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "I will query the `FLIGHTS` table to select the `FlightNo` column where the `SourceAirport` matches the specified code 'APG'.\n\n```sql\nSELECT FlightNo FROM FLIGHTS WHERE SourceAirport = 'APG';\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 901,
+    "estimated_cost_usd": 0.000346,
+    "meta": {
+      "hardness": "easy",
+      "split": "heldout",
+      "db_id": "flight_2",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0259",
+    "input": {
+      "question": "How many employees are there?",
+      "db_id": "employee_hire_evaluation"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To count the number of employees, I will perform a count operation on the `Employee_ID` column within the `employee` table.\n\n```sql\nSELECT count(*) FROM employee;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 821,
+    "estimated_cost_usd": 0.000381,
+    "meta": {
+      "hardness": "easy",
+      "split": "heldout",
+      "db_id": "employee_hire_evaluation",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0260",
+    "input": {
+      "question": "Count the number of employees",
+      "db_id": "employee_hire_evaluation"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To count the number of employees, I will use the `COUNT(*)` aggregate function on the `employee` table.\n\n```sql\nSELECT count(*) FROM employee\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1051,
+    "estimated_cost_usd": 0.000374,
+    "meta": {
+      "hardness": "easy",
+      "split": "heldout",
+      "db_id": "employee_hire_evaluation",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0295",
+    "input": {
+      "question": "How many different store locations are there?",
+      "db_id": "employee_hire_evaluation"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To count the number of different store locations, I will use the `COUNT(DISTINCT ...)` function on the `Location` column of the `shop` table.\n\n```sql\nSELECT count(DISTINCT Location) FROM shop;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1281,
+    "estimated_cost_usd": 0.000396,
+    "meta": {
+      "hardness": "easy",
+      "split": "heldout",
+      "db_id": "employee_hire_evaluation",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0297",
+    "input": {
+      "question": "How many documents do we have?",
+      "db_id": "cre_Doc_Template_Mgt"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To determine the number of documents, I will use the `COUNT` function on the `Document_ID` column within the `Documents` table.\n\n```sql\nSELECT count(*) FROM Documents;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 703,
+    "estimated_cost_usd": 0.000419,
+    "meta": {
+      "hardness": "easy",
+      "split": "heldout",
+      "db_id": "cre_Doc_Template_Mgt",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0306",
+    "input": {
+      "question": "Count the number of different templates used for documents.",
+      "db_id": "cre_Doc_Template_Mgt"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "I will count the unique `Template_ID` values found in the `Documents` table to determine how many different templates are currently being used.\n\n```sql\nSELECT count(DISTINCT Template_ID) FROM Documents\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1144,
+    "estimated_cost_usd": 0.000426,
+    "meta": {
+      "hardness": "easy",
+      "split": "heldout",
+      "db_id": "cre_Doc_Template_Mgt",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0357",
+    "input": {
+      "question": "How many paragraphs in total?",
+      "db_id": "cre_Doc_Template_Mgt"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To find the total number of paragraphs, I will use the `COUNT` function on the `Paragraph_ID` column in the `Paragraphs` table.\n\n```sql\nSELECT count(*) FROM Paragraphs\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1244,
+    "estimated_cost_usd": 0.000422,
+    "meta": {
+      "hardness": "easy",
+      "split": "heldout",
+      "db_id": "cre_Doc_Template_Mgt",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0586",
+    "input": {
+      "question": "What are the titles of the cartoons sorted alphabetically?",
+      "db_id": "tvshow"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To retrieve the titles of the cartoons, I will select the \"Title\" column from the \"cartoon\" table and use the `ORDER BY` clause to sort the results alphabetically in ascending order.\n\n```sql\nSELECT Title FROM cartoon ORDER BY Title ASC;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (12 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 926,
+    "estimated_cost_usd": 0.000454,
+    "meta": {
+      "hardness": "easy",
+      "split": "heldout",
+      "db_id": "tvshow",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0603",
+    "input": {
+      "question": "How many TV Channel using language English?",
+      "db_id": "tvshow"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To find the number of TV channels that use the English language, I will count the entries in the `TV_Channel` table where the `Language` column matches 'English'.\n\n```sql\nSELECT count(*) FROM TV_Channel WHERE Language = 'English'\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1224,
+    "estimated_cost_usd": 0.000455,
+    "meta": {
+      "hardness": "easy",
+      "split": "heldout",
+      "db_id": "tvshow",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0621",
+    "input": {
+      "question": "What is Weekly Rank of TV series with Episode \"A Love of a Lifetime\"?",
+      "db_id": "tvshow"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "I will query the `TV_series` table to retrieve the `Weekly_Rank` where the `Episode` column matches the specified title.\n\n```sql\nSELECT Weekly_Rank FROM TV_series WHERE Episode = 'A Love of a Lifetime'\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1204,
+    "estimated_cost_usd": 0.000454,
+    "meta": {
+      "hardness": "easy",
+      "split": "heldout",
+      "db_id": "tvshow",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0649",
+    "input": {
+      "question": "List the earnings of poker players in descending order.",
+      "db_id": "poker_player"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "I will select the `Earnings` column from the `poker_player` table and order the results by that column in descending order.\n\n```sql\nSELECT Earnings FROM poker_player ORDER BY Earnings DESC;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (5 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 701,
+    "estimated_cost_usd": 0.000335,
+    "meta": {
+      "hardness": "easy",
+      "split": "heldout",
+      "db_id": "poker_player",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0653",
+    "input": {
+      "question": "What is the average earnings of poker players?",
+      "db_id": "poker_player"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To find the average earnings of poker players, I will use the `AVG` aggregate function on the `Earnings` column of the `poker_player` table.\n\n```sql\nSELECT AVG(Earnings) FROM poker_player\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1357,
+    "estimated_cost_usd": 0.000341,
+    "meta": {
+      "hardness": "easy",
+      "split": "heldout",
+      "db_id": "poker_player",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0682",
+    "input": {
+      "question": "What are the names of people who are not from Russia?",
+      "db_id": "poker_player"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To retrieve the names of people not from Russia, I will query the `people` table and filter the `Nationality` column using the `!=` operator.\n\n```sql\nSELECT Name FROM people WHERE Nationality != 'Russia'\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 740,
+    "estimated_cost_usd": 0.00034,
+    "meta": {
+      "hardness": "easy",
+      "split": "heldout",
+      "db_id": "poker_player",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0732",
+    "input": {
+      "question": "How many unique languages are spoken in the world?",
+      "db_id": "world_1"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To find the number of unique languages spoken in the world, I count the distinct values in the `Language` column of the `countrylanguage` table.\n\n```sql\nSELECT count(DISTINCT Language) FROM countrylanguage;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 686,
+    "estimated_cost_usd": 0.000449,
+    "meta": {
+      "hardness": "easy",
+      "split": "heldout",
+      "db_id": "world_1",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0745",
+    "input": {
+      "question": "What is the number of nations that use English and Dutch?",
+      "db_id": "world_1"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To find the number of nations that use both English and Dutch, I will identify the countries that have 'English' as a language and intersect that set with the countries that have 'Dutch' as a language, then count the resulting rows.\n\n```sql\nSELECT count(*) FROM (SELECT CountryCode FROM countrylanguage WHERE Language = 'English' INTERSECT SELECT CountryCode FROM countrylanguage WHERE Language = 'Dutch')\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 825,
+    "estimated_cost_usd": 0.000506,
+    "meta": {
+      "hardness": "easy",
+      "split": "heldout",
+      "db_id": "world_1",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0812",
+    "input": {
+      "question": "What are the cities whose population is between 160000 and 900000?",
+      "db_id": "world_1"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To identify the cities within the specified population range, I query the `Name` column from the `city` table while filtering the `Population` column using the `BETWEEN` operator.\n\n```sql\nSELECT Name FROM city WHERE Population BETWEEN 160000 AND 900000;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1860 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 655,
+    "estimated_cost_usd": 0.000481,
+    "meta": {
+      "hardness": "easy",
+      "split": "heldout",
+      "db_id": "world_1",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_1001",
+    "input": {
+      "question": "What is the count of singers?",
+      "db_id": "singer"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To find the total number of singers, I will count the entries in the `singer` table.\n\n```sql\nSELECT count(*) FROM singer\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1189,
+    "estimated_cost_usd": 0.0003,
+    "meta": {
+      "hardness": "easy",
+      "split": "heldout",
+      "db_id": "singer",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_1002",
+    "input": {
+      "question": "List the name of singers in ascending order of net worth.",
+      "db_id": "singer"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To retrieve the list of singers ordered by their net worth, I will select the \"Name\" column from the \"singer\" table and apply an `ORDER BY` clause to the \"Net_Worth_Millions\" column in ascending order.\n\n```sql\nSELECT Name FROM singer ORDER BY Net_Worth_Millions ASC;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (8 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 818,
+    "estimated_cost_usd": 0.000355,
+    "meta": {
+      "hardness": "easy",
+      "split": "heldout",
+      "db_id": "singer",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_1006",
+    "input": {
+      "question": "List the name of singers whose citizenship is not \"France\".",
+      "db_id": "singer"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To retrieve the names of singers who are not from France, I will query the `singer` table and filter by the `Citizenship` column using a `NOT` condition.\n\n```sql\nSELECT Name FROM singer WHERE Citizenship != 'France';\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (7 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1035,
+    "estimated_cost_usd": 0.000333,
+    "meta": {
+      "hardness": "easy",
+      "split": "heldout",
+      "db_id": "singer",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_1030",
+    "input": {
+      "question": "How many available features are there in total?",
+      "db_id": "real_estate_properties"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To determine the total number of available features, I will count the number of rows in the `Other_Available_Features` table.\n\n```sql\nSELECT count(*) FROM Other_Available_Features;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1269,
+    "estimated_cost_usd": 0.000641,
+    "meta": {
+      "hardness": "easy",
+      "split": "heldout",
+      "db_id": "real_estate_properties",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0006",
+    "input": {
+      "question": "Show the name and the release year of the song by the youngest singer.",
+      "db_id": "concert_singer"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To find the song details of the youngest singer, I ordered the `singer` table by `Age` in ascending order and selected the `Song_Name` and `Song_release_year` of the top record.\n\n```sql\nSELECT Song_Name, Song_release_year FROM singer ORDER BY Age LIMIT 1;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 919,
+    "estimated_cost_usd": 0.000446,
+    "meta": {
+      "hardness": "medium",
+      "split": "heldout",
+      "db_id": "concert_singer",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0035",
+    "input": {
+      "question": "List singer names and number of concerts for each singer.",
+      "db_id": "concert_singer"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To get the names of the singers and their concert counts, I join the `singer` table with the `singer_in_concert` table using the `Singer_ID` key. I then group the results by the singer's name and ID, counting the associated entries in the `singer_in_concert` table.\n\n```sql\nSELECT\n  T1.Name,\n  count(*)\nFROM singer AS T1\nJOIN singer_in_concert AS T2\n  ON T1.Singer_ID = T2.Singer_ID\nGROUP BY\n  T1.Singer_ID;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (5 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1460,
+    "estimated_cost_usd": 0.000534,
+    "meta": {
+      "hardness": "medium",
+      "split": "heldout",
+      "db_id": "concert_singer",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0040",
+    "input": {
+      "question": "What is the name and country of origin of every singer who has a song with the word 'Hey' in its title?",
+      "db_id": "concert_singer"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To retrieve the name and country of singers whose song titles contain the word 'Hey', we query the `singer` table and use the `LIKE` operator with wildcard characters around the pattern '%Hey%'.\n\n```sql\nSELECT Name, Country FROM singer WHERE Song_Name LIKE '%Hey%';\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 741,
+    "estimated_cost_usd": 0.000435,
+    "meta": {
+      "hardness": "medium",
+      "split": "heldout",
+      "db_id": "concert_singer",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0241",
+    "input": {
+      "question": "Find all airlines that have at least 10 flights.",
+      "db_id": "flight_2"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To find the airlines with at least 10 flights, I will join the `AIRLINES` table with the `FLIGHTS` table, group the results by the airline's unique ID, and use the `HAVING` clause to filter for those with a count of 10 or more.\n\n```sql\nSELECT\n  T1.Airline\nFROM AIRLINES AS T1\nJOIN FLIGHTS AS T2\n  ON T1.uid = T2.Airline\nGROUP BY\n  T1.uid\nHAVING\n  count(*) >= 10;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (3 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1202,
+    "estimated_cost_usd": 0.000453,
+    "meta": {
+      "hardness": "medium",
+      "split": "heldout",
+      "db_id": "flight_2",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0242",
+    "input": {
+      "question": "Which airlines have at least 10 flights?",
+      "db_id": "flight_2"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To find the airlines with at least 10 flights, I will join the `AIRLINES` table with the `FLIGHTS` table, group the results by the airline name, and filter using a `HAVING` clause to include only those with a count of 10 or more.\n\n```sql\nSELECT\n  T1.Airline\nFROM AIRLINES AS T1\nJOIN FLIGHTS AS T2\n  ON T1.uid = T2.Airline\nGROUP BY\n  T1.Airline\nHAVING\n  count(*) >= 10;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (3 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1540,
+    "estimated_cost_usd": 0.000449,
+    "meta": {
+      "hardness": "medium",
+      "split": "heldout",
+      "db_id": "flight_2",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0245",
+    "input": {
+      "question": "What are flight numbers of Airline \"United Airlines\"?",
+      "db_id": "flight_2"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To retrieve the flight numbers for \"United Airlines\", we join the `FLIGHTS` table with the `AIRLINES` table using the airline ID and filter by the airline name.\n\n```sql\nSELECT\n  T1.FlightNo\nFROM FLIGHTS AS T1\nJOIN AIRLINES AS T2\n  ON T1.Airline = T2.uid\nWHERE\n  T2.Airline = 'United Airlines';\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1239,
+    "estimated_cost_usd": 0.000403,
+    "meta": {
+      "hardness": "medium",
+      "split": "heldout",
+      "db_id": "flight_2",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0264",
+    "input": {
+      "question": "Count the number of employees for each city.",
+      "db_id": "employee_hire_evaluation"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To count the number of employees for each city, I will group the records in the `employee` table by the `City` column and use the `COUNT` aggregate function on the `Employee_ID` column.\n\n```sql\nSELECT City, COUNT(Employee_ID) FROM employee GROUP BY City;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (5 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1312,
+    "estimated_cost_usd": 0.000419,
+    "meta": {
+      "hardness": "medium",
+      "split": "heldout",
+      "db_id": "employee_hire_evaluation",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0266",
+    "input": {
+      "question": "Find the cities that have more than one employee under age 30.",
+      "db_id": "employee_hire_evaluation"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "I will filter the `employee` table for individuals under the age of 30, group them by `City`, and then use the `HAVING` clause to return only those cities where the count of such employees exceeds one.\n\n```sql\nSELECT City \nFROM employee \nWHERE Age < 30 \nGROUP BY City \nHAVING COUNT(*) > 1;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1118,
+    "estimated_cost_usd": 0.000446,
+    "meta": {
+      "hardness": "medium",
+      "split": "heldout",
+      "db_id": "employee_hire_evaluation",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0271",
+    "input": {
+      "question": "find the minimum and maximum number of products of all stores.",
+      "db_id": "employee_hire_evaluation"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "I will query the `shop` table to calculate the minimum and maximum values of the `Number_products` column.\n\n```sql\nSELECT MIN(Number_products), MAX(Number_products) FROM shop;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1361,
+    "estimated_cost_usd": 0.000391,
+    "meta": {
+      "hardness": "medium",
+      "split": "heldout",
+      "db_id": "employee_hire_evaluation",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0355",
+    "input": {
+      "question": "What are the template ids with template type description \"Presentation\".",
+      "db_id": "cre_Doc_Template_Mgt"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "I will join the `Templates` table with the `Ref_Template_Types` table on the `Template_Type_Code` column. Then, I will filter the results where the `Template_Type_Description` is \"Presentation\" and select the corresponding `Template_ID`.\n\n```sql\nSELECT\n  T.Template_ID\nFROM Templates AS T\nJOIN Ref_Template_Types AS R\n  ON T.Template_Type_Code = R.Template_Type_Code\nWHERE\n  R.Template_Type_Description = 'Presentation';\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (3 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1698,
+    "estimated_cost_usd": 0.000536,
+    "meta": {
+      "hardness": "medium",
+      "split": "heldout",
+      "db_id": "cre_Doc_Template_Mgt",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0359",
+    "input": {
+      "question": "How many paragraphs for the document with name 'Summer Show'?",
+      "db_id": "cre_Doc_Template_Mgt"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To find the number of paragraphs for the document named 'Summer Show', I joined the `Paragraphs` table with the `Documents` table on their shared `Document_ID` column and filtered by the document name. Finally, I used the `COUNT` function to return the total number of paragraphs.\n\n```sql\nSELECT count(*)\nFROM Paragraphs\nJOIN Documents ON Paragraphs.Document_ID = Documents.Document_ID\nWHERE Documents.Document_Name = 'Summer Show';\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1526,
+    "estimated_cost_usd": 0.000511,
+    "meta": {
+      "hardness": "medium",
+      "split": "heldout",
+      "db_id": "cre_Doc_Template_Mgt",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0367",
+    "input": {
+      "question": "Show all document ids and the number of paragraphs in each document. Order by document id.",
+      "db_id": "cre_Doc_Template_Mgt"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To get the number of paragraphs for each document, I will join the `Documents` table with the `Paragraphs` table, group by the `Document_ID`, and count the associated paragraph records. Finally, I will order the result by `Document_ID`.\n\n```sql\nSELECT\n  T1.Document_ID,\n  count(*)\nFROM Documents AS T1\nJOIN Paragraphs AS T2\n  ON T1.Document_ID = T2.Document_ID\nGROUP BY\n  T1.Document_ID\nORDER BY\n  T1.Document_ID;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (10 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 845,
+    "estimated_cost_usd": 0.000548,
+    "meta": {
+      "hardness": "medium",
+      "split": "heldout",
+      "db_id": "cre_Doc_Template_Mgt",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0625",
+    "input": {
+      "question": "List the Episode of all  TV series showed on TV Channel with series name \"Sky Radio\".",
+      "db_id": "tvshow"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To list the episodes, I will join the `TV_series` and `TV_Channel` tables on their shared channel ID column. I then filter the results by the `series_name` \"Sky Radio\" and select the `Episode` column.\n\n```sql\nSELECT\n  T1.Episode\nFROM TV_series AS T1\nJOIN TV_Channel AS T2\n  ON T1.Channel = T2.id\nWHERE\n  T2.series_name = 'Sky Radio';\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (2 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1347,
+    "estimated_cost_usd": 0.000537,
+    "meta": {
+      "hardness": "medium",
+      "split": "heldout",
+      "db_id": "tvshow",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0630",
+    "input": {
+      "question": "What is the produdction code and channel of the most recent cartoon ?",
+      "db_id": "tvshow"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To find the production code and channel of the most recent cartoon, I will select these columns from the `cartoon` table and order the records by `Original_air_date` in descending order, limiting the result to the top entry.\n\n```sql\nSELECT Production_code, Channel FROM cartoon ORDER BY Original_air_date DESC LIMIT 1;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1230,
+    "estimated_cost_usd": 0.000485,
+    "meta": {
+      "hardness": "medium",
+      "split": "heldout",
+      "db_id": "tvshow",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0639",
+    "input": {
+      "question": "find the pixel aspect ratio and nation of the tv channels that do not use English.",
+      "db_id": "tvshow"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "I will query the `TV_Channel` table to select the `Pixel_aspect_ratio_PAR` and `Country` columns for all records where the `Language` is not equal to 'English'.\n\n```sql\nSELECT\n  Pixel_aspect_ratio_PAR,\n  Country\nFROM TV_Channel\nWHERE\n  Language != 'English';\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (12 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1336,
+    "estimated_cost_usd": 0.000489,
+    "meta": {
+      "hardness": "medium",
+      "split": "heldout",
+      "db_id": "tvshow",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0652",
+    "input": {
+      "question": "What are the final tables made and best finishes for all poker players?",
+      "db_id": "poker_player"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To answer this question, we select the `Final_Table_Made` and `Best_Finish` columns from the `poker_player` table.\n\n```sql\nSELECT Final_Table_Made, Best_Finish FROM poker_player\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (5 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1158,
+    "estimated_cost_usd": 0.000347,
+    "meta": {
+      "hardness": "medium",
+      "split": "heldout",
+      "db_id": "poker_player",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0672",
+    "input": {
+      "question": "Return the names of poker players sorted by their earnings descending.",
+      "db_id": "poker_player"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "I will join the `people` and `poker_player` tables on the `People_ID` column to associate player names with their earnings. Then, I will select the names and order the results by the `Earnings` column in descending order.\n\n```sql\nSELECT\n  T1.Name\nFROM people AS T1\nJOIN poker_player AS T2\n  ON T1.People_ID = T2.People_ID\nORDER BY\n  T2.Earnings DESC;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (5 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1324,
+    "estimated_cost_usd": 0.000427,
+    "meta": {
+      "hardness": "medium",
+      "split": "heldout",
+      "db_id": "poker_player",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0673",
+    "input": {
+      "question": "What are different nationalities of people and the corresponding number of people from each nation?",
+      "db_id": "poker_player"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To find the number of people from each nationality, I will group the records in the `people` table by the `Nationality` column and count the number of `People_ID` entries in each group.\n\n```sql\nSELECT Nationality, COUNT(*) FROM people GROUP BY Nationality\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (2 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 731,
+    "estimated_cost_usd": 0.000356,
+    "meta": {
+      "hardness": "medium",
+      "split": "heldout",
+      "db_id": "poker_player",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0801",
+    "input": {
+      "question": "Return the names and surface areas of the 5 largest countries.",
+      "db_id": "world_1"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To get the 5 largest countries by surface area, I will select the \"Name\" and \"SurfaceArea\" columns from the \"country\" table, order them by \"SurfaceArea\" in descending order, and limit the results to 5.\n\n```sql\nSELECT Name, SurfaceArea FROM country ORDER BY SurfaceArea DESC LIMIT 5;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (5 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1390,
+    "estimated_cost_usd": 0.000485,
+    "meta": {
+      "hardness": "medium",
+      "split": "heldout",
+      "db_id": "world_1",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0802",
+    "input": {
+      "question": "What are names of countries with the top 3 largest population?",
+      "db_id": "world_1"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "I will query the `country` table for the name column, sorting the records by population in descending order and limiting the results to the top 3.\n\n```sql\nSELECT Name FROM country ORDER BY Population DESC LIMIT 3;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (3 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1432,
+    "estimated_cost_usd": 0.000451,
+    "meta": {
+      "hardness": "medium",
+      "split": "heldout",
+      "db_id": "world_1",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_1008",
+    "input": {
+      "question": "Show the name of singers whose birth year is either 1948 or 1949?",
+      "db_id": "singer"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "I will select the \"Name\" column from the \"singer\" table and use a `WHERE` clause with the `IN` operator to filter for rows where the \"Birth_Year\" is either 1948 or 1949.\n\n```sql\nSELECT Name FROM singer WHERE Birth_Year IN (1948, 1949)\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (2 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 984,
+    "estimated_cost_usd": 0.000376,
+    "meta": {
+      "hardness": "medium",
+      "split": "heldout",
+      "db_id": "singer",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_1021",
+    "input": {
+      "question": "what are the different names of the singers that have sales more than 300000?",
+      "db_id": "singer"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To find the names of singers with sales greater than 300,000, I will join the `singer` and `song` tables on their shared `Singer_ID` column. I will filter the results by the `Sales` column and use `DISTINCT` to ensure each singer's name is only listed once.\n\n```sql\nSELECT DISTINCT T1.Name \nFROM singer AS T1 \nJOIN song AS T2 ON T1.Singer_ID = T2.Singer_ID \nWHERE T2.Sales > 300000;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (4 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1591,
+    "estimated_cost_usd": 0.000446,
+    "meta": {
+      "hardness": "medium",
+      "split": "heldout",
+      "db_id": "singer",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_1024",
+    "input": {
+      "question": "Show the names of singers and the total sales of their songs.",
+      "db_id": "singer"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To get the total sales per singer, I will join the `singer` table with the `song` table on the `Singer_ID` column and group the results by the singer's name. The `SUM` aggregate function will be used to calculate the total sales for each singer.\n\n```sql\nSELECT T1.Name, SUM(T2.Sales) FROM singer AS T1 JOIN song AS T2 ON T1.Singer_ID = T2.Singer_ID GROUP BY T1.Name;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (6 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1454,
+    "estimated_cost_usd": 0.000418,
+    "meta": {
+      "hardness": "medium",
+      "split": "heldout",
+      "db_id": "singer",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_1031",
+    "input": {
+      "question": "What is the feature type name of feature AirCon?",
+      "db_id": "real_estate_properties"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To find the feature type name for the feature \"AirCon\", I will join the `Other_Available_Features` table with the `Ref_Feature_Types` table on their common column `feature_type_code` and filter by the feature name.\n\n```sql\nSELECT\n  T2.feature_type_name\nFROM Other_Available_Features AS T1\nJOIN Ref_Feature_Types AS T2\n  ON T1.feature_type_code = T2.feature_type_code\nWHERE\n  T1.feature_name = 'AirCon';\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 956,
+    "estimated_cost_usd": 0.000765,
+    "meta": {
+      "hardness": "medium",
+      "split": "heldout",
+      "db_id": "real_estate_properties",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_1032",
+    "input": {
+      "question": "Show the property type descriptions of properties belonging to that code.",
+      "db_id": "real_estate_properties"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To get the property type descriptions associated with properties, I will join the `Properties` table with the `Ref_Property_Types` table using the `property_type_code` column.\n\n```sql\nSELECT\n  T2.property_type_description\nFROM Properties AS T1\nJOIN Ref_Property_Types AS T2\n  ON T1.property_type_code = T2.property_type_code;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": false,
+        "reason": "result differs from gold \u2014 6+ rows vs gold 5"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1205,
+    "estimated_cost_usd": 0.000717,
+    "meta": {
+      "hardness": "medium",
+      "split": "heldout",
+      "db_id": "real_estate_properties",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0013",
+    "input": {
+      "question": "What are all the song names by singers who are older than average?",
+      "db_id": "concert_singer"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To find the song names by singers older than the average age, I filter the `singer` table by selecting records where the `Age` is greater than a subquery calculating the average age of all singers.\n\n```sql\nSELECT Song_Name FROM singer WHERE Age > (SELECT AVG(Age) FROM singer);\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (3 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1223,
+    "estimated_cost_usd": 0.00044,
+    "meta": {
+      "hardness": "hard",
+      "split": "heldout",
+      "db_id": "concert_singer",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0027",
+    "input": {
+      "question": "What is the year that had the most concerts?",
+      "db_id": "concert_singer"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To find the year with the most concerts, I will count the number of concerts for each year in the `concert` table, order them in descending order by that count, and select the top year.\n\n```sql\nSELECT Year FROM concert GROUP BY Year ORDER BY COUNT(*) DESC LIMIT 1;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1125,
+    "estimated_cost_usd": 0.000434,
+    "meta": {
+      "hardness": "hard",
+      "split": "heldout",
+      "db_id": "concert_singer",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0029",
+    "input": {
+      "question": "What are the names of the stadiums without any concerts?",
+      "db_id": "concert_singer"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To find the stadiums without any concerts, we select the names from the `stadium` table where the `Stadium_ID` is not present in the list of `Stadium_ID` values found in the `concert` table.\n\n```sql\nSELECT Name FROM stadium WHERE Stadium_ID NOT IN (SELECT Stadium_ID FROM concert)\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (4 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1137,
+    "estimated_cost_usd": 0.000447,
+    "meta": {
+      "hardness": "hard",
+      "split": "heldout",
+      "db_id": "concert_singer",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0032",
+    "input": {
+      "question": "What are the names of all stadiums that did not have a concert in 2014?",
+      "db_id": "concert_singer"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To find the stadiums that did not host a concert in 2014, I select the names of stadiums whose IDs are not present in the list of stadiums associated with concerts held in that year.\n\n```sql\nSELECT Name \nFROM stadium \nWHERE Stadium_ID NOT IN (\n    SELECT Stadium_ID \n    FROM concert \n    WHERE Year = '2014'\n);\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (6 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1104,
+    "estimated_cost_usd": 0.000473,
+    "meta": {
+      "hardness": "hard",
+      "split": "heldout",
+      "db_id": "concert_singer",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0257",
+    "input": {
+      "question": "Find the name of airports which do not have any flight in and out.",
+      "db_id": "flight_2"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To find the airports without any flights in or out, I will select the names of airports whose `AirportCode` does not appear in either the `SourceAirport` or `DestAirport` columns of the `FLIGHTS` table.\n\n```sql\nSELECT AirportName FROM AIRPORTS WHERE AirportCode NOT IN (SELECT SourceAirport FROM FLIGHTS) AND AirportCode NOT IN (SELECT DestAirport FROM FLIGHTS)\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (58 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1136,
+    "estimated_cost_usd": 0.0004,
+    "meta": {
+      "hardness": "hard",
+      "split": "heldout",
+      "db_id": "flight_2",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0258",
+    "input": {
+      "question": "Which airports do not have departing or arriving flights?",
+      "db_id": "flight_2"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To find the airports without any flight activity, I identify all `AirportCode` values from the `AIRPORTS` table that do not appear in either the `SourceAirport` or `DestAirport` columns of the `FLIGHTS` table. I use the `EXCEPT` operator to exclude any code associated with a flight.\n\n```sql\nSELECT AirportCode FROM AIRPORTS\nEXCEPT\nSELECT SourceAirport FROM FLIGHTS\nEXCEPT\nSELECT DestAirport FROM FLIGHTS;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": false,
+        "reason": "result differs from gold \u2014 58 rows vs gold 58"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 783,
+    "estimated_cost_usd": 0.00042,
+    "meta": {
+      "hardness": "hard",
+      "split": "heldout",
+      "db_id": "flight_2",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0275",
+    "input": {
+      "question": "Find the names of stores whose number products is more than the average number of products.",
+      "db_id": "employee_hire_evaluation"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To find the stores with a number of products greater than the average, I calculate the average value of `Number_products` from the `shop` table and use it in a `WHERE` clause to filter the store names.\n\n```sql\nSELECT Name FROM shop WHERE Number_products > (SELECT AVG(Number_products) FROM shop);\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (3 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 886,
+    "estimated_cost_usd": 0.000432,
+    "meta": {
+      "hardness": "hard",
+      "split": "heldout",
+      "db_id": "employee_hire_evaluation",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0281",
+    "input": {
+      "question": "Find the names of employees who never won any award in the evaluation.",
+      "db_id": "employee_hire_evaluation"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "I will select the names of employees from the `employee` table who do not have an `Employee_ID` present in the `evaluation` table.\n\n```sql\nSELECT Name FROM employee WHERE Employee_ID NOT IN (SELECT Employee_ID FROM evaluation)\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (5 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 975,
+    "estimated_cost_usd": 0.000405,
+    "meta": {
+      "hardness": "hard",
+      "split": "heldout",
+      "db_id": "employee_hire_evaluation",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0285",
+    "input": {
+      "question": "Find the name of the shops that do not hire any employee.",
+      "db_id": "employee_hire_evaluation"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "I will identify the shop names that do not appear in the `hiring` table using a `NOT IN` subquery. This approach ensures that we select only those shops with no recorded employees.\n\n```sql\nSELECT Name FROM shop WHERE Shop_ID NOT IN (SELECT Shop_ID FROM hiring)\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (3 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 752,
+    "estimated_cost_usd": 0.000419,
+    "meta": {
+      "hardness": "hard",
+      "split": "heldout",
+      "db_id": "employee_hire_evaluation",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0346",
+    "input": {
+      "question": "What are the codes of template types that are not used for any document?",
+      "db_id": "cre_Doc_Template_Mgt"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To find the template type codes that are not used by any document, I will identify the codes associated with templates that have been referenced in the `Documents` table and then select the codes from `Ref_Template_Types` that are not in that list.\n\n```sql\nSELECT Template_Type_Code \nFROM Ref_Template_Types \nWHERE Template_Type_Code NOT IN (\n    SELECT T.Template_Type_Code \n    FROM Templates AS T \n    JOIN Documents AS D ON T.Template_ID = D.Template_ID\n)\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1124,
+    "estimated_cost_usd": 0.00054,
+    "meta": {
+      "hardness": "hard",
+      "split": "heldout",
+      "db_id": "cre_Doc_Template_Mgt",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0375",
+    "input": {
+      "question": "What is the document id with least number of paragraphs?",
+      "db_id": "cre_Doc_Template_Mgt"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "I will count the number of paragraphs per document by grouping the `Paragraphs` table by `Document_ID`. Then, I will order these counts in ascending order and select the `Document_ID` corresponding to the smallest count.\n\n```sql\nSELECT Document_ID\nFROM Paragraphs\nGROUP BY Document_ID\nORDER BY count(*) ASC\nLIMIT 1;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1093,
+    "estimated_cost_usd": 0.000474,
+    "meta": {
+      "hardness": "hard",
+      "split": "heldout",
+      "db_id": "cre_Doc_Template_Mgt",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0380",
+    "input": {
+      "question": "What are the ids of documents that contain the paragraph text 'Brazil' and 'Ireland'?",
+      "db_id": "cre_Doc_Template_Mgt"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To find documents containing both 'Brazil' and 'Ireland', I will select the `Document_ID` from the `Paragraphs` table where the text is 'Brazil', and intersect this set with the `Document_ID` of paragraphs where the text is 'Ireland'.\n\n```sql\nSELECT Document_ID FROM Paragraphs WHERE Paragraph_Text = 'Brazil'\nINTERSECT\nSELECT Document_ID FROM Paragraphs WHERE Paragraph_Text = 'Ireland'\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1034,
+    "estimated_cost_usd": 0.000503,
+    "meta": {
+      "hardness": "hard",
+      "split": "heldout",
+      "db_id": "cre_Doc_Template_Mgt",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0605",
+    "input": {
+      "question": "List the language used least number of TV Channel. List language and number of TV Channel.",
+      "db_id": "tvshow"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To find the language used by the fewest TV channels, I grouped the `TV_Channel` table by the `Language` column, counted the occurrences, and selected the entry with the minimum count using an `ORDER BY` and `LIMIT` clause.\n\n```sql\nSELECT Language, count(*) FROM TV_Channel GROUP BY Language ORDER BY count(*) ASC LIMIT 1;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1132,
+    "estimated_cost_usd": 0.000492,
+    "meta": {
+      "hardness": "hard",
+      "split": "heldout",
+      "db_id": "tvshow",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0644",
+    "input": {
+      "question": "What are the ids of the TV channels that do not have any cartoons directed by Ben Jones?",
+      "db_id": "tvshow"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To find the TV channels that do not have cartoons directed by Ben Jones, I filter the `TV_Channel` table by excluding those IDs that appear in the `cartoon` table with the director 'Ben Jones'.\n\n```sql\nSELECT id FROM TV_Channel WHERE id NOT IN (SELECT Channel FROM cartoon WHERE Directed_by = 'Ben Jones')\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (11 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1176,
+    "estimated_cost_usd": 0.000485,
+    "meta": {
+      "hardness": "hard",
+      "split": "heldout",
+      "db_id": "tvshow",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0646",
+    "input": {
+      "question": "What are the package options of all tv channels that are not playing any cartoons directed by Ben Jones?",
+      "db_id": "tvshow"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To find the package options for these TV channels, we first identify the channel IDs that feature cartoons directed by \"Ben Jones\". We then select the `Package_Option` from the `TV_Channel` table for all channels that are not in that identified list.\n\n```sql\nSELECT Package_Option \nFROM TV_Channel \nWHERE id NOT IN (\n    SELECT Channel \n    FROM cartoon \n    WHERE Directed_by = 'Ben Jones'\n);\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (11 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1106,
+    "estimated_cost_usd": 0.000524,
+    "meta": {
+      "hardness": "hard",
+      "split": "heldout",
+      "db_id": "tvshow",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0668",
+    "input": {
+      "question": "Return the money rank of the poker player with the greatest height.",
+      "db_id": "poker_player"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "I will join the `people` and `poker_player` tables on the `People_ID` column, order the results by height in descending order, and select the money rank of the first record.\n\n```sql\nSELECT T1.Money_Rank FROM poker_player AS T1 JOIN people AS T2 ON T1.People_ID = T2.People_ID ORDER BY T2.Height DESC LIMIT 1\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 763,
+    "estimated_cost_usd": 0.000406,
+    "meta": {
+      "hardness": "hard",
+      "split": "heldout",
+      "db_id": "poker_player",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0676",
+    "input": {
+      "question": "Give the nationality that is most common across all people.",
+      "db_id": "poker_player"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To find the most common nationality, I will group the `people` table by the `Nationality` column, count the occurrences of each, and return the one with the highest count.\n\n```sql\nSELECT Nationality FROM people GROUP BY Nationality ORDER BY COUNT(*) DESC LIMIT 1;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 924,
+    "estimated_cost_usd": 0.000356,
+    "meta": {
+      "hardness": "hard",
+      "split": "heldout",
+      "db_id": "poker_player",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0684",
+    "input": {
+      "question": "What are the names of people who do not play poker?",
+      "db_id": "poker_player"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To find the names of people who do not play poker, I will select the names from the `people` table where their `People_ID` is not present in the `poker_player` table.\n\n```sql\nSELECT Name FROM people WHERE People_ID NOT IN (SELECT People_ID FROM poker_player)\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (2 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 934,
+    "estimated_cost_usd": 0.000371,
+    "meta": {
+      "hardness": "hard",
+      "split": "heldout",
+      "db_id": "poker_player",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0759",
+    "input": {
+      "question": "What languages are only used by a single country with a republic government?",
+      "db_id": "world_1"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "I will identify languages used in countries with a 'Republic' government form and count the number of such countries for each language. I will then filter for those languages that are associated with exactly one country.\n\n```sql\nSELECT\n  T1.Language\nFROM countrylanguage AS T1\nJOIN country AS T2\n  ON T1.CountryCode = T2.Code\nWHERE\n  T2.GovernmentForm = 'Republic'\nGROUP BY\n  T1.Language\nHAVING\n  count(*) = 1;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (258 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1116,
+    "estimated_cost_usd": 0.000546,
+    "meta": {
+      "hardness": "hard",
+      "split": "heldout",
+      "db_id": "world_1",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0783",
+    "input": {
+      "question": "Return the codes of countries that do not speak English and do not have Republics for governments.",
+      "db_id": "world_1"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To retrieve the country codes, I will filter the `country` table by excluding entries where the `GovernmentForm` is 'Republic' and exclude countries where 'English' is spoken by using a subquery on the `countrylanguage` table.\n\n```sql\nSELECT Code\nFROM country\nWHERE GovernmentForm != 'Republic'\n  AND Code NOT IN (\n    SELECT CountryCode\n    FROM countrylanguage\n    WHERE Language = 'English'\n  );\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (69 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 912,
+    "estimated_cost_usd": 0.000523,
+    "meta": {
+      "hardness": "hard",
+      "split": "heldout",
+      "db_id": "world_1",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0815",
+    "input": {
+      "question": "Give the language that is spoken in the most countries.",
+      "db_id": "world_1"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To find the language spoken in the most countries, I will group the `countrylanguage` table by the `Language` column, count the occurrences of each language, and then order the results in descending order to select the top entry.\n\n```sql\nSELECT Language \nFROM countrylanguage \nGROUP BY Language \nORDER BY COUNT(*) DESC \nLIMIT 1;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 937,
+    "estimated_cost_usd": 0.000494,
+    "meta": {
+      "hardness": "hard",
+      "split": "heldout",
+      "db_id": "world_1",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_1014",
+    "input": {
+      "question": "Please show the most common citizenship of singers.",
+      "db_id": "singer"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To find the most common citizenship, I will group the singers by their citizenship, count the occurrences of each, and order the results in descending order to retrieve the one with the highest count. I will then limit the result to the top entry.\n\n```sql\nSELECT Citizenship FROM singer GROUP BY Citizenship ORDER BY COUNT(*) DESC LIMIT 1;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 900,
+    "estimated_cost_usd": 0.00036,
+    "meta": {
+      "hardness": "hard",
+      "split": "heldout",
+      "db_id": "singer",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_1015",
+    "input": {
+      "question": "What is the most common singer citizenship ?",
+      "db_id": "singer"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To find the most common citizenship, I will group the records in the `singer` table by `Citizenship`, count the occurrences for each, order them in descending order, and select the top result.\n\n```sql\nSELECT Citizenship FROM singer GROUP BY Citizenship ORDER BY COUNT(*) DESC LIMIT 1;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 926,
+    "estimated_cost_usd": 0.000348,
+    "meta": {
+      "hardness": "hard",
+      "split": "heldout",
+      "db_id": "singer",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_1028",
+    "input": {
+      "question": "Show the citizenship shared by singers with birth year before 1945 and after 1955.",
+      "db_id": "singer"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To find the shared citizenship, I will select the `Citizenship` column from the `singer` table where the birth year is less than 1945, and intersect this set with the `Citizenship` values where the birth year is greater than 1955.\n\n```sql\nSELECT Citizenship FROM singer WHERE Birth_Year < 1945\nINTERSECT\nSELECT Citizenship FROM singer WHERE Birth_Year > 1955\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 742,
+    "estimated_cost_usd": 0.000403,
+    "meta": {
+      "hardness": "hard",
+      "split": "heldout",
+      "db_id": "singer",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_1033",
+    "input": {
+      "question": "What are the names of properties that are either houses or apartments with more than 1 room?",
+      "db_id": "real_estate_properties"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "I will filter the `Properties` table for records where the `property_type_code` is either 'House' or 'Apartment' and the `room_count` is greater than 1.\n\n```sql\nSELECT\n  property_name\nFROM Properties\nWHERE\n  (property_type_code = 'House' OR property_type_code = 'Apartment')\n  AND room_count > 1;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": false,
+        "reason": "result differs from gold \u2014 7 rows vs gold 8"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 857,
+    "estimated_cost_usd": 0.000717,
+    "meta": {
+      "hardness": "hard",
+      "split": "heldout",
+      "db_id": "real_estate_properties",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0024",
+    "input": {
+      "question": "Show the stadium name and capacity with most number of concerts in year 2014 or after.",
+      "db_id": "concert_singer"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "I will join the `stadium` and `concert` tables, filter the concerts to those occurring in 2014 or later, and group by the stadium to count the number of concerts. Finally, I will order the results by the count in descending order and select the top record.\n\n```sql\nSELECT T1.Name, T1.Capacity \nFROM stadium AS T1 \nJOIN concert AS T2 ON T1.Stadium_ID = T2.Stadium_ID \nWHERE T2.Year >= 2014 \nGROUP BY T1.Stadium_ID \nORDER BY COUNT(*) DESC \nLIMIT 1;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1015,
+    "estimated_cost_usd": 0.000553,
+    "meta": {
+      "hardness": "extra",
+      "split": "heldout",
+      "db_id": "concert_singer",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0025",
+    "input": {
+      "question": "What is the name and capacity of the stadium with the most concerts after 2013 ?",
+      "db_id": "concert_singer"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To find the stadium with the most concerts after 2013, I joined the `stadium` and `concert` tables, filtered for years greater than 2013, grouped by the stadium, and ordered the results by the count of concerts in descending order.\n\n```sql\nSELECT T1.Name, T1.Capacity \nFROM stadium AS T1 \nJOIN concert AS T2 ON T1.Stadium_ID = T2.Stadium_ID \nWHERE T2.Year > 2013 \nGROUP BY T1.Stadium_ID \nORDER BY COUNT(*) DESC \nLIMIT 1;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1047,
+    "estimated_cost_usd": 0.000548,
+    "meta": {
+      "hardness": "extra",
+      "split": "heldout",
+      "db_id": "concert_singer",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0041",
+    "input": {
+      "question": "Find the name and location of the stadiums which some concerts happened in the years of both 2014 and 2015.",
+      "db_id": "concert_singer"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "I will select the name and location of stadiums that have a concert in 2014 and intersect those results with stadiums that have a concert in 2015. This ensures the condition of having concerts in both years is satisfied.\n\n```sql\nSELECT T1.Name, T1.Location FROM stadium AS T1 JOIN concert AS T2 ON T1.Stadium_ID = T2.Stadium_ID WHERE T2.Year = 2014\nINTERSECT\nSELECT T1.Name, T1.Location FROM stadium AS T1 JOIN concert AS T2 ON T1.Stadium_ID = T2.Stadium_ID WHERE T2.Year = 2015\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1062,
+    "estimated_cost_usd": 0.00057,
+    "meta": {
+      "hardness": "extra",
+      "split": "heldout",
+      "db_id": "concert_singer",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0042",
+    "input": {
+      "question": "What are the names and locations of the stadiums that had concerts that occurred in both 2014 and 2015?",
+      "db_id": "concert_singer"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "I will join the `stadium` and `concert` tables to find stadiums that hosted concerts in both 2014 and 2015 using the `INTERSECT` operator to isolate those that satisfy both year conditions.\n\n```sql\nSELECT Name, Location FROM stadium WHERE Stadium_ID IN (\n  SELECT Stadium_ID FROM concert WHERE Year = '2014'\n  INTERSECT\n  SELECT Stadium_ID FROM concert WHERE Year = '2015'\n)\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1013,
+    "estimated_cost_usd": 0.000506,
+    "meta": {
+      "hardness": "extra",
+      "split": "heldout",
+      "db_id": "concert_singer",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0221",
+    "input": {
+      "question": "Which city has most number of arriving flights?",
+      "db_id": "flight_2"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To find the city with the most arriving flights, I join the `FLIGHTS` table with the `AIRPORTS` table on the `DestAirport` and `AirportCode` columns. I then group the results by city, count the occurrences, and order them in descending order to select the top city.\n\n```sql\nSELECT T1.City FROM AIRPORTS AS T1 JOIN FLIGHTS AS T2 ON T1.AirportCode = T2.DestAirport GROUP BY T1.City ORDER BY COUNT(*) DESC LIMIT 1\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1002,
+    "estimated_cost_usd": 0.000436,
+    "meta": {
+      "hardness": "extra",
+      "split": "heldout",
+      "db_id": "flight_2",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0225",
+    "input": {
+      "question": "What is the code of airport that has the highest number of flights?",
+      "db_id": "flight_2"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To find the airport with the highest number of flights, we count the occurrences of each airport code in the `FLIGHTS` table across both the `SourceAirport` and `DestAirport` columns. We combine these using `UNION ALL` to capture all flight involvements, group by the airport code, and select the one with the highest count.\n\n```sql\nSELECT AirportCode\nFROM (\n  SELECT SourceAirport AS AirportCode FROM FLIGHTS\n  UNION ALL\n  SELECT DestAirport AS AirportCode FROM FLIGHTS\n)\nGROUP BY AirportCode\nORDER BY COUNT(*) DESC\nLIMIT 1;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 943,
+    "estimated_cost_usd": 0.000461,
+    "meta": {
+      "hardness": "extra",
+      "split": "heldout",
+      "db_id": "flight_2",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0229",
+    "input": {
+      "question": "Which airline has most number of flights?",
+      "db_id": "flight_2"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "I will join the `AIRLINES` and `FLIGHTS` tables, group by the airline name, count the number of flights for each, and order the results in descending order to select the top airline.\n\n```sql\nSELECT T1.Airline FROM AIRLINES AS T1 JOIN FLIGHTS AS T2 ON T1.uid = T2.Airline GROUP BY T1.uid ORDER BY COUNT(*) DESC LIMIT 1;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 974,
+    "estimated_cost_usd": 0.000404,
+    "meta": {
+      "hardness": "extra",
+      "split": "heldout",
+      "db_id": "flight_2",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0232",
+    "input": {
+      "question": "What is the abbreviation of the airilne has the fewest flights and what country is it in?",
+      "db_id": "flight_2"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "I will count the number of flights for each airline by joining the `AIRLINES` and `FLIGHTS` tables, group by the airline, and select the abbreviation and country of the airline with the minimum count.\n\n```sql\nSELECT\n  T1.Abbreviation,\n  T1.Country\nFROM AIRLINES AS T1\nJOIN FLIGHTS AS T2\n  ON T1.uid = T2.Airline\nGROUP BY\n  T1.uid\nORDER BY\n  count(*) ASC\nLIMIT 1;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 845,
+    "estimated_cost_usd": 0.00044,
+    "meta": {
+      "hardness": "extra",
+      "split": "heldout",
+      "db_id": "flight_2",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0239",
+    "input": {
+      "question": "Find all airlines that have flights from airport 'CVO' but not from 'APG'.",
+      "db_id": "flight_2"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To find the airlines that have flights from 'CVO' but not from 'APG', I will select the airline names by filtering the `AIRLINES` table based on a subquery of airlines with source airport 'CVO' and excluding those present in a subquery of airlines with source airport 'APG'.\n\n```sql\nSELECT Airline FROM AIRLINES WHERE uid IN (SELECT Airline FROM FLIGHTS WHERE SourceAirport = 'CVO') AND uid NOT IN (SELECT Airline FROM FLIGHTS WHERE SourceAirport = 'APG')\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 880,
+    "estimated_cost_usd": 0.000437,
+    "meta": {
+      "hardness": "extra",
+      "split": "heldout",
+      "db_id": "flight_2",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0277",
+    "input": {
+      "question": "find the name of employee who was awarded the most times in the evaluation.",
+      "db_id": "employee_hire_evaluation"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To find the employee awarded the most times, I will join the `employee` and `evaluation` tables, group by the employee's name, count the number of awards, and order by that count in descending order to select the top result.\n\n```sql\nSELECT T1.Name FROM employee AS T1 JOIN evaluation AS T2 ON T1.Employee_ID = T2.Employee_ID GROUP BY T1.Employee_ID ORDER BY COUNT(*) DESC LIMIT 1;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 930,
+    "estimated_cost_usd": 0.000476,
+    "meta": {
+      "hardness": "extra",
+      "split": "heldout",
+      "db_id": "employee_hire_evaluation",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0278",
+    "input": {
+      "question": "Which employee received the most awards in evaluations? Give me the employee name.",
+      "db_id": "employee_hire_evaluation"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To find the employee with the most awards, I will join the `employee` and `evaluation` tables, group the results by the employee's name, count the number of awards per employee, and then return the name associated with the highest count.\n\n```sql\nSELECT T1.Name\nFROM employee AS T1\nJOIN evaluation AS T2 ON T1.Employee_ID = T2.Employee_ID\nGROUP BY T1.Employee_ID\nORDER BY COUNT(*) DESC\nLIMIT 1;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 994,
+    "estimated_cost_usd": 0.000485,
+    "meta": {
+      "hardness": "extra",
+      "split": "heldout",
+      "db_id": "employee_hire_evaluation",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0283",
+    "input": {
+      "question": "What is the name of the shop that is hiring the largest number of employees?",
+      "db_id": "employee_hire_evaluation"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To identify the shop with the most employees, I will join the `shop` and `hiring` tables, group the results by the shop name, count the associated employee IDs, and return the name of the shop with the maximum count.\n\n```sql\nSELECT T1.Name FROM shop AS T1 JOIN hiring AS T2 ON T1.Shop_ID = T2.Shop_ID GROUP BY T1.Shop_ID ORDER BY COUNT(*) DESC LIMIT 1;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 897,
+    "estimated_cost_usd": 0.000475,
+    "meta": {
+      "hardness": "extra",
+      "split": "heldout",
+      "db_id": "employee_hire_evaluation",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0284",
+    "input": {
+      "question": "Which shop has the most employees? Give me the shop name.",
+      "db_id": "employee_hire_evaluation"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "I will join the `shop` and `hiring` tables, group the results by shop name, and order them by the count of employee IDs in descending order to select the shop with the highest number of employees.\n\n```sql\nSELECT T1.Name FROM shop AS T1 JOIN hiring AS T2 ON T1.Shop_ID = T2.Shop_ID GROUP BY T1.Shop_ID ORDER BY count(*) DESC LIMIT 1;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 898,
+    "estimated_cost_usd": 0.000467,
+    "meta": {
+      "hardness": "extra",
+      "split": "heldout",
+      "db_id": "employee_hire_evaluation",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0311",
+    "input": {
+      "question": "What is the id and type code for the template used by the most documents?",
+      "db_id": "cre_Doc_Template_Mgt"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To identify the most used template, I count the occurrences of `Template_ID` in the `Documents` table, group by the ID, and sort in descending order. I then join this result with the `Templates` table to retrieve the corresponding `Template_Type_Code`.\n\n```sql\nSELECT T.Template_ID, T.Template_Type_Code\nFROM Templates AS T\nJOIN Documents AS D ON T.Template_ID = D.Template_ID\nGROUP BY T.Template_ID\nORDER BY COUNT(D.Document_ID) DESC\nLIMIT 1;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 917,
+    "estimated_cost_usd": 0.000544,
+    "meta": {
+      "hardness": "extra",
+      "split": "heldout",
+      "db_id": "cre_Doc_Template_Mgt",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0343",
+    "input": {
+      "question": "Which template type code is used by most number of documents?",
+      "db_id": "cre_Doc_Template_Mgt"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To find the template type code used by the most documents, I join the `Documents` table with the `Templates` table on `Template_ID`. I then group the results by `Template_Type_Code`, count the number of documents associated with each, and select the code with the highest count.\n\n```sql\nSELECT T.Template_Type_Code\nFROM Documents AS D\nJOIN Templates AS T ON D.Template_ID = T.Template_ID\nGROUP BY T.Template_Type_Code\nORDER BY COUNT(*) DESC\nLIMIT 1;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 853,
+    "estimated_cost_usd": 0.000536,
+    "meta": {
+      "hardness": "extra",
+      "split": "heldout",
+      "db_id": "cre_Doc_Template_Mgt",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0344",
+    "input": {
+      "question": "Return the code of the template type that is most commonly used in documents.",
+      "db_id": "cre_Doc_Template_Mgt"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To find the most commonly used template type, I join the `Documents` and `Templates` tables, group by the `Template_Type_Code`, and select the one with the highest count.\n\n```sql\nSELECT\n  T.Template_Type_Code\nFROM Documents AS D\nJOIN Templates AS T\n  ON D.Template_ID = T.Template_ID\nGROUP BY\n  T.Template_Type_Code\nORDER BY\n  count(*) DESC\nLIMIT 1;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 937,
+    "estimated_cost_usd": 0.000516,
+    "meta": {
+      "hardness": "extra",
+      "split": "heldout",
+      "db_id": "cre_Doc_Template_Mgt",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0373",
+    "input": {
+      "question": "What is the document id and name with greatest number of paragraphs?",
+      "db_id": "cre_Doc_Template_Mgt"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To find the document with the most paragraphs, we join the `Documents` and `Paragraphs` tables, group by the document information, and order by the count of paragraphs in descending order. We then limit the result to the top entry to retrieve the ID and name.\n\n```sql\nSELECT\n  T1.Document_ID,\n  T1.Document_Name\nFROM Documents AS T1\nJOIN Paragraphs AS T2\n  ON T1.Document_ID = T2.Document_ID\nGROUP BY\n  T1.Document_ID\nORDER BY\n  count(*) DESC\nLIMIT 1;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 855,
+    "estimated_cost_usd": 0.000556,
+    "meta": {
+      "hardness": "extra",
+      "split": "heldout",
+      "db_id": "cre_Doc_Template_Mgt",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0374",
+    "input": {
+      "question": "Return the id and name of the document with the most paragraphs.",
+      "db_id": "cre_Doc_Template_Mgt"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "I will join the `Documents` and `Paragraphs` tables, count the occurrences of each document ID, and then select the ID and name of the record with the maximum count.\n\n```sql\nSELECT\n  T1.Document_ID,\n  T1.Document_Name\nFROM Documents AS T1\nJOIN Paragraphs AS T2\n  ON T1.Document_ID = T2.Document_ID\nGROUP BY\n  T1.Document_ID\nORDER BY\n  count(*) DESC\nLIMIT 1;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 835,
+    "estimated_cost_usd": 0.000529,
+    "meta": {
+      "hardness": "extra",
+      "split": "heldout",
+      "db_id": "cre_Doc_Template_Mgt",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0637",
+    "input": {
+      "question": "Find the series name and country of the tv channel that is playing some cartoons directed by Ben Jones and Michael Chang?",
+      "db_id": "tvshow"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To find the requested TV channel information, I join the `TV_Channel` table with the `cartoon` table. I filter the results to ensure the channel broadcasts cartoons directed by both Ben Jones and Michael Chang using an intersection of subqueries.\n\n```sql\nSELECT T1.series_name, T1.Country \nFROM TV_Channel AS T1 \nJOIN cartoon AS T2 ON T1.id = T2.Channel \nWHERE T2.Directed_by = 'Ben Jones' \nINTERSECT \nSELECT T1.series_name, T1.Country \nFROM TV_Channel AS T1 \nJOIN cartoon AS T2 ON T1.id = T2.Channel \nWHERE T2.Directed_by = 'Michael Chang'\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1100,
+    "estimated_cost_usd": 0.000625,
+    "meta": {
+      "hardness": "extra",
+      "split": "heldout",
+      "db_id": "tvshow",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0638",
+    "input": {
+      "question": "What is the series name and country of all TV channels that are playing cartoons directed by Ben Jones and cartoons directed by Michael Chang?",
+      "db_id": "tvshow"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To find the TV channels showing cartoons by both directors, we select the series name and country from the `TV_Channel` table. We use two subqueries to ensure the channel ID appears in the list of channels associated with cartoons directed by \"Ben Jones\" and \"Michael Chang,\" and join them using an `INTERSECT` operator to satisfy both conditions.\n\n```sql\nSELECT series_name, Country \nFROM TV_Channel \nWHERE id IN (\n    SELECT Channel FROM cartoon WHERE Directed_by = 'Ben Jones'\n    INTERSECT\n    SELECT Channel FROM cartoon WHERE Directed_by = 'Michael Chang'\n);\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1104,
+    "estimated_cost_usd": 0.000578,
+    "meta": {
+      "hardness": "extra",
+      "split": "heldout",
+      "db_id": "tvshow",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0740",
+    "input": {
+      "question": "What is name of the country that speaks the largest number of languages?",
+      "db_id": "world_1"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "I will join the `country` and `countrylanguage` tables, group the records by the country name, and count the number of languages associated with each. Finally, I will sort these counts in descending order and select the name of the top entry.\n\n```sql\nSELECT T1.Name\nFROM country AS T1\nJOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode\nGROUP BY T1.Name\nORDER BY count(*) DESC\nLIMIT 1;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 945,
+    "estimated_cost_usd": 0.000534,
+    "meta": {
+      "hardness": "extra",
+      "split": "heldout",
+      "db_id": "world_1",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0741",
+    "input": {
+      "question": "Give the name of the nation that uses the greatest amount of languages.",
+      "db_id": "world_1"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To find the nation with the greatest number of languages, I will count the entries in the `countrylanguage` table grouped by `CountryCode`, join this with the `country` table to retrieve the name, and select the one with the highest count.\n\n```sql\nSELECT\n  T1.Name\nFROM country AS T1\nJOIN countrylanguage AS T2\n  ON T1.Code = T2.CountryCode\nGROUP BY\n  T1.Code\nORDER BY\n  count(*) DESC\nLIMIT 1;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": false,
+        "reason": "result differs from gold \u2014 1 rows vs gold 1 (row order checked: gold has ORDER BY)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 973,
+    "estimated_cost_usd": 0.000546,
+    "meta": {
+      "hardness": "extra",
+      "split": "heldout",
+      "db_id": "world_1",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0746",
+    "input": {
+      "question": "What are the names of nations speak both English and French?",
+      "db_id": "world_1"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To find the names of nations that speak both English and French, I filter the `country` table by joining it with two separate subqueries of the `countrylanguage` table, each identifying countries that speak one of the two languages. This ensures the country must be present in both language lists.\n\n```sql\nSELECT T1.Name \nFROM country AS T1\nJOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode\nJOIN countrylanguage AS T3 ON T1.Code = T3.CountryCode\nWHERE T2.Language = 'English' AND T3.Language = 'French';\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (6 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1085,
+    "estimated_cost_usd": 0.000575,
+    "meta": {
+      "hardness": "extra",
+      "split": "heldout",
+      "db_id": "world_1",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0747",
+    "input": {
+      "question": "Give the names of nations that speak both English and French.",
+      "db_id": "world_1"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To find nations that speak both languages, I query the `country` table and filter for records that exist in the `countrylanguage` table for both 'English' and 'French' using an `INTERSECT` operation.\n\n```sql\nSELECT Name FROM country WHERE Code IN (SELECT CountryCode FROM countrylanguage WHERE Language = 'English') INTERSECT SELECT Name FROM country WHERE Code IN (SELECT CountryCode FROM countrylanguage WHERE Language = 'French')\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (6 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 999,
+    "estimated_cost_usd": 0.00052,
+    "meta": {
+      "hardness": "extra",
+      "split": "heldout",
+      "db_id": "world_1",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0756",
+    "input": {
+      "question": "Which language is the most popular on the Asian continent?",
+      "db_id": "world_1"
+    },
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "output": "To find the most popular language in Asia, I joined the `countrylanguage` table with the `country` table filtered by the 'Asia' continent. I then grouped the results by language, summed the percentages, and ordered them in descending order to select the top language.\n\n```sql\nSELECT T1.Language \nFROM countrylanguage AS T1 \nJOIN country AS T2 ON T1.CountryCode = T2.Code \nWHERE T2.Continent = 'Asia' \nGROUP BY T1.Language \nORDER BY SUM(T1.Percentage) DESC \nLIMIT 1;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 830,
+    "estimated_cost_usd": 0.000571,
+    "meta": {
+      "hardness": "extra",
+      "split": "heldout",
+      "db_id": "world_1",
+      "sampleRows": 3
+    }
+  }
+]

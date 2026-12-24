@@ -1,7 +1,8 @@
 ---
 name: chess-opening-coach
 description: Evaluate a chess position and either find the best move (UCI) or estimate the engine evaluation, then explain the reasoning. Grounded in a bundled opening-concepts corpus. Evaluated against an objective exact-match golden set (ChessQA-derived).
-provider: zai-glm
+provider: gemini
+tools: none
 ---
 
 # Chess Opening Coach

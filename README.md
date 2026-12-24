@@ -20,35 +20,73 @@ This repo has two parts:
 - **`ferry`** (Kotlin), a small command-line app and HTTP server that sends the
   same prompt to different AI providers, so they can be compared fairly.
 
-## What it catches: a real run
+## Find the problem, fix it, measure again
 
-Three models were asked 40 chess questions with published answers: find the best
-move (20), and judge who is winning by picking one of five scores (20).
+The job: turn a plain-English question into a database query. Two models answered
+200 questions with known answers.
+
+**What was wrong.** Reading the failures on the 100 practice questions showed two
+fixable causes. The model couldn't see the data, so it searched for `'Math'` where
+the table says `'math'`. And it repeated a few habits: extra columns, double
+counting, and mistakes on "does not have" questions.
+
+**The fix.** Show the model three example rows from each table, and add five short
+rules to the [prompt](ferryman/skills/nl2sql/SKILL.md).
+
+**The result**, on 100 other questions about databases the fix was never tuned on.
+Each version ran three times, because a model's score changes from run to run:
+
+| Model | Before | After | Change | Could it be luck? |
+|---|---|---|---|---|
+| Gemini 3.1 Flash-Lite | 91.7% | 94.0% | +2.3 points | Yes (p = 0.29) |
+| Llama 3.3 70B | 80.7% | 83.7% | +3.0 points | Yes (p = 0.23) |
+
+Both models scored higher, but 100 questions are too few to prove a gain this
+small. On the practice questions Gemini went from 81% to 88%, which is unlikely to
+be luck (p = 0.01), and Llama didn't improve at all. Quoting only that 81% to 88%
+would have oversold the fix, which is why the second set of questions exists.
+
+Running it for real also found problems that no accuracy score shows:
+
+- **Paying for unused text.** Every question also sent descriptions of tools the
+  prompt never uses: 4,209 tokens on a test question, against 391 without them.
+  Turning them off halved the cost of a Gemini chess reply.
+- **A server that wore out.** `ferry serve` opened new connections for every request
+  and never closed them, so it began failing after a few hundred questions. Fixed.
+- **Picking the model mattered more than the prompt.** Gemini beat Llama by about
+  10 points before and after the fix.
+
+<sub>Run on 2026-12-23. Every reply is in [`eval_harness/runs/`](eval_harness/runs/nl2sql),
+and the [log](docs/plans/nl2sql-hillclimb.md#log) lists every version tried.</sub>
+
+## When the model is the wrong tool
+
+The same two models were asked 40 chess questions with published answers: find the
+best move (20), and judge who is winning by picking one of five scores (20). Each
+number is the average of three runs.
 
 | Model | Best move | Who is winning | Average time | Average cost |
 |---|---|---|---|---|
-| Gemini 3.1 Flash-Lite | 6 / 20 | 5 / 20 | 3.7 s | $0.0012 |
-| Llama 3.1 70B | 0 / 20 | 2 / 20 | 4.8 s | $0.0027 |
-| GLM-5 Turbo* | 0 / 20 | 3 / 20 | 23.7 s | $0.0117 |
+| Gemini 3.1 Flash-Lite | 4.7 / 20 | 5.7 / 20 | 1.6 s | $0.0006 |
+| Llama 3.3 70B | 0.3 / 20 | 4.0 / 20 | 9.8 s | $0.0002 |
 
-<sub>* Most GLM replies were cut off by a limit in this harness, so its row is not a
-fair score; see below. Run on 2026-07-17. Every reply is in
-[`scorecard-chess.json`](eval_harness/scorecard-chess.json).</sub>
+<sub>Run on 2026-12-23, with up to 15 questions in flight, so times are rough. Replies: [run 1](eval_harness/scorecard-chess.json),
+[runs 2 and 3](eval_harness/runs/chess).</sub>
 
 A quick demo would have hidden most of this:
 
-- **Fluent but wrong.** Llama explained its moves in confident, well-formed
-  prose and never found the right one. Picking one of the five scores at random
-  would get about 4 out of 20. The lesson for an app: let a chess engine choose
-  the move, and use the model only to explain it.
-- **Blank replies.** GLM returned nothing for 29 of the 40 questions, with no
-  error. The cause was on our side: its hidden "thinking" used up the reply length
-  limit before it wrote an answer. The limit is now four times higher, and a blank
-  reply counts as an error. The run above is from before that fix.
-- **An AI grader that can't be trusted alone.** A second model was asked to grade
-  the replies. It gave passing marks for reasoning to 24 of those 29 *blank*
-  answers. Blank replies no longer reach the grader, and wherever an answer can be
-  checked by plain code, it is.
+- **Fluent but wrong.** In each run, 13 to 15 of Llama's 20 "best moves" were not
+  even legal, and it explained them in confident prose. Picking one of the five
+  scores at random would get about 4 out of 20. The lesson for an app: let a chess
+  engine choose the move, and use the model only to explain it.
+- **Blank replies.** In an [earlier run](eval_harness/runs/chess/2026-07-17.md), a
+  third model returned nothing for 29 of 40 questions, with no error. The cause was
+  on our side: its hidden "thinking" used up the reply length limit. The limit is
+  now higher, a blank reply counts as an error, and the new run had none.
+- **An AI grader that can't be trusted alone.** A second model graded that earlier
+  run and gave passing marks for reasoning to 24 of the 29 *blank* answers. Blank
+  replies no longer reach the grader, and wherever plain code can check an answer,
+  it does.
 
 ## Try it without an API key
 
@@ -74,7 +112,7 @@ at least one provider.
 ./gradlew installDist
 python3 -m venv .venv && .venv/bin/pip install -e '.[dev,chess]'
 
-export GEMINI_API_KEY=...     # or DEEPINFRA_API_KEY, or ZAI_API_KEY
+export GEMINI_API_KEY=...     # or DEEPINFRA_API_KEY
 
 # Ask one question
 build/install/ferry/bin/ferry run --skill chess-opening-coach --provider gemini \
@@ -93,8 +131,8 @@ be added there without code changes.
 
 | Feature | How a reply is checked | Status |
 |---|---|---|
-| Chess coach | Same move or score as the published answer, plus checks for invented claims and hard-to-read prose | Run on three models |
-| Plain-English question to SQL | Both queries run on the same database, and the rows must match | Checker tested; **no model scored yet** |
+| Chess coach | Same move or score as the published answer, plus checks for invented claims and hard-to-read prose | Run on two models |
+| Plain-English question to SQL | Both queries run on the same database, and the rows must match | Run on two models, before and after a fix |
 | On-device chess coach (Android) | The app saves its replies to a file, and the same checks run on that file | Scripts ready; needs a file from the [chess app](https://github.com/ber4444/compose-multiplatform-chess) |
 
 For the on-device part, read my article [Why I Deleted Our On-Device LLM After
