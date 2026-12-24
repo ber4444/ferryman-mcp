@@ -36,6 +36,7 @@ class ConfigLoaderTest {
             baseUrl = "https://api.z.ai/api/coding/paas/v4"
             model = "glm-5.2"
             apiKeyEnv = "ZAI_API_KEY"
+            reasoningEffort = "none"
             """.trimIndent(),
         )
 
@@ -46,6 +47,8 @@ class ConfigLoaderTest {
         assertEquals(ProviderType.ANTHROPIC, config.providerById("anthropic")?.type)
         assertEquals(ProviderType.OPENAI_COMPATIBLE, config.providerById("zai-glm")?.type)
         assertEquals("glm-5.2", config.providerById("zai-glm")?.model)
+        assertEquals("none", config.providerById("zai-glm")?.reasoningEffort)
+        assertNull(config.providerById("anthropic")?.reasoningEffort)
     }
 
     @Test

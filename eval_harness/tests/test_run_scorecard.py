@@ -68,16 +68,16 @@ def test_parallel_jobs_keep_case_order_and_isolation(monkeypatch):
 # --- provider ordering ------------------------------------------------------
 
 
-def test_order_providers_puts_llama_first_gemini_last():
-    """--all-providers should run hf-llama, then gemini."""
-    providers = run_scorecard.enumerate_providers()  # config order: gemini, hf-llama
+def test_order_providers_puts_deepinfra_first_gemini_last():
+    """--all-providers should run deepinfra, then gemini."""
+    providers = run_scorecard.enumerate_providers()  # config order: gemini, deepinfra
     ordered = run_scorecard.order_providers(providers)
-    assert ordered == ["hf-llama", "gemini"]
+    assert ordered == ["deepinfra", "gemini"]
 
 
 def test_order_providers_appends_unknowns():
-    ordered = run_scorecard.order_providers(["gemini", "newco", "hf-llama"])
-    assert ordered[:2] == ["hf-llama", "gemini"]
+    ordered = run_scorecard.order_providers(["gemini", "newco", "deepinfra"])
+    assert ordered[:2] == ["deepinfra", "gemini"]
     assert ordered[2] == "newco"  # unknown provider kept, at the end
 
 
@@ -97,12 +97,12 @@ def test_run_all_calls_on_provider_done_after_each_provider(monkeypatch):
 
     run_scorecard.run_all(
         golden,
-        providers=["hf-llama", "zai-glm", "gemini"],
+        providers=["deepinfra", "zai-glm", "gemini"],
         mode="subprocess",
         on_provider_done=on_done,
     )
 
-    # After provider 1 (llama): 2 results. After provider 2 (zai): 4. After 3 (gemini): 6.
+    # After provider 1 (deepinfra): 2 results. After provider 2 (zai): 4. After 3 (gemini): 6.
     assert snapshots == [2, 4, 6]
 
 
@@ -236,7 +236,7 @@ def _result_with_output(case_id: str, output: str, *, rule_scores=None, judge_sc
     return CaseResult(
         id=case_id,
         input={"fen": "...", "question": "Find the best move for the side to move."},
-        provider="hf-llama",
+        provider="deepinfra",
         model="meta-llama/Meta-Llama-3.1-70B-Instruct-Turbo",
         output=output,
         rule_scores=rule_scores or [{"key": "exactMove", "passed": True, "reason": "ok"}],
@@ -324,7 +324,7 @@ def test_run_one_sends_built_input_but_records_golden_input(monkeypatch):
     def fake_invoke(skill_input, *, skill="", provider=None, mode="auto", **kw):
         sent.update(skill_input)
         return invoke_mod.InvocationResult(
-            output="```sql\nSELECT count(*) FROM pets WHERE weight > 10\n```", provider="hf-llama", model="m"
+            output="```sql\nSELECT count(*) FROM pets WHERE weight > 10\n```", provider="deepinfra", model="m"
         )
 
     monkeypatch.setattr(invoke_mod, "invoke", fake_invoke)
@@ -345,7 +345,7 @@ def test_run_one_sends_built_input_but_records_golden_input(monkeypatch):
 
 def test_judge_is_skipped_for_a_skill_without_rubric():
     spec = run_scorecard.get_skill_spec("nl2sql")
-    out = run_scorecard._judge_if_available(_stub_result("c", "hf-llama"), {"id": "c"}, spec=spec)
+    out = run_scorecard._judge_if_available(_stub_result("c", "deepinfra"), {"id": "c"}, spec=spec)
     assert out[0]["key"] == "_judge" and "no judge rubric" in out[0]["reason"]
 
 
@@ -381,7 +381,7 @@ def test_headline_section_counts_errored_rows_as_misses():
 
     def row(case_id, passed, hardness, error=None):
         return CaseResult(
-            id=case_id, input={}, provider="hf-llama", model="m", output="",
+            id=case_id, input={}, provider="deepinfra", model="m", output="",
             rule_scores=[] if error else [{"key": "executionAccuracy", "passed": passed, "reason": ""}],
             error=error, meta={"split": "hillclimb", "hardness": hardness},
         )
@@ -389,18 +389,18 @@ def test_headline_section_counts_errored_rows_as_misses():
     results = [row("a", True, "easy"), row("b", False, "easy"), row("c", True, "hard"), row("d", False, "hard", error="timeout")]
     md = run_scorecard._render_markdown(results, use_judge=False, spec=spec)
     assert "## Headline: executionAccuracy" in md
-    assert "| hf-llama | 2/4 | 50% |" in md and "| 1 |" in md  # one errored row, counted as a miss
-    assert "### executionAccuracy by hardness" in md and "| hf-llama | 1/2 (50%) | 1/2 (50%) |" in md
+    assert "| deepinfra | 2/4 | 50% |" in md and "| 1 |" in md  # one errored row, counted as a miss
+    assert "### executionAccuracy by hardness" in md and "| deepinfra | 1/2 (50%) | 1/2 (50%) |" in md
 
 
 def test_skills_without_headline_render_unchanged():
     spec = run_scorecard.get_skill_spec("chess-opening-coach")
-    md = run_scorecard._render_markdown([_stub_result("c", "hf-llama")], use_judge=False, spec=spec)
+    md = run_scorecard._render_markdown([_stub_result("c", "deepinfra")], use_judge=False, spec=spec)
     assert "Headline" not in md
 
 
 def test_load_results_accepts_scorecards_written_before_meta_existed(tmp_path):
-    row = asdict(_stub_result("c", "hf-llama"))
+    row = asdict(_stub_result("c", "deepinfra"))
     del row["meta"]
     path = tmp_path / "old.json"
     path.write_text(json.dumps([row]))

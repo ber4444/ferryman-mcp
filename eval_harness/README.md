@@ -40,7 +40,9 @@ from text length.
 
 A blank reply counts as an error and passes no check. The error shows how many
 tokens were used: a high number means the model ran out of room while still
-"thinking", so raise `maxTokens` in `OpenAiCompatibleProvider.kt`.
+"thinking". Set `reasoningEffort = "none"` for that provider in
+`ferryman/config.toml` if its API supports it, or raise `maxTokens` in
+`OpenAiCompatibleProvider.kt`.
 
 ## The test sets
 
@@ -92,6 +94,15 @@ times and use `compare_repeats.py`:
 python eval_harness/compare_repeats.py \
   --before eval_harness/runs/nl2sql/heldout-before-gemini-*.json \
   --after eval_harness/runs/nl2sql/heldout-after-gemini-*.json
+```
+
+It also prints average time and cost. To compare two models, name the check, and pick
+a provider when a file holds more than one:
+
+```bash
+python eval_harness/compare_repeats.py --key exactMove \
+  --before eval_harness/runs/chess/2026-12-23-run?.json --before-provider hf-llama \
+  --after eval_harness/runs/chess/deepseek-[123].json
 ```
 
 ### Replies saved by a mobile app
@@ -147,7 +158,7 @@ So, before trusting a score:
 
 | Term | Meaning |
 |---|---|
-| LLM | [Large language model](https://en.wikipedia.org/wiki/Large_language_model), such as Gemini or Llama |
+| LLM | [Large language model](https://en.wikipedia.org/wiki/Large_language_model), such as Gemini or DeepSeek |
 | Provider | A company or server that runs a model behind an API |
 | Prompt, skill | The instructions sent to the model. A skill is a prompt saved as a `SKILL.md` file |
 | Token | A piece of a word. Models are priced per token |

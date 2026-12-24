@@ -14,22 +14,23 @@ type = "openai-compatible"
 # Google Gemini OpenAI-compatible endpoint. Base URL verified at
 # https://ai.google.dev/gemini-api/docs/openai (checked 2026-07-15).
 baseUrl = "https://generativelanguage.googleapis.com/v1beta/openai"
-# gemini-3.1-flash-lite — the current-generation flash-lite tier. Stable (only
-# the Preview variant was shut down 2026-05-25), supports function calling, and
-# has a 10M TPM rate limit — the headroom that should prevent the 429s/503s hit
-# by earlier models (gemini-3.5-flash-lite doesn't exist; 2.5-flash-lite is
-# deprecated for new users per the API's own message, 2026-07-16).
-# Verify at https://ai.google.dev/gemini-api/docs/models
-model = "gemini-3.1-flash-lite"
+# Stable since 2026-07-21, no shutdown date announced. Google names it as the
+# replacement for gemini-3.1-flash-lite, which it supports until at least
+# 2027-05-07 (checked 2026-12-23).
+# Verify at https://ai.google.dev/gemini-api/docs/deprecations
+model = "gemini-3.5-flash-lite"
 apiKeyEnv = "GEMINI_API_KEY"
 
-[providers.hf-llama]
+# Named after the host, not the model, so a model change doesn't rename it.
+[providers.deepinfra]
 type = "openai-compatible"
 # DeepInfra direct — OpenAI-compatible.
 # Verified at https://deepinfra.com/docs (2026-07-15).
 baseUrl = "https://api.deepinfra.com/v1/openai"
-# Llama 3.3 70B. DeepInfra retired Llama 3.1 70B on 2026-11-03 and names this
-# as its replacement (checked 2026-12-23). 8B is too small: it emitted fake
-# tool-call syntax as text.
-model = "meta-llama/Llama-3.3-70B-Instruct-Turbo"
+# Replaced Llama 3.3 70B on 2026-12-23. The -1214 build is cheaper than the
+# undated DeepSeek-V4.1-Flash.
+model = "deepseek-ai/DeepSeek-V4.1-Flash-1214"
+# It reasons before answering unless told not to, and on chess questions that
+# can use up the whole reply limit and return a blank reply.
+reasoningEffort = "none"
 apiKeyEnv = "DEEPINFRA_API_KEY"

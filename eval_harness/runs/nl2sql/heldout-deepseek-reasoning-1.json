@@ -1,0 +1,3702 @@
+[
+  {
+    "id": "spider_dev_0001",
+    "input": {
+      "question": "What is the total number of singers?",
+      "db_id": "concert_singer"
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "Count the rows in the `singer` table.\n\n```sql\nSELECT COUNT(*) FROM singer\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1050,
+    "estimated_cost_usd": 0.000136,
+    "meta": {
+      "hardness": "easy",
+      "split": "heldout",
+      "db_id": "concert_singer",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0008",
+    "input": {
+      "question": "What are all distinct countries where singers above age 20 are from?",
+      "db_id": "concert_singer"
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "Filter the singer table to those with Age greater than 20 and select their distinct countries.\n\n```sql\nSELECT DISTINCT Country FROM singer WHERE Age > 20\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (6 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1192,
+    "estimated_cost_usd": 0.000143,
+    "meta": {
+      "hardness": "easy",
+      "split": "heldout",
+      "db_id": "concert_singer",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0009",
+    "input": {
+      "question": "What are  the different countries with singers above age 20?",
+      "db_id": "concert_singer"
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "Select distinct countries from the singer table where age is above 20.\n\n```sql\nSELECT DISTINCT Country FROM singer WHERE Age > 20\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (6 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1704,
+    "estimated_cost_usd": 0.000141,
+    "meta": {
+      "hardness": "easy",
+      "split": "heldout",
+      "db_id": "concert_singer",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0179",
+    "input": {
+      "question": "Which country does Airline \"JetBlue Airways\" belong to?",
+      "db_id": "flight_2"
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "Look up the airline by name in the AIRLINES table and return its Country column.\n\n```sql\nSELECT Country FROM AIRLINES WHERE Airline = 'JetBlue Airways';\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1243,
+    "estimated_cost_usd": 0.000123,
+    "meta": {
+      "hardness": "easy",
+      "split": "heldout",
+      "db_id": "flight_2",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0180",
+    "input": {
+      "question": "What country is Jetblue Airways affiliated with?",
+      "db_id": "flight_2"
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "Look up the airline in the AIRLINES table and return its Country.\n\n```sql\nSELECT Country FROM AIRLINES WHERE Airline = 'Jetblue Airways'\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": false,
+        "reason": "result differs from gold \u2014 0 rows vs gold 1"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1195,
+    "estimated_cost_usd": 0.000122,
+    "meta": {
+      "hardness": "easy",
+      "split": "heldout",
+      "db_id": "flight_2",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0248",
+    "input": {
+      "question": "Give the flight numbers of flights leaving from APG.",
+      "db_id": "flight_2"
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "The question asks for flight numbers of flights whose source airport is APG, so I select `FlightNo` from `FLIGHTS` filtered by `SourceAirport = 'APG'`.\n\n```sql\nSELECT FlightNo FROM FLIGHTS WHERE SourceAirport = 'APG'\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1390,
+    "estimated_cost_usd": 0.000129,
+    "meta": {
+      "hardness": "easy",
+      "split": "heldout",
+      "db_id": "flight_2",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0259",
+    "input": {
+      "question": "How many employees are there?",
+      "db_id": "employee_hire_evaluation"
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "Count the rows in the employee table.\n\n```sql\nSELECT COUNT(*) FROM employee;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1390,
+    "estimated_cost_usd": 0.000128,
+    "meta": {
+      "hardness": "easy",
+      "split": "heldout",
+      "db_id": "employee_hire_evaluation",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0260",
+    "input": {
+      "question": "Count the number of employees",
+      "db_id": "employee_hire_evaluation"
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "Count all rows in the `employee` table.\n\n```sql\nSELECT COUNT(*) FROM \"employee\"\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1039,
+    "estimated_cost_usd": 0.000128,
+    "meta": {
+      "hardness": "easy",
+      "split": "heldout",
+      "db_id": "employee_hire_evaluation",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0295",
+    "input": {
+      "question": "How many different store locations are there?",
+      "db_id": "employee_hire_evaluation"
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "Count the distinct values in the `shop.Location` column.\n\n```sql\nSELECT COUNT(DISTINCT Location) FROM shop\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1036,
+    "estimated_cost_usd": 0.00013,
+    "meta": {
+      "hardness": "easy",
+      "split": "heldout",
+      "db_id": "employee_hire_evaluation",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0297",
+    "input": {
+      "question": "How many documents do we have?",
+      "db_id": "cre_Doc_Template_Mgt"
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "Count the rows in the Documents table.\n\n```sql\nSELECT COUNT(*) FROM Documents\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1033,
+    "estimated_cost_usd": 0.000139,
+    "meta": {
+      "hardness": "easy",
+      "split": "heldout",
+      "db_id": "cre_Doc_Template_Mgt",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0306",
+    "input": {
+      "question": "Count the number of different templates used for documents.",
+      "db_id": "cre_Doc_Template_Mgt"
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "Count distinct `Template_ID` values appearing in the `Documents` table.\n\n```sql\nSELECT COUNT(DISTINCT Template_ID) FROM Documents\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1164,
+    "estimated_cost_usd": 0.000144,
+    "meta": {
+      "hardness": "easy",
+      "split": "heldout",
+      "db_id": "cre_Doc_Template_Mgt",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0357",
+    "input": {
+      "question": "How many paragraphs in total?",
+      "db_id": "cre_Doc_Template_Mgt"
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "The total number of paragraphs is simply the row count of the `Paragraphs` table.\n\n```sql\nSELECT COUNT(*) FROM \"Paragraphs\"\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1229,
+    "estimated_cost_usd": 0.000142,
+    "meta": {
+      "hardness": "easy",
+      "split": "heldout",
+      "db_id": "cre_Doc_Template_Mgt",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0586",
+    "input": {
+      "question": "What are the titles of the cartoons sorted alphabetically?",
+      "db_id": "tvshow"
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "The question asks for cartoon titles in alphabetical order, which is a single column from the `cartoon` table sorted ascending.\n\n```sql\nSELECT Title FROM cartoon ORDER BY Title ASC\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (12 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1222,
+    "estimated_cost_usd": 0.000155,
+    "meta": {
+      "hardness": "easy",
+      "split": "heldout",
+      "db_id": "tvshow",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0603",
+    "input": {
+      "question": "How many TV Channel using language English?",
+      "db_id": "tvshow"
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "Count the rows in `TV_Channel` whose `Language` column equals \"English\".\n\n```sql\nSELECT COUNT(*) FROM TV_Channel WHERE Language = 'English';\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1384,
+    "estimated_cost_usd": 0.000159,
+    "meta": {
+      "hardness": "easy",
+      "split": "heldout",
+      "db_id": "tvshow",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0621",
+    "input": {
+      "question": "What is Weekly Rank of TV series with Episode \"A Love of a Lifetime\"?",
+      "db_id": "tvshow"
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "The episode title appears in the `TV_series` table, so I select `Weekly_Rank` for that episode.\n\n```sql\nSELECT Weekly_Rank\nFROM TV_series\nWHERE Episode = 'A Love of a Lifetime';\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1377,
+    "estimated_cost_usd": 0.000164,
+    "meta": {
+      "hardness": "easy",
+      "split": "heldout",
+      "db_id": "tvshow",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0649",
+    "input": {
+      "question": "List the earnings of poker players in descending order.",
+      "db_id": "poker_player"
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "The question asks only for earnings of poker players, ordered from highest to lowest, so a single column from `poker_player` sorted descending suffices.\n\n```sql\nSELECT Earnings FROM poker_player ORDER BY Earnings DESC\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (5 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 922,
+    "estimated_cost_usd": 0.000118,
+    "meta": {
+      "hardness": "easy",
+      "split": "heldout",
+      "db_id": "poker_player",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0653",
+    "input": {
+      "question": "What is the average earnings of poker players?",
+      "db_id": "poker_player"
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "The earnings of poker players are stored in the `poker_player` table's `Earnings` column, so a simple average over that table answers the question.\n\n```sql\nSELECT AVG(Earnings) FROM poker_player\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 877,
+    "estimated_cost_usd": 0.000119,
+    "meta": {
+      "hardness": "easy",
+      "split": "heldout",
+      "db_id": "poker_player",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0682",
+    "input": {
+      "question": "What are the names of people who are not from Russia?",
+      "db_id": "poker_player"
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "The question asks only for names from the `people` table, excluding those with Nationality \"Russia\".\n\n```sql\nSELECT Name FROM people WHERE Nationality != 'Russia'\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1076,
+    "estimated_cost_usd": 0.000132,
+    "meta": {
+      "hardness": "easy",
+      "split": "heldout",
+      "db_id": "poker_player",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0732",
+    "input": {
+      "question": "How many unique languages are spoken in the world?",
+      "db_id": "world_1"
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "Count distinct `Language` values in the `countrylanguage` table.\n\n```sql\nSELECT COUNT(DISTINCT Language) FROM countrylanguage\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 674,
+    "estimated_cost_usd": 0.000153,
+    "meta": {
+      "hardness": "easy",
+      "split": "heldout",
+      "db_id": "world_1",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0745",
+    "input": {
+      "question": "What is the number of nations that use English and Dutch?",
+      "db_id": "world_1"
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "Count countries appearing in countrylanguage with both 'English' and 'Dutch' using two IN subqueries.\n\n```sql\nSELECT COUNT(*) FROM country\nWHERE Code IN (SELECT CountryCode FROM countrylanguage WHERE Language = 'English')\n  AND Code IN (SELECT CountryCode FROM countrylanguage WHERE Language = 'Dutch');\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1053,
+    "estimated_cost_usd": 0.000165,
+    "meta": {
+      "hardness": "easy",
+      "split": "heldout",
+      "db_id": "world_1",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0812",
+    "input": {
+      "question": "What are the cities whose population is between 160000 and 900000?",
+      "db_id": "world_1"
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "Select the city names from the `city` table where the population falls between 160000 and 900000.\n\n```sql\nSELECT Name\nFROM city\nWHERE Population BETWEEN 160000 AND 900000;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1860 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 734,
+    "estimated_cost_usd": 0.000157,
+    "meta": {
+      "hardness": "easy",
+      "split": "heldout",
+      "db_id": "world_1",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_1001",
+    "input": {
+      "question": "What is the count of singers?",
+      "db_id": "singer"
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "Count the rows in the singer table.\n\n```sql\nSELECT COUNT(*) FROM singer\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 702,
+    "estimated_cost_usd": 0.000104,
+    "meta": {
+      "hardness": "easy",
+      "split": "heldout",
+      "db_id": "singer",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_1002",
+    "input": {
+      "question": "List the name of singers in ascending order of net worth.",
+      "db_id": "singer"
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "The question asks for singer names ordered by net worth ascending, both columns from the `singer` table.\n\n```sql\nSELECT Name FROM singer ORDER BY Net_Worth_Millions ASC\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (8 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 743,
+    "estimated_cost_usd": 0.000111,
+    "meta": {
+      "hardness": "easy",
+      "split": "heldout",
+      "db_id": "singer",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_1006",
+    "input": {
+      "question": "List the name of singers whose citizenship is not \"France\".",
+      "db_id": "singer"
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "Filter the `singer` table to rows whose `Citizenship` is not 'France' and return only the `Name` column.\n\n```sql\nSELECT Name FROM singer WHERE Citizenship != 'France'\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (7 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 889,
+    "estimated_cost_usd": 0.000119,
+    "meta": {
+      "hardness": "easy",
+      "split": "heldout",
+      "db_id": "singer",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_1030",
+    "input": {
+      "question": "How many available features are there in total?",
+      "db_id": "real_estate_properties"
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "The available features are listed in the `Other_Available_Features` table, so I count its rows.\n\n```sql\nSELECT COUNT(*) FROM \"Other_Available_Features\"\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 874,
+    "estimated_cost_usd": 0.000225,
+    "meta": {
+      "hardness": "easy",
+      "split": "heldout",
+      "db_id": "real_estate_properties",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0006",
+    "input": {
+      "question": "Show the name and the release year of the song by the youngest singer.",
+      "db_id": "concert_singer"
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "Find the singer with the smallest age, then return that singer's name and song release year.\n\n```sql\nSELECT Name, Song_release_year\nFROM singer\nWHERE Age = (SELECT MIN(Age) FROM singer)\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": false,
+        "reason": "result differs from gold \u2014 1 rows vs gold 1 (row order checked: gold has ORDER BY)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1167,
+    "estimated_cost_usd": 0.000159,
+    "meta": {
+      "hardness": "medium",
+      "split": "heldout",
+      "db_id": "concert_singer",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0035",
+    "input": {
+      "question": "List singer names and number of concerts for each singer.",
+      "db_id": "concert_singer"
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "Join each singer to their concert appearances, counting via a LEFT JOIN so singers with no concerts still appear with a count of zero.\n\n```sql\nSELECT s.Name, COUNT(sic.concert_ID) AS num_concerts\nFROM singer s\nLEFT JOIN singer_in_concert sic ON s.Singer_ID = sic.Singer_ID\nGROUP BY s.Singer_ID, s.Name\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": false,
+        "reason": "result differs from gold \u2014 6 rows vs gold 5"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1387,
+    "estimated_cost_usd": 0.000163,
+    "meta": {
+      "hardness": "medium",
+      "split": "heldout",
+      "db_id": "concert_singer",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0040",
+    "input": {
+      "question": "What is the name and country of origin of every singer who has a song with the word 'Hey' in its title?",
+      "db_id": "concert_singer"
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "The singer table directly holds both the song title and the singer's name and country, so I filter on `Song_Name` containing \"Hey\" and return the name and country.\n\n```sql\nSELECT Name, Country\nFROM singer\nWHERE Song_Name LIKE '%Hey%'\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 914,
+    "estimated_cost_usd": 0.000152,
+    "meta": {
+      "hardness": "medium",
+      "split": "heldout",
+      "db_id": "concert_singer",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0241",
+    "input": {
+      "question": "Find all airlines that have at least 10 flights.",
+      "db_id": "flight_2"
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "I'll join AIRLINES to FLIGHTS via the foreign key, group by airline, and keep those with at least 10 flights.\n\n```sql\nSELECT A.Airline\nFROM AIRLINES A\nJOIN FLIGHTS F ON F.Airline = A.uid\nGROUP BY A.uid, A.Airline\nHAVING COUNT(*) >= 10\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (3 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1095,
+    "estimated_cost_usd": 0.000137,
+    "meta": {
+      "hardness": "medium",
+      "split": "heldout",
+      "db_id": "flight_2",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0242",
+    "input": {
+      "question": "Which airlines have at least 10 flights?",
+      "db_id": "flight_2"
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "Count flights per airline in FLIGHTS, join to AIRLINES on uid, and keep those with at least 10 flights, returning the airline name.\n\n```sql\nSELECT a.Airline\nFROM AIRLINES a\nJOIN FLIGHTS f ON f.Airline = a.uid\nGROUP BY a.uid, a.Airline\nHAVING COUNT(*) >= 10\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (3 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1184,
+    "estimated_cost_usd": 0.00014,
+    "meta": {
+      "hardness": "medium",
+      "split": "heldout",
+      "db_id": "flight_2",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0245",
+    "input": {
+      "question": "What are flight numbers of Airline \"United Airlines\"?",
+      "db_id": "flight_2"
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "Join FLIGHTS to AIRLINES on the airline uid and filter for \"United Airlines\", returning only the flight numbers.\n\n```sql\nSELECT T2.FlightNo\nFROM AIRLINES AS T1\nJOIN FLIGHTS AS T2 ON T1.uid = T2.Airline\nWHERE T1.Airline = 'United Airlines'\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1065,
+    "estimated_cost_usd": 0.000136,
+    "meta": {
+      "hardness": "medium",
+      "split": "heldout",
+      "db_id": "flight_2",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0264",
+    "input": {
+      "question": "Count the number of employees for each city.",
+      "db_id": "employee_hire_evaluation"
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "Count the rows in the employee table grouped by city.\n\n```sql\nSELECT City, COUNT(*) FROM employee GROUP BY City\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (5 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 901,
+    "estimated_cost_usd": 0.000132,
+    "meta": {
+      "hardness": "medium",
+      "split": "heldout",
+      "db_id": "employee_hire_evaluation",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0266",
+    "input": {
+      "question": "Find the cities that have more than one employee under age 30.",
+      "db_id": "employee_hire_evaluation"
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "Count employees under age 30 per city, then keep cities with more than one such employee.\n\n```sql\nSELECT City\nFROM employee\nWHERE Age < 30\nGROUP BY City\nHAVING COUNT(*) > 1\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 804,
+    "estimated_cost_usd": 0.000139,
+    "meta": {
+      "hardness": "medium",
+      "split": "heldout",
+      "db_id": "employee_hire_evaluation",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0271",
+    "input": {
+      "question": "find the minimum and maximum number of products of all stores.",
+      "db_id": "employee_hire_evaluation"
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "The question asks for the minimum and maximum number of products across all stores, which maps to `MIN(Number_products)` and `MAX(Number_products)` on the `shop` table.\n\n```sql\nSELECT MIN(Number_products) AS min_products, MAX(Number_products) AS max_products\nFROM shop;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1064,
+    "estimated_cost_usd": 0.000155,
+    "meta": {
+      "hardness": "medium",
+      "split": "heldout",
+      "db_id": "employee_hire_evaluation",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0355",
+    "input": {
+      "question": "What are the template ids with template type description \"Presentation\".",
+      "db_id": "cre_Doc_Template_Mgt"
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "Join `Templates` to `Ref_Template_Types` on `Template_Type_Code` and filter by the description \"Presentation\", returning only the template ids.\n\n```sql\nSELECT T.Template_ID\nFROM Templates AS T\nJOIN Ref_Template_Types AS R ON T.Template_Type_Code = R.Template_Type_Code\nWHERE R.Template_Type_Description = 'Presentation'\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (3 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1218,
+    "estimated_cost_usd": 0.000164,
+    "meta": {
+      "hardness": "medium",
+      "split": "heldout",
+      "db_id": "cre_Doc_Template_Mgt",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0359",
+    "input": {
+      "question": "How many paragraphs for the document with name 'Summer Show'?",
+      "db_id": "cre_Doc_Template_Mgt"
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "Count the Paragraphs rows whose Document_ID matches the Documents row named 'Summer Show'.\n\n```sql\nSELECT COUNT(*) FROM \"Paragraphs\" WHERE \"Document_ID\" IN (SELECT \"Document_ID\" FROM \"Documents\" WHERE \"Document_Name\" = 'Summer Show')\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1018,
+    "estimated_cost_usd": 0.000154,
+    "meta": {
+      "hardness": "medium",
+      "split": "heldout",
+      "db_id": "cre_Doc_Template_Mgt",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0367",
+    "input": {
+      "question": "Show all document ids and the number of paragraphs in each document. Order by document id.",
+      "db_id": "cre_Doc_Template_Mgt"
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "Left join Documents to Paragraphs so every document appears, counting its paragraphs.\n\n```sql\nSELECT d.Document_ID, COUNT(p.Paragraph_ID) AS paragraph_count\nFROM Documents d\nLEFT JOIN Paragraphs p ON d.Document_ID = p.Document_ID\nGROUP BY d.Document_ID\nORDER BY d.Document_ID;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": false,
+        "reason": "result differs from gold \u2014 11+ rows vs gold 10 (row order checked: gold has ORDER BY)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1413,
+    "estimated_cost_usd": 0.000169,
+    "meta": {
+      "hardness": "medium",
+      "split": "heldout",
+      "db_id": "cre_Doc_Template_Mgt",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0625",
+    "input": {
+      "question": "List the Episode of all  TV series showed on TV Channel with series name \"Sky Radio\".",
+      "db_id": "tvshow"
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "Join `TV_series` to `TV_Channel` on the channel id and filter for the series named \"Sky Radio\", returning only the `Episode` column.\n\n```sql\nSELECT TV_series.Episode\nFROM TV_series\nJOIN TV_Channel ON TV_series.Channel = TV_Channel.id\nWHERE TV_Channel.series_name = 'Sky Radio'\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (2 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1096,
+    "estimated_cost_usd": 0.000178,
+    "meta": {
+      "hardness": "medium",
+      "split": "heldout",
+      "db_id": "tvshow",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0630",
+    "input": {
+      "question": "What is the produdction code and channel of the most recent cartoon ?",
+      "db_id": "tvshow"
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "I'll identify the most recent cartoon by parsing its air date into sortable year/month/day components, then return the production code and channel of the latest one.\n\n```sql\nWITH parsed AS (\n  SELECT\n    Production_code,\n    Channel,\n    Original_air_date,\n    CASE\n      WHEN Original_air_date LIKE 'January%'   THEN 1\n      WHEN Original_air_date LIKE 'February%'  THEN 2\n      WHEN Original_air_date LIKE 'March%'     THEN 3\n      WHEN Original_air_date LIKE 'April%'     THEN 4\n      WHEN Original_air_date LIKE 'May%'       THEN 5\n      WHEN Original_air_date LIKE 'June%'      THEN 6\n      WHEN Original_air_date LIKE 'July%'      THEN 7\n      WHEN Original_air_date LIKE 'August%'    THEN 8\n      WHEN Original_air_date LIKE 'September%' THEN 9\n      WHEN Original_air_date LIKE 'October%'   THEN 10\n      WHEN Original_air_date LIKE 'November%'  THEN 11\n      WHEN Original_air_date LIKE 'December%'  THEN 12\n    END AS mon,\n    CASE\n      WHEN Original_air_date LIKE 'January%'   THEN 7\n      WHEN Original_air_date LIKE 'February%'  THEN 8\n      WHEN Original_air_date LIKE 'March%'     THEN 5\n      WHEN Original_air_date LIKE 'April%'     THEN 5\n      WHEN Original_air_date LIKE 'May%'       THEN 3\n      WHEN Original_air_date LIKE 'June%'      THEN 4\n      WHEN Original_air_date LIKE 'July%'      THEN 4\n      WHEN Original_air_date LIKE 'August%'    THEN 6\n      WHEN Original_air_date LIKE 'September%' THEN 9\n      WHEN Original_air_date LIKE 'October%'   THEN 7\n      WHEN Original_air_date LIKE 'November%'  THEN 8\n      WHEN Original_air_date LIKE 'December%'  THEN 8\n    END AS mlen\n  FROM cartoon\n)\nSELECT Production_code, Channel\nFROM parsed\nORDER BY\n  CAST(substr(Original_air_date, instr(Original_air_date, ',') + 1) AS INTEGER) DESC,\n  mon DESC,\n  CAST(substr(Original_air_date, mlen + 1, instr(Original_air_date, ',') - mlen - 1) AS INTEGER) DESC\nLIMIT 1;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": false,
+        "reason": "result differs from gold \u2014 1 rows vs gold 1 (row order checked: gold has ORDER BY)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 15801,
+    "estimated_cost_usd": 0.000844,
+    "meta": {
+      "hardness": "medium",
+      "split": "heldout",
+      "db_id": "tvshow",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0639",
+    "input": {
+      "question": "find the pixel aspect ratio and nation of the tv channels that do not use English.",
+      "db_id": "tvshow"
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "Select the pixel aspect ratio and country from `TV_Channel`, excluding channels whose language is English.\n\n```sql\nSELECT Pixel_aspect_ratio_PAR, Country\nFROM TV_Channel\nWHERE Language != 'English' OR Language IS NULL;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (12 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1304,
+    "estimated_cost_usd": 0.000188,
+    "meta": {
+      "hardness": "medium",
+      "split": "heldout",
+      "db_id": "tvshow",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0652",
+    "input": {
+      "question": "What are the final tables made and best finishes for all poker players?",
+      "db_id": "poker_player"
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "The question asks only for the final tables made and best finishes, both of which live in the `poker_player` table, so no join is needed.\n\n```sql\nSELECT Final_Table_Made, Best_Finish FROM poker_player\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (5 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1378,
+    "estimated_cost_usd": 0.000152,
+    "meta": {
+      "hardness": "medium",
+      "split": "heldout",
+      "db_id": "poker_player",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0672",
+    "input": {
+      "question": "Return the names of poker players sorted by their earnings descending.",
+      "db_id": "poker_player"
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "Join the `poker_player` table to `people` via `People_ID`, then select the player names ordered by `Earnings` descending.\n\n```sql\nSELECT p.Name\nFROM people p\nJOIN poker_player pp ON p.People_ID = pp.People_ID\nORDER BY pp.Earnings DESC\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (5 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1079,
+    "estimated_cost_usd": 0.000125,
+    "meta": {
+      "hardness": "medium",
+      "split": "heldout",
+      "db_id": "poker_player",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0673",
+    "input": {
+      "question": "What are different nationalities of people and the corresponding number of people from each nation?",
+      "db_id": "poker_player"
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "Group the people table by Nationality and count the rows in each group.\n\n```sql\nSELECT Nationality, COUNT(*)\nFROM people\nGROUP BY Nationality\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (2 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 777,
+    "estimated_cost_usd": 0.000114,
+    "meta": {
+      "hardness": "medium",
+      "split": "heldout",
+      "db_id": "poker_player",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0801",
+    "input": {
+      "question": "Return the names and surface areas of the 5 largest countries.",
+      "db_id": "world_1"
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "Order the countries by surface area descending and take the top 5, returning only name and surface area.\n\n```sql\nSELECT Name, SurfaceArea\nFROM country\nORDER BY SurfaceArea DESC\nLIMIT 5;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (5 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 852,
+    "estimated_cost_usd": 0.000162,
+    "meta": {
+      "hardness": "medium",
+      "split": "heldout",
+      "db_id": "world_1",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0802",
+    "input": {
+      "question": "What are names of countries with the top 3 largest population?",
+      "db_id": "world_1"
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "```sql\nSELECT Name\nFROM country\nORDER BY Population DESC\nLIMIT 3;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (3 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 613,
+    "estimated_cost_usd": 0.000149,
+    "meta": {
+      "hardness": "medium",
+      "split": "heldout",
+      "db_id": "world_1",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_1008",
+    "input": {
+      "question": "Show the name of singers whose birth year is either 1948 or 1949?",
+      "db_id": "singer"
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "Select the singer names where the birth year matches either 1948 or 1949.\n\n```sql\nSELECT Name FROM singer WHERE Birth_Year IN (1948, 1949)\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (2 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1002,
+    "estimated_cost_usd": 0.000118,
+    "meta": {
+      "hardness": "medium",
+      "split": "heldout",
+      "db_id": "singer",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_1021",
+    "input": {
+      "question": "what are the different names of the singers that have sales more than 300000?",
+      "db_id": "singer"
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "Join singers to songs via `Singer_ID`, keeping singers who have at least one song with sales above 300000, using a subquery to avoid duplicate rows, and return distinct names.\n\n```sql\nSELECT DISTINCT Name\nFROM singer\nWHERE Singer_ID IN (\n  SELECT Singer_ID FROM song WHERE Sales > 300000\n);\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": false,
+        "reason": "result differs from gold \u2014 3 rows vs gold 4"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1295,
+    "estimated_cost_usd": 0.000135,
+    "meta": {
+      "hardness": "medium",
+      "split": "heldout",
+      "db_id": "singer",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_1024",
+    "input": {
+      "question": "Show the names of singers and the total sales of their songs.",
+      "db_id": "singer"
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "Group songs by their singer, joining `song` to `singer` via `Singer_ID`, and sum the song sales for each singer name.\n\n```sql\nSELECT s.Name, SUM(g.Sales) AS total_sales\nFROM singer AS s\nJOIN song AS g ON g.Singer_ID = s.Singer_ID\nGROUP BY s.Singer_ID, s.Name\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (6 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 3021,
+    "estimated_cost_usd": 0.000205,
+    "meta": {
+      "hardness": "medium",
+      "split": "heldout",
+      "db_id": "singer",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_1031",
+    "input": {
+      "question": "What is the feature type name of feature AirCon?",
+      "db_id": "real_estate_properties"
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "Join `Other_Available_Features` to `Ref_Feature_Types` via `feature_type_code`, filter for the feature named 'AirCon', and return the feature type's name.\n\n```sql\nSELECT r.feature_type_name\nFROM Other_Available_Features AS f\nJOIN Ref_Feature_Types AS r\n  ON f.feature_type_code = r.feature_type_code\nWHERE f.feature_name = 'AirCon'\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1714,
+    "estimated_cost_usd": 0.000284,
+    "meta": {
+      "hardness": "medium",
+      "split": "heldout",
+      "db_id": "real_estate_properties",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_1032",
+    "input": {
+      "question": "Show the property type descriptions of properties belonging to that code.",
+      "db_id": "real_estate_properties"
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "The question asks for property type descriptions for codes that properties belong to, so I'll join `Properties` to `Ref_Property_Types` on `property_type_code` and return the distinct descriptions.\n\n```sql\nSELECT DISTINCT r.property_type_description\nFROM Ref_Property_Types r\nJOIN Properties p ON p.property_type_code = r.property_type_code\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": false,
+        "reason": "result differs from gold \u2014 6+ rows vs gold 5"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 2170,
+    "estimated_cost_usd": 0.00028,
+    "meta": {
+      "hardness": "medium",
+      "split": "heldout",
+      "db_id": "real_estate_properties",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0013",
+    "input": {
+      "question": "What are all the song names by singers who are older than average?",
+      "db_id": "concert_singer"
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "Select the song names from the singer table for those whose age exceeds the average age across all singers.\n\n```sql\nSELECT Song_Name FROM singer WHERE Age > (SELECT AVG(Age) FROM singer)\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (3 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 818,
+    "estimated_cost_usd": 0.000146,
+    "meta": {
+      "hardness": "hard",
+      "split": "heldout",
+      "db_id": "concert_singer",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0027",
+    "input": {
+      "question": "What is the year that had the most concerts?",
+      "db_id": "concert_singer"
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "I'll group the concert table by year, count the concerts in each year, and return the year with the highest count.\n\n```sql\nSELECT Year\nFROM concert\nGROUP BY Year\nORDER BY COUNT(*) DESC\nLIMIT 1;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 959,
+    "estimated_cost_usd": 0.00015,
+    "meta": {
+      "hardness": "hard",
+      "split": "heldout",
+      "db_id": "concert_singer",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0029",
+    "input": {
+      "question": "What are the names of the stadiums without any concerts?",
+      "db_id": "concert_singer"
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "Stadiums that have no concerts are those whose `Stadium_ID` does not appear in the `concert` table, so I'll exclude those IDs with `NOT IN`.\n\n```sql\nSELECT Name\nFROM stadium\nWHERE Stadium_ID NOT IN (\n  SELECT Stadium_ID FROM concert WHERE Stadium_ID IS NOT NULL\n)\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (4 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1133,
+    "estimated_cost_usd": 0.000155,
+    "meta": {
+      "hardness": "hard",
+      "split": "heldout",
+      "db_id": "concert_singer",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0032",
+    "input": {
+      "question": "What are the names of all stadiums that did not have a concert in 2014?",
+      "db_id": "concert_singer"
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "Select stadium names where the stadium's ID is not among stadium IDs of concerts held in 2014 (including stadiums with no concerts at all).\n\n```sql\nSELECT Name FROM stadium\nWHERE Stadium_ID NOT IN (\n  SELECT Stadium_ID FROM concert WHERE Year = '2014' AND Stadium_ID IS NOT NULL\n)\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (6 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1273,
+    "estimated_cost_usd": 0.000162,
+    "meta": {
+      "hardness": "hard",
+      "split": "heldout",
+      "db_id": "concert_singer",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0257",
+    "input": {
+      "question": "Find the name of airports which do not have any flight in and out.",
+      "db_id": "flight_2"
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "Find airports whose code never appears as a flight's source or destination, using `NOT IN` over the union of both columns.\n\n```sql\nSELECT AirportName\nFROM AIRPORTS\nWHERE AirportCode NOT IN (\n  SELECT SourceAirport FROM FLIGHTS WHERE SourceAirport IS NOT NULL\n  UNION\n  SELECT DestAirport FROM FLIGHTS WHERE DestAirport IS NOT NULL\n)\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (58 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1960,
+    "estimated_cost_usd": 0.000161,
+    "meta": {
+      "hardness": "hard",
+      "split": "heldout",
+      "db_id": "flight_2",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0258",
+    "input": {
+      "question": "Which airports do not have departing or arriving flights?",
+      "db_id": "flight_2"
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "Airports with no flight where they appear as either source or destination are found by excluding airport codes that show up in `FLIGHTS`. Using `NOT EXISTS` avoids the NULL pitfall of `NOT IN` on the nullable airport columns.\n\n```sql\nSELECT AirportCode\nFROM AIRPORTS AS a\nWHERE NOT EXISTS (\n  SELECT 1 FROM FLIGHTS AS f\n  WHERE f.SourceAirport = a.AirportCode OR f.DestAirport = a.AirportCode\n)\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": false,
+        "reason": "result differs from gold \u2014 58 rows vs gold 58"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 2274,
+    "estimated_cost_usd": 0.000188,
+    "meta": {
+      "hardness": "hard",
+      "split": "heldout",
+      "db_id": "flight_2",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0275",
+    "input": {
+      "question": "Find the names of stores whose number products is more than the average number of products.",
+      "db_id": "employee_hire_evaluation"
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "Compare each shop's product count against the average across all shops.\n\n```sql\nSELECT Name\nFROM shop\nWHERE Number_products > (SELECT AVG(Number_products) FROM shop)\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (3 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 784,
+    "estimated_cost_usd": 0.000146,
+    "meta": {
+      "hardness": "hard",
+      "split": "heldout",
+      "db_id": "employee_hire_evaluation",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0281",
+    "input": {
+      "question": "Find the names of employees who never won any award in the evaluation.",
+      "db_id": "employee_hire_evaluation"
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "Employees without any evaluation record are found by excluding employee IDs present in the evaluation table.\n\n```sql\nSELECT Name FROM employee WHERE Employee_ID NOT IN (SELECT Employee_ID FROM evaluation)\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (5 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 939,
+    "estimated_cost_usd": 0.000137,
+    "meta": {
+      "hardness": "hard",
+      "split": "heldout",
+      "db_id": "employee_hire_evaluation",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0285",
+    "input": {
+      "question": "Find the name of the shops that do not hire any employee.",
+      "db_id": "employee_hire_evaluation"
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "Select shop names whose Shop_ID does not appear in the hiring table.\n\n```sql\nSELECT Name\nFROM shop\nWHERE Shop_ID NOT IN (SELECT Shop_ID FROM hiring WHERE Shop_ID IS NOT NULL)\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (3 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 760,
+    "estimated_cost_usd": 0.000136,
+    "meta": {
+      "hardness": "hard",
+      "split": "heldout",
+      "db_id": "employee_hire_evaluation",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0346",
+    "input": {
+      "question": "What are the codes of template types that are not used for any document?",
+      "db_id": "cre_Doc_Template_Mgt"
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "Template types are \"used\" when some template of that type is referenced by a document. I select codes from `Ref_Template_Types` that don't appear in that joined set.\n\n```sql\nSELECT Template_Type_Code\nFROM Ref_Template_Types\nWHERE Template_Type_Code NOT IN (\n  SELECT T.Template_Type_Code\n  FROM Templates T\n  JOIN Documents D ON D.Template_ID = T.Template_ID\n)\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1951,
+    "estimated_cost_usd": 0.000201,
+    "meta": {
+      "hardness": "hard",
+      "split": "heldout",
+      "db_id": "cre_Doc_Template_Mgt",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0375",
+    "input": {
+      "question": "What is the document id with least number of paragraphs?",
+      "db_id": "cre_Doc_Template_Mgt"
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "Count paragraphs per document in the Paragraphs table, then take the document with the smallest count.\n\n```sql\nSELECT Document_ID\nFROM Paragraphs\nGROUP BY Document_ID\nORDER BY COUNT(Paragraph_ID) ASC\nLIMIT 1\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1446,
+    "estimated_cost_usd": 0.000167,
+    "meta": {
+      "hardness": "hard",
+      "split": "heldout",
+      "db_id": "cre_Doc_Template_Mgt",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0380",
+    "input": {
+      "question": "What are the ids of documents that contain the paragraph text 'Brazil' and 'Ireland'?",
+      "db_id": "cre_Doc_Template_Mgt"
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "The query finds document ids having a paragraph with 'Brazil', then intersects with those having 'Ireland'.\n\n```sql\nSELECT Document_ID FROM Paragraphs WHERE Paragraph_Text = 'Brazil'\nINTERSECT\nSELECT Document_ID FROM Paragraphs WHERE Paragraph_Text = 'Ireland'\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1028,
+    "estimated_cost_usd": 0.000157,
+    "meta": {
+      "hardness": "hard",
+      "split": "heldout",
+      "db_id": "cre_Doc_Template_Mgt",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0605",
+    "input": {
+      "question": "List the language used least number of TV Channel. List language and number of TV Channel.",
+      "db_id": "tvshow"
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "Count channels per language in `TV_Channel`, then keep the group(s) whose count equals the minimum group count.\n\n```sql\nWITH lang_counts AS (\n  SELECT Language, COUNT(*) AS channel_count\n  FROM TV_Channel\n  WHERE Language IS NOT NULL\n  GROUP BY Language\n)\nSELECT Language, channel_count\nFROM lang_counts\nWHERE channel_count = (SELECT MIN(channel_count) FROM lang_counts);\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1815,
+    "estimated_cost_usd": 0.000198,
+    "meta": {
+      "hardness": "hard",
+      "split": "heldout",
+      "db_id": "tvshow",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0644",
+    "input": {
+      "question": "What are the ids of the TV channels that do not have any cartoons directed by Ben Jones?",
+      "db_id": "tvshow"
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "Find channels linked to cartoons directed by Ben Jones, then exclude those channel ids from all TV channels.\n\n```sql\nSELECT id\nFROM TV_Channel\nWHERE id NOT IN (\n  SELECT Channel\n  FROM cartoon\n  WHERE Directed_by = 'Ben Jones'\n    AND Channel IS NOT NULL\n)\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (11 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1091,
+    "estimated_cost_usd": 0.000168,
+    "meta": {
+      "hardness": "hard",
+      "split": "heldout",
+      "db_id": "tvshow",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0646",
+    "input": {
+      "question": "What are the package options of all tv channels that are not playing any cartoons directed by Ben Jones?",
+      "db_id": "tvshow"
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "Exclude channels that air any cartoon directed by Ben Jones using a correlated `NOT EXISTS`, which also keeps channels with no cartoons at all.\n\n```sql\nSELECT Package_Option\nFROM TV_Channel\nWHERE NOT EXISTS (\n  SELECT 1\n  FROM cartoon\n  WHERE cartoon.Channel = TV_Channel.id\n    AND cartoon.Directed_by = 'Ben Jones'\n)\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (11 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 3032,
+    "estimated_cost_usd": 0.000239,
+    "meta": {
+      "hardness": "hard",
+      "split": "heldout",
+      "db_id": "tvshow",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0668",
+    "input": {
+      "question": "Return the money rank of the poker player with the greatest height.",
+      "db_id": "poker_player"
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "I'll join `people` to `poker_player` via `People_ID`, order by height descending, and take the top player's `Money_Rank`.\n\n```sql\nSELECT T2.Money_Rank\nFROM people AS T1\nJOIN poker_player AS T2 ON T1.People_ID = T2.People_ID\nORDER BY T1.Height DESC\nLIMIT 1\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1759,
+    "estimated_cost_usd": 0.000159,
+    "meta": {
+      "hardness": "hard",
+      "split": "heldout",
+      "db_id": "poker_player",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0676",
+    "input": {
+      "question": "Give the nationality that is most common across all people.",
+      "db_id": "poker_player"
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "Count people per nationality and return the one with the highest count.\n\n```sql\nSELECT Nationality\nFROM people\nWHERE Nationality IS NOT NULL\nGROUP BY Nationality\nORDER BY COUNT(*) DESC\nLIMIT 1\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 987,
+    "estimated_cost_usd": 0.000124,
+    "meta": {
+      "hardness": "hard",
+      "split": "heldout",
+      "db_id": "poker_player",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0684",
+    "input": {
+      "question": "What are the names of people who do not play poker?",
+      "db_id": "poker_player"
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "People who do not play poker are those in the `people` table whose `People_ID` does not appear in the `poker_player` table.\n\n```sql\nSELECT Name FROM people WHERE People_ID NOT IN (SELECT People_ID FROM poker_player WHERE People_ID IS NOT NULL)\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (2 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 881,
+    "estimated_cost_usd": 0.000121,
+    "meta": {
+      "hardness": "hard",
+      "split": "heldout",
+      "db_id": "poker_player",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0759",
+    "input": {
+      "question": "What languages are only used by a single country with a republic government?",
+      "db_id": "world_1"
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "Languages must appear in exactly one country overall (via a subquery counting distinct countries per language), and that country's GovernmentForm must be 'Republic'.\n\n```sql\nSELECT DISTINCT cl.Language\nFROM countrylanguage cl\nJOIN country c ON cl.CountryCode = c.Code\nWHERE c.GovernmentForm = 'Republic'\n  AND cl.Language IN (\n    SELECT Language\n    FROM countrylanguage\n    GROUP BY Language\n    HAVING COUNT(DISTINCT CountryCode) = 1\n  )\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": false,
+        "reason": "result differs from gold \u2014 228 rows vs gold 258"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 3341,
+    "estimated_cost_usd": 0.000275,
+    "meta": {
+      "hardness": "hard",
+      "split": "heldout",
+      "db_id": "world_1",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0783",
+    "input": {
+      "question": "Return the codes of countries that do not speak English and do not have Republics for governments.",
+      "db_id": "world_1"
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "Approach: select `Code` from `country` excluding countries whose `GovernmentForm` is 'Republic', and exclude any country that appears in `countrylanguage` with Language = 'English' via `NOT IN`.\n\n```sql\nSELECT Code\nFROM country\nWHERE GovernmentForm != 'Republic'\n  AND Code NOT IN (\n    SELECT CountryCode\n    FROM countrylanguage\n    WHERE Language = 'English'\n  );\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (69 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 3644,
+    "estimated_cost_usd": 0.000277,
+    "meta": {
+      "hardness": "hard",
+      "split": "heldout",
+      "db_id": "world_1",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0815",
+    "input": {
+      "question": "Give the language that is spoken in the most countries.",
+      "db_id": "world_1"
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "Count distinct countries per language in `countrylanguage` and return the language with the highest count.\n\n```sql\nSELECT Language\nFROM countrylanguage\nGROUP BY Language\nORDER BY COUNT(DISTINCT CountryCode) DESC\nLIMIT 1;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 837,
+    "estimated_cost_usd": 0.000161,
+    "meta": {
+      "hardness": "hard",
+      "split": "heldout",
+      "db_id": "world_1",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_1014",
+    "input": {
+      "question": "Please show the most common citizenship of singers.",
+      "db_id": "singer"
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "Count singers per citizenship and return the most frequent one.\n\n```sql\nSELECT Citizenship\nFROM singer\nWHERE Citizenship IS NOT NULL\nGROUP BY Citizenship\nORDER BY COUNT(*) DESC\nLIMIT 1\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1506,
+    "estimated_cost_usd": 0.000118,
+    "meta": {
+      "hardness": "hard",
+      "split": "heldout",
+      "db_id": "singer",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_1015",
+    "input": {
+      "question": "What is the most common singer citizenship ?",
+      "db_id": "singer"
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "Group singers by citizenship, count each, and return the one with the highest count.\n\n```sql\nSELECT Citizenship\nFROM singer\nWHERE Citizenship IS NOT NULL\nGROUP BY Citizenship\nORDER BY COUNT(*) DESC\nLIMIT 1\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1005,
+    "estimated_cost_usd": 0.000117,
+    "meta": {
+      "hardness": "hard",
+      "split": "heldout",
+      "db_id": "singer",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_1028",
+    "input": {
+      "question": "Show the citizenship shared by singers with birth year before 1945 and after 1955.",
+      "db_id": "singer"
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "Use INTERSECT to find citizenships that appear among both early-born (before 1945) and late-born (after 1955) singers.\n\n```sql\nSELECT Citizenship FROM singer WHERE Birth_Year < 1945\nINTERSECT\nSELECT Citizenship FROM singer WHERE Birth_Year > 1955\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1084,
+    "estimated_cost_usd": 0.000126,
+    "meta": {
+      "hardness": "hard",
+      "split": "heldout",
+      "db_id": "singer",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_1033",
+    "input": {
+      "question": "What are the names of properties that are either houses or apartments with more than 1 room?",
+      "db_id": "real_estate_properties"
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "The question needs `property_name` from `Properties`, filtered to property types House or Apartment, and restricted to those with more than one room.\n\n```sql\nSELECT property_name\nFROM Properties\nWHERE property_type_code IN ('House', 'Apartment')\n  AND room_count > 1\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": false,
+        "reason": "result differs from gold \u2014 7 rows vs gold 8"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1677,
+    "estimated_cost_usd": 0.000271,
+    "meta": {
+      "hardness": "hard",
+      "split": "heldout",
+      "db_id": "real_estate_properties",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0024",
+    "input": {
+      "question": "Show the stadium name and capacity with most number of concerts in year 2014 or after.",
+      "db_id": "concert_singer"
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "Count concerts per stadium for years 2014 or later, then take the stadium with the highest count.\n\n```sql\nSELECT s.Name, s.Capacity\nFROM stadium s\nJOIN concert c ON c.Stadium_ID = s.Stadium_ID\nWHERE CAST(c.Year AS INTEGER) >= 2014\nGROUP BY s.Stadium_ID, s.Name, s.Capacity\nORDER BY COUNT(DISTINCT c.concert_ID) DESC\nLIMIT 1\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 2306,
+    "estimated_cost_usd": 0.000191,
+    "meta": {
+      "hardness": "extra",
+      "split": "heldout",
+      "db_id": "concert_singer",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0025",
+    "input": {
+      "question": "What is the name and capacity of the stadium with the most concerts after 2013 ?",
+      "db_id": "concert_singer"
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "Count concerts with Year > 2013 per stadium, pick the stadium with the highest count, and return its name and capacity.\n\n```sql\nSELECT s.Name, s.Capacity\nFROM stadium s\nJOIN concert c ON c.Stadium_ID = s.Stadium_ID\nWHERE CAST(c.Year AS INTEGER) > 2013\nGROUP BY s.Stadium_ID, s.Name, s.Capacity\nORDER BY COUNT(*) DESC\nLIMIT 1\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1269,
+    "estimated_cost_usd": 0.000169,
+    "meta": {
+      "hardness": "extra",
+      "split": "heldout",
+      "db_id": "concert_singer",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0041",
+    "input": {
+      "question": "Find the name and location of the stadiums which some concerts happened in the years of both 2014 and 2015.",
+      "db_id": "concert_singer"
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "Stadiums hosting 2014 concerts intersected with those hosting 2015 concerts, then joined to the stadium table for name and location.\n\n```sql\nSELECT s.Name, s.Location\nFROM stadium s\nWHERE s.Stadium_ID IN (\n    SELECT Stadium_ID FROM concert WHERE Year = '2014'\n)\nAND s.Stadium_ID IN (\n    SELECT Stadium_ID FROM concert WHERE Year = '2015'\n)\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1239,
+    "estimated_cost_usd": 0.000165,
+    "meta": {
+      "hardness": "extra",
+      "split": "heldout",
+      "db_id": "concert_singer",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0042",
+    "input": {
+      "question": "What are the names and locations of the stadiums that had concerts that occurred in both 2014 and 2015?",
+      "db_id": "concert_singer"
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "Use INTERSECT to find stadium IDs having concerts in both 2014 and 2015, then join to the stadium table for the name and location.\n\n```sql\nSELECT s.Name, s.Location\nFROM stadium s\nWHERE s.Stadium_ID IN (\n  SELECT Stadium_ID FROM concert WHERE Year = '2014'\n  INTERSECT\n  SELECT Stadium_ID FROM concert WHERE Year = '2015'\n)\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1308,
+    "estimated_cost_usd": 0.000172,
+    "meta": {
+      "hardness": "extra",
+      "split": "heldout",
+      "db_id": "concert_singer",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0221",
+    "input": {
+      "question": "Which city has most number of arriving flights?",
+      "db_id": "flight_2"
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "Join FLIGHTS to AIRPORTS on DestAirport, group by city, and pick the city with the highest count of arriving flights.\n\n```sql\nSELECT a.City\nFROM FLIGHTS f\nJOIN AIRPORTS a ON f.DestAirport = a.AirportCode\nGROUP BY a.City\nORDER BY COUNT(*) DESC\nLIMIT 1\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1023,
+    "estimated_cost_usd": 0.000133,
+    "meta": {
+      "hardness": "extra",
+      "split": "heldout",
+      "db_id": "flight_2",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0225",
+    "input": {
+      "question": "What is the code of airport that has the highest number of flights?",
+      "db_id": "flight_2"
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "Count each airport's appearances as a source or destination airport across all flights, then take the code with the highest total.\n\n```sql\nSELECT code\nFROM (\n  SELECT SourceAirport AS code FROM FLIGHTS\n  UNION ALL\n  SELECT DestAirport AS code FROM FLIGHTS\n)\nWHERE code IS NOT NULL\nGROUP BY code\nORDER BY COUNT(*) DESC\nLIMIT 1\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 2472,
+    "estimated_cost_usd": 0.000189,
+    "meta": {
+      "hardness": "extra",
+      "split": "heldout",
+      "db_id": "flight_2",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0229",
+    "input": {
+      "question": "Which airline has most number of flights?",
+      "db_id": "flight_2"
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "Flights are linked to airlines via `FLIGHTS.Airline = AIRLINES.uid`, so I group flights by airline, count them, and return the airline name with the largest count.\n\n```sql\nSELECT a.Airline\nFROM AIRLINES a\nJOIN FLIGHTS f ON f.Airline = a.uid\nGROUP BY a.uid, a.Airline\nORDER BY COUNT(*) DESC\nLIMIT 1\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1613,
+    "estimated_cost_usd": 0.000174,
+    "meta": {
+      "hardness": "extra",
+      "split": "heldout",
+      "db_id": "flight_2",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0232",
+    "input": {
+      "question": "What is the abbreviation of the airilne has the fewest flights and what country is it in?",
+      "db_id": "flight_2"
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "Count flights per airline by joining FLIGHTS to AIRLINES on the airline id, then order by the flight count ascending and take the single airline with the fewest.\n\n```sql\nSELECT a.Abbreviation, a.Country\nFROM AIRLINES a\nJOIN FLIGHTS f ON f.Airline = a.uid\nGROUP BY a.uid\nORDER BY COUNT(*) ASC\nLIMIT 1\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 2177,
+    "estimated_cost_usd": 0.000202,
+    "meta": {
+      "hardness": "extra",
+      "split": "heldout",
+      "db_id": "flight_2",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0239",
+    "input": {
+      "question": "Find all airlines that have flights from airport 'CVO' but not from 'APG'.",
+      "db_id": "flight_2"
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "Airlines with a flight whose source is 'CVO', excluding those that also have a flight sourced from 'APG'.\n\n```sql\nSELECT a.Airline\nFROM AIRLINES a\nWHERE a.uid IN (SELECT Airline FROM FLIGHTS WHERE SourceAirport = 'CVO')\n  AND a.uid NOT IN (SELECT Airline FROM FLIGHTS WHERE SourceAirport = 'APG')\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1266,
+    "estimated_cost_usd": 0.000145,
+    "meta": {
+      "hardness": "extra",
+      "split": "heldout",
+      "db_id": "flight_2",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0277",
+    "input": {
+      "question": "find the name of employee who was awarded the most times in the evaluation.",
+      "db_id": "employee_hire_evaluation"
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "I'll count evaluation awards per employee, join to the employee table for the name, and return the top one.\n\n```sql\nSELECT e.Name\nFROM employee e\nJOIN evaluation ev ON e.Employee_ID = ev.Employee_ID\nGROUP BY e.Employee_ID, e.Name\nORDER BY COUNT(*) DESC\nLIMIT 1\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1015,
+    "estimated_cost_usd": 0.000147,
+    "meta": {
+      "hardness": "extra",
+      "split": "heldout",
+      "db_id": "employee_hire_evaluation",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0278",
+    "input": {
+      "question": "Which employee received the most awards in evaluations? Give me the employee name.",
+      "db_id": "employee_hire_evaluation"
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "Count the evaluation rows per employee, join to the employee table to get the name, and take the top one.\n\n```sql\nSELECT e.Name\nFROM employee e\nJOIN evaluation ev ON ev.Employee_ID = e.Employee_ID\nGROUP BY e.Employee_ID, e.Name\nORDER BY COUNT(*) DESC\nLIMIT 1\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1122,
+    "estimated_cost_usd": 0.000147,
+    "meta": {
+      "hardness": "extra",
+      "split": "heldout",
+      "db_id": "employee_hire_evaluation",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0283",
+    "input": {
+      "question": "What is the name of the shop that is hiring the largest number of employees?",
+      "db_id": "employee_hire_evaluation"
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "Count employees per shop in `hiring`, join to `shop` for the name, and return the shop with the highest count.\n\n```sql\nSELECT s.Name\nFROM shop s\nJOIN hiring h ON h.Shop_ID = s.Shop_ID\nGROUP BY s.Shop_ID, s.Name\nORDER BY COUNT(*) DESC\nLIMIT 1\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1009,
+    "estimated_cost_usd": 0.000148,
+    "meta": {
+      "hardness": "extra",
+      "split": "heldout",
+      "db_id": "employee_hire_evaluation",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0284",
+    "input": {
+      "question": "Which shop has the most employees? Give me the shop name.",
+      "db_id": "employee_hire_evaluation"
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "I'll count hires per shop by joining `hiring` to `shop`, then return the name of the shop with the highest count.\n\n```sql\nSELECT s.Name\nFROM shop s\nJOIN hiring h ON h.Shop_ID = s.Shop_ID\nGROUP BY s.Shop_ID, s.Name\nORDER BY COUNT(*) DESC\nLIMIT 1\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1002,
+    "estimated_cost_usd": 0.000149,
+    "meta": {
+      "hardness": "extra",
+      "split": "heldout",
+      "db_id": "employee_hire_evaluation",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0311",
+    "input": {
+      "question": "What is the id and type code for the template used by the most documents?",
+      "db_id": "cre_Doc_Template_Mgt"
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "Count documents per template, join to Templates for the type code, and return the template with the highest count.\n\n```sql\nSELECT T.Template_ID, T.Template_Type_Code\nFROM Templates T\nJOIN Documents D ON D.Template_ID = T.Template_ID\nGROUP BY T.Template_ID, T.Template_Type_Code\nORDER BY COUNT(*) DESC\nLIMIT 1\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": false,
+        "reason": "result differs from gold \u2014 1 rows vs gold 1 (row order checked: gold has ORDER BY)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1884,
+    "estimated_cost_usd": 0.000194,
+    "meta": {
+      "hardness": "extra",
+      "split": "heldout",
+      "db_id": "cre_Doc_Template_Mgt",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0343",
+    "input": {
+      "question": "Which template type code is used by most number of documents?",
+      "db_id": "cre_Doc_Template_Mgt"
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "Join Documents to Templates to get each document's template type code, group by the code, and return the one with the highest document count.\n\n```sql\nSELECT t.Template_Type_Code\nFROM Documents d\nJOIN Templates t ON d.Template_ID = t.Template_ID\nGROUP BY t.Template_Type_Code\nORDER BY COUNT(*) DESC\nLIMIT 1\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1147,
+    "estimated_cost_usd": 0.00016,
+    "meta": {
+      "hardness": "extra",
+      "split": "heldout",
+      "db_id": "cre_Doc_Template_Mgt",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0344",
+    "input": {
+      "question": "Return the code of the template type that is most commonly used in documents.",
+      "db_id": "cre_Doc_Template_Mgt"
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "Join Documents to Templates via Template_ID, group by Template_Type_Code, and pick the type with the highest document count.\n\n```sql\nSELECT t.Template_Type_Code\nFROM Documents d\nJOIN Templates t ON d.Template_ID = t.Template_ID\nGROUP BY t.Template_Type_Code\nORDER BY COUNT(*) DESC\nLIMIT 1\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1290,
+    "estimated_cost_usd": 0.000176,
+    "meta": {
+      "hardness": "extra",
+      "split": "heldout",
+      "db_id": "cre_Doc_Template_Mgt",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0373",
+    "input": {
+      "question": "What is the document id and name with greatest number of paragraphs?",
+      "db_id": "cre_Doc_Template_Mgt"
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "I'll count paragraphs per document, then join back to Documents to return the ID and name of the document(s) with the maximum count.\n\n```sql\nSELECT d.Document_ID, d.Document_Name\nFROM Documents d\nJOIN (\n  SELECT Document_ID, COUNT(*) AS cnt\n  FROM Paragraphs\n  GROUP BY Document_ID\n) p ON p.Document_ID = d.Document_ID\nWHERE p.cnt = (\n  SELECT MAX(cnt) FROM (\n    SELECT COUNT(*) AS cnt FROM Paragraphs GROUP BY Document_ID\n  )\n)\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1233,
+    "estimated_cost_usd": 0.000172,
+    "meta": {
+      "hardness": "extra",
+      "split": "heldout",
+      "db_id": "cre_Doc_Template_Mgt",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0374",
+    "input": {
+      "question": "Return the id and name of the document with the most paragraphs.",
+      "db_id": "cre_Doc_Template_Mgt"
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "Count paragraphs per document by grouping `Paragraphs` on `Document_ID`, then join to `Documents` to get the name and take the document with the highest count.\n\n```sql\nSELECT d.Document_ID, d.Document_Name\nFROM Documents d\nJOIN Paragraphs p ON p.Document_ID = d.Document_ID\nGROUP BY d.Document_ID, d.Document_Name\nORDER BY COUNT(p.Paragraph_ID) DESC\nLIMIT 1\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1330,
+    "estimated_cost_usd": 0.00017,
+    "meta": {
+      "hardness": "extra",
+      "split": "heldout",
+      "db_id": "cre_Doc_Template_Mgt",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0637",
+    "input": {
+      "question": "Find the series name and country of the tv channel that is playing some cartoons directed by Ben Jones and Michael Chang?",
+      "db_id": "tvshow"
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "A cartoon row has a single `Directed_by` value, so \"Ben Jones and Michael Chang\" means the channel airs cartoons by each \u2014 I intersect the channels for both directors and return the channel's series name and country.\n\n```sql\nSELECT T1.series_name, T1.Country\nFROM TV_Channel AS T1\nWHERE T1.id IN (SELECT Channel FROM cartoon WHERE Directed_by = 'Ben Jones')\n  AND T1.id IN (SELECT Channel FROM cartoon WHERE Directed_by = 'Michael Chang')\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 2997,
+    "estimated_cost_usd": 0.000244,
+    "meta": {
+      "hardness": "extra",
+      "split": "heldout",
+      "db_id": "tvshow",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0638",
+    "input": {
+      "question": "What is the series name and country of all TV channels that are playing cartoons directed by Ben Jones and cartoons directed by Michael Chang?",
+      "db_id": "tvshow"
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "Use `INTERSECT` on the cartoon table to get channel ids that have both a Ben Jones cartoon and a Michael Chang cartoon, then look up their series name and country.\n\n```sql\nSELECT series_name, Country\nFROM TV_Channel\nWHERE id IN (\n  SELECT Channel FROM cartoon WHERE Directed_by = 'Ben Jones'\n  INTERSECT\n  SELECT Channel FROM cartoon WHERE Directed_by = 'Michael Chang'\n)\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1387,
+    "estimated_cost_usd": 0.000186,
+    "meta": {
+      "hardness": "extra",
+      "split": "heldout",
+      "db_id": "tvshow",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0740",
+    "input": {
+      "question": "What is name of the country that speaks the largest number of languages?",
+      "db_id": "world_1"
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "I'll count the distinct languages per country in `countrylanguage`, take the country with the highest count, and return its name from `country`.\n\n```sql\nSELECT c.Name\nFROM country c\nJOIN countrylanguage cl ON cl.CountryCode = c.Code\nGROUP BY c.Code, c.Name\nORDER BY COUNT(DISTINCT cl.Language) DESC\nLIMIT 1\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": false,
+        "reason": "result differs from gold \u2014 1 rows vs gold 1 (row order checked: gold has ORDER BY)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1100,
+    "estimated_cost_usd": 0.000172,
+    "meta": {
+      "hardness": "extra",
+      "split": "heldout",
+      "db_id": "world_1",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0741",
+    "input": {
+      "question": "Give the name of the nation that uses the greatest amount of languages.",
+      "db_id": "world_1"
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "Count languages per country via `countrylanguage`, pick the country with the highest count, and return its name.\n\n```sql\nSELECT c.Name\nFROM country c\nJOIN countrylanguage cl ON cl.CountryCode = c.Code\nGROUP BY c.Code, c.Name\nORDER BY COUNT(*) DESC\nLIMIT 1;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": false,
+        "reason": "result differs from gold \u2014 1 rows vs gold 1 (row order checked: gold has ORDER BY)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1056,
+    "estimated_cost_usd": 0.000166,
+    "meta": {
+      "hardness": "extra",
+      "split": "heldout",
+      "db_id": "world_1",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0746",
+    "input": {
+      "question": "What are the names of nations speak both English and French?",
+      "db_id": "world_1"
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "Find countries whose code appears in countrylanguage for both English and French using two `IN` subqueries.\n\n```sql\nSELECT c.Name\nFROM country c\nWHERE c.Code IN (SELECT CountryCode FROM countrylanguage WHERE Language = 'English')\n  AND c.Code IN (SELECT CountryCode FROM countrylanguage WHERE Language = 'French');\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (6 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1328,
+    "estimated_cost_usd": 0.000183,
+    "meta": {
+      "hardness": "extra",
+      "split": "heldout",
+      "db_id": "world_1",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0747",
+    "input": {
+      "question": "Give the names of nations that speak both English and French.",
+      "db_id": "world_1"
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "Use two subqueries on `countrylanguage` to find countries that have both English and French, then return the matching country names.\n\n```sql\nSELECT Name\nFROM country\nWHERE Code IN (SELECT CountryCode FROM countrylanguage WHERE Language = 'English')\n  AND Code IN (SELECT CountryCode FROM countrylanguage WHERE Language = 'French')\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (6 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1309,
+    "estimated_cost_usd": 0.000169,
+    "meta": {
+      "hardness": "extra",
+      "split": "heldout",
+      "db_id": "world_1",
+      "sampleRows": 3
+    }
+  },
+  {
+    "id": "spider_dev_0756",
+    "input": {
+      "question": "Which language is the most popular on the Asian continent?",
+      "db_id": "world_1"
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "Sum the language percentages across all countries on the Asian continent and take the language with the highest total.\n\n```sql\nSELECT cl.Language\nFROM countrylanguage cl\nJOIN country c ON c.Code = cl.CountryCode\nWHERE c.Continent = 'Asia'\nGROUP BY cl.Language\nORDER BY SUM(cl.Percentage) DESC\nLIMIT 1;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 1453,
+    "estimated_cost_usd": 0.00018,
+    "meta": {
+      "hardness": "extra",
+      "split": "heldout",
+      "db_id": "world_1",
+      "sampleRows": 3
+    }
+  }
+]

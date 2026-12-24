@@ -103,6 +103,12 @@ object LlmProviderFactory {
             dev.openclaw.ferryman.config.ProviderType.ANTHROPIC ->
                 AnthropicProvider(config.id, config.model, config.baseUrl, apiKey)
             dev.openclaw.ferryman.config.ProviderType.OPENAI_COMPATIBLE ->
-                OpenAiCompatibleProvider(config.id, config.model, config.baseUrl, apiKey)
+                OpenAiCompatibleProvider(
+                    config.id,
+                    config.model,
+                    config.baseUrl,
+                    apiKey,
+                    reasoningEffort = config.reasoningEffort,
+                )
         }
 }

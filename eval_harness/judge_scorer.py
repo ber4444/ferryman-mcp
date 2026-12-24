@@ -20,7 +20,7 @@ RUBRIC_PATH = Path(__file__).resolve().parent / "rubric-chess.md"
 # The judge provider. Deliberately separate from the evaluated providers — a
 # judge never grades its own family (family-exclusion, see model_family()).
 # Default to OpenAI gpt-4o-mini: family `gpt` has zero overlap with the
-# configured evaluated providers (gemini / meta), so no rows are ever
+# configured evaluated providers (gemini / deepseek), so no rows are ever
 # skipped via family-exclusion. Override JUDGE_BASE_URL / JUDGE_MODEL to point
 # at any other OpenAI-compatible endpoint (a local Ollama, Azure, …).
 JUDGE_BASE_URL = os.environ.get("JUDGE_BASE_URL", "https://api.openai.com/v1")

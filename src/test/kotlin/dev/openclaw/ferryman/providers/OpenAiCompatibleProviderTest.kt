@@ -2,6 +2,7 @@ package dev.openclaw.ferryman.providers
 
 import io.ktor.client.engine.mock.MockEngine
 import io.ktor.client.engine.mock.respond
+import io.ktor.client.engine.mock.toByteArray
 import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
 import io.ktor.http.ContentType
 import io.ktor.http.HttpStatusCode
@@ -11,7 +12,9 @@ import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.Json
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertNull
+import kotlin.test.assertTrue
 
 /**
  * Tests that [OpenAiCompatibleProvider] parses the `usage` block from an
@@ -109,9 +112,28 @@ class OpenAiCompatibleProviderTest {
             assertEquals(5, result.outputTokens)
         }
 
-    private fun providerReturning(json: String): OpenAiCompatibleProvider {
+    @Test
+    fun `reasoning effort is sent only when configured`() =
+        runBlocking {
+            val bodies = mutableListOf<String>()
+            val reply = """{"choices":[{"message":{"content":"ok"}}]}"""
+            val request = CompletionRequest(system = "sys", user = "usr")
+
+            providerReturning(reply, reasoningEffort = "none", bodies = bodies).complete(request)
+            providerReturning(reply, bodies = bodies).complete(request)
+
+            assertTrue("\"reasoning_effort\":\"none\"" in bodies[0])
+            assertFalse("reasoning_effort" in bodies[1])
+        }
+
+    private fun providerReturning(
+        json: String,
+        reasoningEffort: String? = null,
+        bodies: MutableList<String> = mutableListOf(),
+    ): OpenAiCompatibleProvider {
         val mockEngine =
-            MockEngine { _ ->
+            MockEngine { request ->
+                bodies += request.body.toByteArray().decodeToString()
                 respond(
                     json,
                     HttpStatusCode.OK,
@@ -121,7 +143,12 @@ class OpenAiCompatibleProviderTest {
         val client =
             io.ktor.client.HttpClient(mockEngine) {
                 install(ContentNegotiation) {
-                    json(Json { ignoreUnknownKeys = true })
+                    json(
+                        Json {
+                            ignoreUnknownKeys = true
+                            encodeDefaults = false
+                        },
+                    )
                 }
             }
         return OpenAiCompatibleProvider(
@@ -130,6 +157,7 @@ class OpenAiCompatibleProviderTest {
             baseUrl = "http://localhost",
             apiKey = "key",
             client = client,
+            reasoningEffort = reasoningEffort,
         )
     }
 }
