@@ -2,8 +2,8 @@ import org.jlleitschuh.gradle.ktlint.reporter.ReporterType
 
 plugins {
     application
-    kotlin("jvm") version "2.3.21"
-    kotlin("plugin.serialization") version "2.3.21"
+    kotlin("jvm") version "2.4.21"
+    kotlin("plugin.serialization") version "2.4.21"
     id("org.jlleitschuh.gradle.ktlint") version "14.2.0"
     id("io.gitlab.arturbosch.detekt") version "1.23.8"
 }
@@ -23,28 +23,29 @@ kotlin {
 dependencies {
     // MCP host (client side of the protocol). Verify version at:
     // https://github.com/modelcontextprotocol/kotlin-sdk/releases
-    implementation("io.modelcontextprotocol:kotlin-sdk-client:0.14.0")
+    implementation("io.modelcontextprotocol:kotlin-sdk-client:0.17.0")
 
     // kotlinx-io — the SDK reads kotlinx.io Source/Sink; the JVM variant exposes
     // InputStream.asSource() / OutputStream.asSink() (JvmCoreKt) which we use to
     // bridge the spawned server's process streams.
-    implementation("org.jetbrains.kotlinx:kotlinx-io-core:0.9.1")
+    implementation("org.jetbrains.kotlinx:kotlinx-io-core:0.9.3")
 
-    // HTTP client + server. 3.4.3 is the version the MCP SDK 0.14.0 is built
-    // against; matching it avoids forcing two Ktor lines onto the classpath.
-    implementation("io.ktor:ktor-client-cio:3.4.3")
-    implementation("io.ktor:ktor-client-content-negotiation:3.4.3")
-    implementation("io.ktor:ktor-serialization-kotlinx-json:3.4.3")
-    implementation("io.ktor:ktor-server-core:3.4.3")
-    implementation("io.ktor:ktor-server-cio:3.4.3")
-    implementation("io.ktor:ktor-server-content-negotiation:3.4.3")
-    testImplementation("io.ktor:ktor-server-test-host:3.4.3")
-    testImplementation("io.ktor:ktor-server-sse:3.4.3")
-    testImplementation("io.ktor:ktor-client-mock:3.4.3")
+    // HTTP client + server. Keep every io.ktor artifact on one version, in the
+    // same minor line as the MCP SDK (0.17.0 is built against 3.6.1). Don't go
+    // below 3.6.2: it fixes CVE-2026-142049 and CVE-2026-142045 in the client.
+    implementation("io.ktor:ktor-client-cio:3.6.2")
+    implementation("io.ktor:ktor-client-content-negotiation:3.6.2")
+    implementation("io.ktor:ktor-serialization-kotlinx-json:3.6.2")
+    implementation("io.ktor:ktor-server-core:3.6.2")
+    implementation("io.ktor:ktor-server-cio:3.6.2")
+    implementation("io.ktor:ktor-server-content-negotiation:3.6.2")
+    testImplementation("io.ktor:ktor-server-test-host:3.6.2")
+    testImplementation("io.ktor:ktor-server-sse:3.6.2")
+    testImplementation("io.ktor:ktor-client-mock:3.6.2")
 
     // Serialization + coroutines. Versions verified on Maven Central.
-    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.9.0")
-    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.10.2")
+    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.13.0")
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0")
 
     // CLI parsing.
     implementation("com.github.ajalt.clikt:clikt:5.0.3")
@@ -53,7 +54,7 @@ dependencies {
     implementation("org.tomlj:tomlj:1.1.1")
 
     testImplementation(kotlin("test"))
-    testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.10.2")
+    testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.11.0")
 }
 
 tasks.test {
