@@ -97,18 +97,7 @@ be added there without code changes.
 For the on-device part, read my article [Why I Deleted Our On-Device LLM After
 Writing a CI Test for It](https://proandroiddev.com/testing-an-llm-agent-like-i-test-kotlin-code-50849842ead7).
 
-## How it fits together
-
-```mermaid
-flowchart LR
-    Q[Questions with<br/>known answers] --> H[Evaluation harness]
-    H -->|prompt + question| F[ferry]
-    F --> M[Gemini / Llama / GLM]
-    M -->|reply| C[Checks in code]
-    D[Replies saved by<br/>a mobile app] --> C
-    C --> S[Scorecard:<br/>accuracy, time, cost]
-    C -.optional.-> J[Second AI model<br/>grades the writing] -.-> S
-```
+## The `ferry` app
 
 `ferry` stores each prompt as a *skill*, a Markdown file under
 [`ferryman/skills/`](ferryman/skills). It can also give a model tools, such as
