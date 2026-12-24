@@ -2,24 +2,24 @@
   "_comment": "Recorded per-token pricing for providers the harness can score cost against. Every entry cites a sourceUrl and dateChecked — do not hardcode a price from memory, re-verify against the live docs before trusting it.",
   "providers": {
     "gemini": {
-      "model": "gemini-3.1-flash-lite",
+      "model": "gemini-3.5-flash-lite",
       "family": "gemini",
-      "inputPricePerMillionTokens": 0.25,
-      "outputPricePerMillionTokens": 1.50,
-      "cachedInputPricePerMillionTokens": 0.025,
+      "inputPricePerMillionTokens": 0.30,
+      "outputPricePerMillionTokens": 2.50,
+      "cachedInputPricePerMillionTokens": 0.03,
       "cachedInputNote": "context caching tier; harness uses the uncached input price by default",
       "dateChecked": "2026-12-23",
       "sourceUrl": "https://ai.google.dev/gemini-api/docs/pricing"
     },
-    "hf-llama": {
-      "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
-      "family": "llama",
-      "inputPricePerMillionTokens": 0.10,
-      "outputPricePerMillionTokens": 0.32,
-      "cachedInputPricePerMillionTokens": null,
-      "cachedInputNote": "DeepInfra direct; no input caching",
+    "deepinfra": {
+      "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "family": "deepseek",
+      "inputPricePerMillionTokens": 0.098,
+      "outputPricePerMillionTokens": 0.294,
+      "cachedInputPricePerMillionTokens": 0.00294,
+      "cachedInputNote": "cache reads cost 3% of the input price; harness uses the uncached input price by default",
       "dateChecked": "2026-12-23",
-      "sourceUrl": "https://api.deepinfra.com/models/meta-llama/Llama-3.3-70B-Instruct-Turbo"
+      "sourceUrl": "https://api.deepinfra.com/models/deepseek-ai/DeepSeek-V4.1-Flash-1214"
     }
   }
 }

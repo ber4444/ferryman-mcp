@@ -26,6 +26,8 @@ data class ProviderConfig(
     val baseUrl: String,
     val model: String,
     val apiKeyEnv: String,
+    /** Sent as `reasoning_effort` when set; null leaves the provider's own default. */
+    val reasoningEffort: String? = null,
 )
 
 enum class ProviderType { ANTHROPIC, OPENAI_COMPATIBLE }
@@ -80,6 +82,7 @@ object ConfigLoader {
                     apiKeyEnv =
                         entry.getString("apiKeyEnv")
                             ?: error("provider '$key': missing apiKeyEnv"),
+                    reasoningEffort = entry.getString("reasoningEffort"),
                 ),
             )
         }

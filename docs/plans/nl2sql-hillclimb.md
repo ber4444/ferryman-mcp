@@ -32,7 +32,7 @@ Three rules keep that sentence honest:
 ## Protocol
 
 ```bash
-P=hf-llama   # or gemini
+P=deepinfra   # or gemini
 
 # 0. Baseline on both splits, committed SKILL.md as-is.
 python eval_harness/run_scorecard.py --skill nl2sql --provider $P --tag baseline
@@ -129,3 +129,39 @@ What to know before quoting these:
 - **Work stopped on purpose.** Several of the remaining Gemini failures on the
   practice half are questions where the published answer looks wrong. Tuning the
   prompt towards those would teach it a bad answer key.
+
+### Model change
+
+Run on 2026-12-23 with the `after` prompt, unchanged. This is a comparison of models,
+not another prompt iteration. "Before" is the `after` row of each old model above.
+Held-out half, three runs each, compared with `compare_repeats.py`:
+
+| Change | Before | After | Change | 95% interval | p |
+|---|---|---|---|---|---|
+| Gemini 3.1 → 3.5 Flash-Lite | 94.0 (94, 95, 93) | 92.7 (92, 94, 92) | −1.3 | −5.3 to +2.7 | 0.64 |
+| Llama 3.3 70B → DeepSeek V4.1 Flash, reasoning off | 83.7 (85, 83, 83) | 89.3 (92, 89, 87) | +5.7 | +2.0 to +9.7 | 0.006 |
+| DeepSeek, reasoning off → on | 89.3 (92, 89, 87) | 89.0 (87, 90, 90) | −0.3 | −3.3 to +2.3 | 1.00 |
+
+Chess, 20 questions per check, three runs each:
+
+| Change | Check | Before | After | Change | 95% interval | p |
+|---|---|---|---|---|---|---|
+| Gemini 3.1 → 3.5 | Best move | 4.7 (3, 7, 4) | 8.0 (8, 6, 10) | +16.7 | −3.3 to +36.7 | 0.16 |
+| Gemini 3.1 → 3.5 | Who is winning | 5.7 (4, 7, 6) | 5.3 (5, 5, 6) | −1.7 | −8.3 to +5.0 | 1.00 |
+| Llama → DeepSeek | Best move | 0.3 (0, 0, 1) | 7.3 (7, 5, 10) | +35.0 | +21.7 to +50.0 | < 0.001 |
+| Llama → DeepSeek | Who is winning | 4.0 (2, 5, 5) | 5.7 (9, 4, 4) | +8.3 | −6.7 to +23.3 | 0.39 |
+
+- **Gemini costs more.** 39% more per SQL question and about 80% more per chess
+  question, for no proven gain. The reason to move is that 3.1 is supported only
+  until May 7, 2027 at the earliest.
+- **DeepSeek runs with `reasoningEffort = "none"`.** Reasoning on made no difference
+  to SQL accuracy, took 1.5 s instead of 0.9 s and cost about 20% more. On chess it used the
+  whole 8,192-token limit and returned a blank reply to 93 of 120 questions
+  (32, 30 and 31 in the three runs).
+- **Token prices barely predict cost.** DeepSeek's prices are slightly below Llama's.
+  It costs 14% less per SQL question but five times more per chess question,
+  because it writes far more.
+
+Files: `heldout-gemini35-*`, `heldout-deepseek-*` and `heldout-deepseek-reasoning-*` in
+`eval_harness/runs/nl2sql/`, and the same names without `heldout-` in
+`eval_harness/runs/chess/`.

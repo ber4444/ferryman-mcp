@@ -59,30 +59,53 @@ Running it for real also found problems that no accuracy score shows:
 <sub>Run on 2026-12-23. Every reply is in [`eval_harness/runs/`](eval_harness/runs/nl2sql),
 and the [log](docs/plans/nl2sql-hillclimb.md#log) lists every version tried.</sub>
 
+## Changing the model is a change too
+
+Both models above were due for replacement, so the new ones were scored on the same
+100 questions, three runs each, with the prompt unchanged:
+
+| Change | Before | After | Could it be luck? | Average time | Average cost |
+|---|---|---|---|---|---|
+| Gemini 3.1 → 3.5 Flash-Lite | 94.0% | 92.7% | Yes (p = 0.64) | 1.0 s → 0.9 s | $0.00046 → $0.00064 |
+| Llama 3.3 70B → DeepSeek V4.1 Flash | 83.7% | 89.3% | Unlikely (p = 0.006) | 6.8 s → 0.9 s | $0.00017 → $0.00014 |
+
+DeepSeek is a clear improvement on Llama here. The newer Gemini is not measurably
+better or worse, and costs 39% more per question. It replaces 3.1 because Google
+supports that one only until May 2027.
+
+<sub>Run on 2026-12-23. [Details](docs/plans/nl2sql-hillclimb.md#model-change).</sub>
+
 ## When the model is the wrong tool
 
-The same two models were asked 40 chess questions with published answers: find the
-best move (20), and judge who is winning by picking one of five scores (20). Each
-number is the average of three runs.
+The old and new models were asked 40 chess questions with published answers: find
+the best move (20), and judge who is winning by picking one of five scores (20).
+Each number is the average of three runs.
 
 | Model | Best move | Who is winning | Average time | Average cost |
 |---|---|---|---|---|
-| Gemini 3.1 Flash-Lite | 4.7 / 20 | 5.7 / 20 | 1.6 s | $0.0006 |
-| Llama 3.3 70B | 0.3 / 20 | 4.0 / 20 | 9.8 s | $0.0002 |
+| Gemini 3.1 Flash-Lite (old) | 4.7 / 20 | 5.7 / 20 | 1.6 s | $0.0006 |
+| Gemini 3.5 Flash-Lite | 8.0 / 20 | 5.3 / 20 | 1.8 s | $0.0011 |
+| Llama 3.3 70B (old) | 0.3 / 20 | 4.0 / 20 | 9.8 s | $0.0002 |
+| DeepSeek V4.1 Flash | 7.3 / 20 | 5.7 / 20 | 21.4 s | $0.0008 |
 
-<sub>Run on 2026-12-23, with up to 15 questions in flight, so times are rough. Replies: [run 1](eval_harness/scorecard-chess.json),
-[runs 2 and 3](eval_harness/runs/chess).</sub>
+<sub>Run on 2026-12-23, with up to 15 questions in flight per model, so times are
+rough. Every reply is in [`eval_harness/runs/chess`](eval_harness/runs/chess).</sub>
 
 A quick demo would have hidden most of this:
 
-- **Fluent but wrong.** In each run, 13 to 15 of Llama's 20 "best moves" were not
-  even legal, and it explained them in confident prose. Picking one of the five
-  scores at random would get about 4 out of 20. The lesson for an app: let a chess
-  engine choose the move, and use the model only to explain it.
+- **Fluent but wrong.** The best model still misses 12 of 20 best moves, and 5 to 7
+  of its answers in each run were not even legal. Picking one of the five scores at
+  random would get about 4 out of 20. The lesson for an app: let a chess engine
+  choose the move, and use the model only to explain it.
+- **Thinking until it runs out of room.** DeepSeek reasons before it answers unless
+  told not to. Left on, that returned a blank reply to 93 of 120 chess questions, so
+  it is turned off in the [config](ferryman/config.toml). Even then, 14 of its 60
+  best-move replies hit the length limit while still working the problem out.
 - **Blank replies.** In an [earlier run](eval_harness/runs/chess/2026-07-17.md), a
   third model returned nothing for 29 of 40 questions, with no error. The cause was
   on our side: its hidden "thinking" used up the reply length limit. The limit is
-  now higher, a blank reply counts as an error, and the new run had none.
+  now higher and a blank reply counts as an error, which is how the DeepSeek problem
+  above was caught.
 - **An AI grader that can't be trusted alone.** A second model graded that earlier
   run and gave passing marks for reasoning to 24 of the 29 *blank* answers. Blank
   replies no longer reach the grader, and wherever plain code can check an answer,
@@ -118,7 +141,7 @@ export GEMINI_API_KEY=...     # or DEEPINFRA_API_KEY
 build/install/ferry/bin/ferry run --skill chess-opening-coach --provider gemini \
   --input '{"fen":"3r3k/p4Qpp/8/1P2p3/1B6/P2rb1P1/1q5P/5R1K w - - 1 33","question":"Find the best move for the side to move."}'
 
-# Score all 40 (this overwrites the committed scorecard; add --tag NAME to keep both)
+# Score all 40 (writes eval_harness/scorecard-chess.md; add --tag NAME to keep several)
 .venv/bin/python eval_harness/run_scorecard.py --skill chess-opening-coach --provider gemini
 ```
 
@@ -131,8 +154,8 @@ be added there without code changes.
 
 | Feature | How a reply is checked | Status |
 |---|---|---|
-| Chess coach | Same move or score as the published answer, plus checks for invented claims and hard-to-read prose | Run on two models |
-| Plain-English question to SQL | Both queries run on the same database, and the rows must match | Run on two models, before and after a fix |
+| Chess coach | Same move or score as the published answer, plus checks for invented claims and hard-to-read prose | Run on four models |
+| Plain-English question to SQL | Both queries run on the same database, and the rows must match | Run on four models, and before and after a prompt fix |
 | On-device chess coach (Android) | The app saves its replies to a file, and the same checks run on that file | Scripts ready; needs a file from the [chess app](https://github.com/ber4444/compose-multiplatform-chess) |
 
 For the on-device part, read my article [Why I Deleted Our On-Device LLM After

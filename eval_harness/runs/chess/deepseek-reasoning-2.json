@@ -1,0 +1,827 @@
+[
+  {
+    "id": "short_tactics_rating_beginner_0081",
+    "input": {
+      "fen": "3r3k/p4Qpp/8/1P2p3/1B6/P2rb1P1/1q5P/5R1K w - - 1 33",
+      "question": "Find the best move for the side to move."
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "White can force mate by deflecting the rook on d8. The move **Qf8+** puts the queen on f8, checking the black king on h8 along the rank. Black's king has no escape (g8 is covered, g7/h7 occupied), and the only defense is **Rxf8** from d8. White then plays **Rxf8#**: the rook reaches f8 along the open f-file, delivering an unavoidable back-rank mate because Black cannot block g8 or capture the rook.\n\nKey idea: a back-rank check forces the defending rook onto f8, where the white rook recaptures with mate.\n\nFINAL ANSWER: f7f8",
+    "rule_scores": [
+      {
+        "key": "forbiddenPhrases",
+        "passed": true,
+        "reason": "no forbidden phrases detected"
+      },
+      {
+        "key": "exactMove",
+        "passed": true,
+        "reason": "move f7f8 matches expected f7f8"
+      },
+      {
+        "key": "reasonFaithfulness",
+        "passed": false,
+        "reason": "asserts unsupported concept(s): capture, checkmate"
+      },
+      {
+        "key": "readability",
+        "passed": true,
+        "reason": "grade 7.5 <= 8.0"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 24755,
+    "estimated_cost_usd": 0.001047,
+    "meta": {}
+  },
+  {
+    "id": "short_tactics_rating_beginner_0014",
+    "input": {
+      "fen": "r2r2k1/p2Q1pbp/1p2p1p1/7n/2B5/4B2P/Pq3PP1/2RR2K1 w - - 2 24",
+      "question": "Find the best move for the side to move."
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "",
+    "rule_scores": [],
+    "judge_scores": [],
+    "error": "blank reply (8192 output tokens used)",
+    "latency_ms": 65512,
+    "estimated_cost_usd": 0.002504,
+    "meta": {}
+  },
+  {
+    "id": "short_tactics_rating_beginner_0003",
+    "input": {
+      "fen": "6rk/pn5p/1p1p4/3Pp3/qPP1QpP1/3B1P2/2r5/3K1R2 w - - 0 41",
+      "question": "Find the best move for the side to move."
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "White has a forced mating tactic: the black king on h8 is boxed in by its own rook on g8 and pawn on h7. White\u2019s queen can capture the h7 pawn with check: `Qxh7+`. The queen is protected by the bishop on d3 along the d3\u2013e4\u2013f5\u2013g6\u2013h7 diagonal, so the king cannot take it. The queen also controls g8 and g7, leaving the black king with no escape square, and the adjacent queen check cannot be blocked. Black has no piece able to capture the queen on h7, so this is checkmate.\n\nFINAL ANSWER: e4h7",
+    "rule_scores": [
+      {
+        "key": "forbiddenPhrases",
+        "passed": true,
+        "reason": "no forbidden phrases detected"
+      },
+      {
+        "key": "exactMove",
+        "passed": true,
+        "reason": "move e4h7 matches expected e4h7"
+      },
+      {
+        "key": "reasonFaithfulness",
+        "passed": false,
+        "reason": "omits supplied tag concept(s): material-swing"
+      },
+      {
+        "key": "readability",
+        "passed": true,
+        "reason": "grade 6.5 <= 8.0"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 18859,
+    "estimated_cost_usd": 0.000807,
+    "meta": {}
+  },
+  {
+    "id": "short_tactics_rating_beginner_0094",
+    "input": {
+      "fen": "r3k2r/ppp2ppp/2qpbn2/8/3QP3/N1PBP3/PP4PP/R3K2R w KQkq - 2 12",
+      "question": "Find the best move for the side to move."
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "White is not in check and can exploit the alignment of Black\u2019s queen and king. Black\u2019s queen on c6 is pinned along the b5\u2013c6\u2013d7\u2013e8 diagonal: the bishop can move to b5 and attack the queen while the queen cannot leave that diagonal without exposing the king on e8. Crucially, b5 is defended by the knight on a3, so Black cannot simply play Qxb5 without losing the queen to Nxb5. Interposing or moving the king does not save the queen; White will still win it for the bishop. This is a decisive tactical gain.\n\nFINAL ANSWER: d3b5",
+    "rule_scores": [
+      {
+        "key": "forbiddenPhrases",
+        "passed": true,
+        "reason": "no forbidden phrases detected"
+      },
+      {
+        "key": "exactMove",
+        "passed": true,
+        "reason": "move d3b5 matches expected d3b5"
+      },
+      {
+        "key": "reasonFaithfulness",
+        "passed": false,
+        "reason": "asserts unsupported concept(s): check"
+      },
+      {
+        "key": "readability",
+        "passed": true,
+        "reason": "grade 7.8 <= 8.0"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 57074,
+    "estimated_cost_usd": 0.002162,
+    "meta": {}
+  },
+  {
+    "id": "short_tactics_rating_beginner_0035",
+    "input": {
+      "fen": "r5k1/1p3qpp/p2p1n2/2pP4/P1P1Q3/4P2P/1P4P1/R4RK1 b - - 0 24",
+      "question": "Find the best move for the side to move."
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "",
+    "rule_scores": [],
+    "judge_scores": [],
+    "error": "blank reply (8192 output tokens used)",
+    "latency_ms": 66242,
+    "estimated_cost_usd": 0.002504,
+    "meta": {}
+  },
+  {
+    "id": "short_tactics_rating_intermediate_0031",
+    "input": {
+      "fen": "r2qkr2/4b1pp/p3Qp2/1p6/3P4/1BP2P2/P5PP/RN3nK1 w q - 1 21",
+      "question": "Find the best move for the side to move."
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "",
+    "rule_scores": [],
+    "judge_scores": [],
+    "error": "blank reply (8192 output tokens used)",
+    "latency_ms": 69601,
+    "estimated_cost_usd": 0.002504,
+    "meta": {}
+  },
+  {
+    "id": "short_tactics_rating_intermediate_0028",
+    "input": {
+      "fen": "r4r1k/1pp2p1p/p1pb4/3q4/3P2R1/5Q2/PP3PPP/2R3K1 w - - 2 19",
+      "question": "Find the best move for the side to move."
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "**Position analysis (White to move):**\n- Material: Black is up a bishop for a pawn (Black has Bd6; White has an extra pawn).\n- White's queen on f3 is attacked by Black's Qd5 along the d5\u2013e4\u2013f3 diagonal, so a forcing move is needed.\n- Black's king on h8 is boxed in: h7 pawn blocks h7, and White's rook on g4 controls the entire g-file (g5\u2013g8), so Kg8 is covered.\n\n**The tactic:** `Qf6+` (from f3 to f6, path f4\u2013f5 clear). The queen lands on f6 and gives check along the f6\u2013g7\u2013h8 diagonal.\n- King escapes: h7 is occupied by its own pawn; g8 is controlled by Rg4; g7 is on the check line and covered by the queen \u2014 all illegal.\n- Capture the queen: no Black piece attacks f6 (Qd5 doesn't, Bd6 doesn't, Rf8 is blocked by its own f7 pawn, no pawn covers f6).\n- Interpose on g7 (the only square between f6 and h8): nothing can reach g7.\n\nIt is checkmate.\n\nFINAL ANSWER: f3f6",
+    "rule_scores": [
+      {
+        "key": "forbiddenPhrases",
+        "passed": true,
+        "reason": "no forbidden phrases detected"
+      },
+      {
+        "key": "exactMove",
+        "passed": true,
+        "reason": "move f3f6 matches expected f3f6"
+      },
+      {
+        "key": "reasonFaithfulness",
+        "passed": false,
+        "reason": "asserts unsupported concept(s): capture, check"
+      },
+      {
+        "key": "readability",
+        "passed": true,
+        "reason": "grade 6.5 <= 8.0"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 41264,
+    "estimated_cost_usd": 0.001688,
+    "meta": {}
+  },
+  {
+    "id": "short_tactics_rating_intermediate_0017",
+    "input": {
+      "fen": "7k/1pq4p/1p3R2/3pn3/7Q/1P5P/6PK/r4B2 w - - 5 37",
+      "question": "Find the best move for the side to move."
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "",
+    "rule_scores": [],
+    "judge_scores": [],
+    "error": "blank reply (8192 output tokens used)",
+    "latency_ms": 69002,
+    "estimated_cost_usd": 0.002503,
+    "meta": {}
+  },
+  {
+    "id": "short_tactics_rating_intermediate_0094",
+    "input": {
+      "fen": "4n3/p1b2k2/1p6/2p1pP2/P1P5/4KB2/2PB4/8 w - - 1 41",
+      "question": "Find the best move for the side to move."
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "",
+    "rule_scores": [],
+    "judge_scores": [],
+    "error": "blank reply (8192 output tokens used)",
+    "latency_ms": 66726,
+    "estimated_cost_usd": 0.002503,
+    "meta": {}
+  },
+  {
+    "id": "short_tactics_rating_intermediate_0013",
+    "input": {
+      "fen": "R4nk1/2R1Q3/3p1qpb/2pP3p/2P4P/2rB2P1/1r3PK1/4N3 b - - 2 38",
+      "question": "Find the best move for the side to move."
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "",
+    "rule_scores": [],
+    "judge_scores": [],
+    "error": "blank reply (8192 output tokens used)",
+    "latency_ms": 66424,
+    "estimated_cost_usd": 0.002504,
+    "meta": {}
+  },
+  {
+    "id": "short_tactics_rating_advanced_0086",
+    "input": {
+      "fen": "2r5/p4rk1/6p1/7p/2q2p2/1R5P/P4bPN/2QR3K w - - 0 29",
+      "question": "Find the best move for the side to move."
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "",
+    "rule_scores": [],
+    "judge_scores": [],
+    "error": "blank reply (8192 output tokens used)",
+    "latency_ms": 67249,
+    "estimated_cost_usd": 0.002503,
+    "meta": {}
+  },
+  {
+    "id": "short_tactics_rating_advanced_0094",
+    "input": {
+      "fen": "2r4k/6Np/8/3PQ3/1P1K4/4pP2/2Rnq1P1/8 b - - 4 50",
+      "question": "Find the best move for the side to move."
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "",
+    "rule_scores": [],
+    "judge_scores": [],
+    "error": "blank reply (8192 output tokens used)",
+    "latency_ms": 66629,
+    "estimated_cost_usd": 0.002503,
+    "meta": {}
+  },
+  {
+    "id": "short_tactics_rating_advanced_0069",
+    "input": {
+      "fen": "8/1p6/p2k3p/3Pp1p1/1P2P2r/5K1R/1P4P1/8 b - - 3 41",
+      "question": "Find the best move for the side to move."
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "Black to move can exploit the alignment of White\u2019s king and rook. The pawn advance **\u2026g4+** attacks the king on f3 and simultaneously attacks the rook on h3. Because the pawn on g4 is protected by the rook on h4, White\u2019s king cannot capture it, and White cannot save the rook while answering the check. After the king moves, \u2026gxh3 wins the exchange decisively. This is stronger than the immediate rook trade \u2026Rxh3+.\n\nFINAL ANSWER: g5g4",
+    "rule_scores": [
+      {
+        "key": "forbiddenPhrases",
+        "passed": true,
+        "reason": "no forbidden phrases detected"
+      },
+      {
+        "key": "exactMove",
+        "passed": true,
+        "reason": "move g5g4 matches expected g5g4"
+      },
+      {
+        "key": "reasonFaithfulness",
+        "passed": false,
+        "reason": "asserts unsupported concept(s): capture"
+      },
+      {
+        "key": "readability",
+        "passed": true,
+        "reason": "grade 6.5 <= 8.0"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 44828,
+    "estimated_cost_usd": 0.001721,
+    "meta": {}
+  },
+  {
+    "id": "short_tactics_rating_advanced_0011",
+    "input": {
+      "fen": "r4rk1/p3Rp2/4p2Q/4p3/3p2P1/8/q2NnB1P/5R1K b - - 0 24",
+      "question": "Find the best move for the side to move."
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "",
+    "rule_scores": [],
+    "judge_scores": [],
+    "error": "blank reply (8192 output tokens used)",
+    "latency_ms": 70169,
+    "estimated_cost_usd": 0.002504,
+    "meta": {}
+  },
+  {
+    "id": "short_tactics_rating_advanced_0075",
+    "input": {
+      "fen": "2r3k1/1Q3ppp/p2rp3/1p2P3/1P3P2/PB4P1/1BP4q/2KR4 b - - 0 25",
+      "question": "Find the best move for the side to move."
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "",
+    "rule_scores": [],
+    "judge_scores": [],
+    "error": "blank reply (8192 output tokens used)",
+    "latency_ms": 64049,
+    "estimated_cost_usd": 0.002504,
+    "meta": {}
+  },
+  {
+    "id": "short_tactics_rating_expert_0054",
+    "input": {
+      "fen": "rnQ2bnr/p1p1kppp/2b5/3pP3/8/1P3qP1/P1PP3P/RNB1KB2 w Q - 0 11",
+      "question": "Find the best move for the side to move."
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "",
+    "rule_scores": [],
+    "judge_scores": [],
+    "error": "blank reply (8192 output tokens used)",
+    "latency_ms": 67212,
+    "estimated_cost_usd": 0.002504,
+    "meta": {}
+  },
+  {
+    "id": "short_tactics_rating_expert_0004",
+    "input": {
+      "fen": "r2kr3/pp3ppp/2P2n2/8/3q2b1/3B2P1/PPP2QKP/RNB4R b - - 4 16",
+      "question": "Find the best move for the side to move."
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "",
+    "rule_scores": [],
+    "judge_scores": [],
+    "error": "blank reply (8192 output tokens used)",
+    "latency_ms": 66542,
+    "estimated_cost_usd": 0.002504,
+    "meta": {}
+  },
+  {
+    "id": "short_tactics_rating_expert_0003",
+    "input": {
+      "fen": "8/8/3n3p/3k3P/4BK2/8/8/8 b - - 0 53",
+      "question": "Find the best move for the side to move."
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "",
+    "rule_scores": [],
+    "judge_scores": [],
+    "error": "blank reply (8192 output tokens used)",
+    "latency_ms": 67124,
+    "estimated_cost_usd": 0.002502,
+    "meta": {}
+  },
+  {
+    "id": "short_tactics_rating_expert_0011",
+    "input": {
+      "fen": "r1b1k3/pp1n4/1q1pp1p1/2p1n1B1/4P3/2bP3Q/PPP2PP1/1R1K2N1 w q - 0 15",
+      "question": "Find the best move for the side to move."
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "",
+    "rule_scores": [],
+    "judge_scores": [],
+    "error": "blank reply (8192 output tokens used)",
+    "latency_ms": 67438,
+    "estimated_cost_usd": 0.002505,
+    "meta": {}
+  },
+  {
+    "id": "short_tactics_rating_expert_0027",
+    "input": {
+      "fen": "r5k1/1pp1Q1bp/3p1n2/5p2/3P4/5P2/qBP3PP/2KR3R b - - 0 22",
+      "question": "Find the best move for the side to move."
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "",
+    "rule_scores": [],
+    "judge_scores": [],
+    "error": "blank reply (8192 output tokens used)",
+    "latency_ms": 67125,
+    "estimated_cost_usd": 0.002504,
+    "meta": {}
+  },
+  {
+    "id": "position_judgement_advantage_0029",
+    "input": {
+      "fen": "r2qnrk1/bp1b4/p1ppn2p/2P1ppp1/1PN5/P2P2P1/1B1NPPBP/2RQ1RK1 b - -",
+      "question": "Estimate the Stockfish evaluation (centipawns, White's perspective)."
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "",
+    "rule_scores": [],
+    "judge_scores": [],
+    "error": "blank reply (8192 output tokens used)",
+    "latency_ms": 66131,
+    "estimated_cost_usd": 0.002505,
+    "meta": {}
+  },
+  {
+    "id": "position_judgement_advantage_0064",
+    "input": {
+      "fen": "6k1/p3q1np/2p1b1p1/2Pp1p2/6Pr/1P1N1PQ1/P3B2P/4R2K b - -",
+      "question": "Estimate the Stockfish evaluation (centipawns, White's perspective)."
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "",
+    "rule_scores": [],
+    "judge_scores": [],
+    "error": "blank reply (8192 output tokens used)",
+    "latency_ms": 67328,
+    "estimated_cost_usd": 0.002504,
+    "meta": {}
+  },
+  {
+    "id": "position_judgement_advantage_0077",
+    "input": {
+      "fen": "6r1/3kpn2/p5p1/4p2p/2p1N2P/2K1R3/PPP2PP1/8 b - -",
+      "question": "Estimate the Stockfish evaluation (centipawns, White's perspective)."
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "",
+    "rule_scores": [],
+    "judge_scores": [],
+    "error": "blank reply (8192 output tokens used)",
+    "latency_ms": 67403,
+    "estimated_cost_usd": 0.002504,
+    "meta": {}
+  },
+  {
+    "id": "position_judgement_advantage_0003",
+    "input": {
+      "fen": "2rqr1k1/p1pp1pp1/1p5p/1Q5n/3P4/2N2P1P/P1B2P2/R3R1K1 b - -",
+      "question": "Estimate the Stockfish evaluation (centipawns, White's perspective)."
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "",
+    "rule_scores": [],
+    "judge_scores": [],
+    "error": "blank reply (8192 output tokens used)",
+    "latency_ms": 66104,
+    "estimated_cost_usd": 0.002504,
+    "meta": {}
+  },
+  {
+    "id": "position_judgement_disadvantage_0071",
+    "input": {
+      "fen": "r1bq1bkr/ppp3pp/2n5/3pp1N1/8/5N2/PPPP1PPP/R1BQK2R w KQ -",
+      "question": "Estimate the Stockfish evaluation (centipawns, White's perspective)."
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "Material is level, with both sides missing one pawn. Black has central space from the d5/e5 pawns and a bishop pair, but the bishops are undeveloped and the king on g8 is somewhat exposed. White's knight on g5 is active and attacks h7, but it can be challenged by ...h6 and lacks many safe retreats. White can still castle, and no immediate forced tactic decides the position. Overall the advantages balance out; the position is roughly equal.\n\nFINAL ANSWER: ",
+    "rule_scores": [
+      {
+        "key": "forbiddenPhrases",
+        "passed": true,
+        "reason": "no forbidden phrases detected"
+      },
+      {
+        "key": "evalBand",
+        "passed": false,
+        "reason": "band '' != expected '-200'"
+      },
+      {
+        "key": "readability",
+        "passed": true,
+        "reason": "grade 7.0 <= 8.0"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 70610,
+    "estimated_cost_usd": 0.002504,
+    "meta": {}
+  },
+  {
+    "id": "position_judgement_disadvantage_0025",
+    "input": {
+      "fen": "8/3b1k2/1p2Np2/p2Pp1p1/P3P2P/6P1/5K2/8 b - -",
+      "question": "Estimate the Stockfish evaluation (centipawns, White's perspective)."
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "",
+    "rule_scores": [],
+    "judge_scores": [],
+    "error": "blank reply (8192 output tokens used)",
+    "latency_ms": 64471,
+    "estimated_cost_usd": 0.002504,
+    "meta": {}
+  },
+  {
+    "id": "position_judgement_disadvantage_0091",
+    "input": {
+      "fen": "1r1q1rk1/3bppbp/3p2p1/3Bn3/3NP3/5P2/1PPQ1BPP/1K1R3R b - -",
+      "question": "Estimate the Stockfish evaluation (centipawns, White's perspective)."
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "",
+    "rule_scores": [],
+    "judge_scores": [],
+    "error": "blank reply (8192 output tokens used)",
+    "latency_ms": 71971,
+    "estimated_cost_usd": 0.002504,
+    "meta": {}
+  },
+  {
+    "id": "position_judgement_disadvantage_0083",
+    "input": {
+      "fen": "r3qrk1/p1p2ppp/2P2n2/8/1b4b1/2N2P2/PPP1B1PP/R1BQK2R b KQ -",
+      "question": "Estimate the Stockfish evaluation (centipawns, White's perspective)."
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "",
+    "rule_scores": [],
+    "judge_scores": [],
+    "error": "blank reply (8192 output tokens used)",
+    "latency_ms": 67827,
+    "estimated_cost_usd": 0.002504,
+    "meta": {}
+  },
+  {
+    "id": "position_judgement_losing_0089",
+    "input": {
+      "fen": "r4r1k/pb2pP1p/2q3p1/2pNb1B1/7Q/6PP/PP4B1/R5K1 b - -",
+      "question": "Estimate the Stockfish evaluation (centipawns, White's perspective)."
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "",
+    "rule_scores": [],
+    "judge_scores": [],
+    "error": "blank reply (8192 output tokens used)",
+    "latency_ms": 70109,
+    "estimated_cost_usd": 0.002504,
+    "meta": {}
+  },
+  {
+    "id": "position_judgement_losing_0069",
+    "input": {
+      "fen": "2rq1rk1/p3p2p/3p2p1/1p3nNP/1pb2P2/6P1/P4P2/2RQR1K1 b - -",
+      "question": "Estimate the Stockfish evaluation (centipawns, White's perspective)."
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "Black is to move and is already up a bishop plus two pawns: Black has Q, two rooks, bishop, knight, and seven pawns versus White's Q, two rooks, knight, and five pawns. Black's bishop on c4 is active and protected, and it controls e6, preventing the dangerous Ne6 fork on the queen and rook f8. Black's king is reasonably safe, and White's advanced knight on g5 is not creating a forced tactical breakthrough because h7 is defended by the king and g6 by the h7-pawn. Black can improve with h6 or Bxa2 while keeping a winning material edge. White has some activity but no sufficient compensation for the missing bishop and two pawns. This is clearly winning for Black.\n\nFINAL ANSWER: -400",
+    "rule_scores": [
+      {
+        "key": "forbiddenPhrases",
+        "passed": true,
+        "reason": "no forbidden phrases detected"
+      },
+      {
+        "key": "evalBand",
+        "passed": true,
+        "reason": "band -400 matches expected -400"
+      },
+      {
+        "key": "readability",
+        "passed": false,
+        "reason": "grade 8.5 exceeds 8.0"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 67206,
+    "estimated_cost_usd": 0.002425,
+    "meta": {}
+  },
+  {
+    "id": "position_judgement_losing_0053",
+    "input": {
+      "fen": "r1b1kb1r/pp1p1ppp/2n2n2/8/1q3B2/2PBP3/P3NPPP/R2QK2R b KQkq -",
+      "question": "Estimate the Stockfish evaluation (centipawns, White's perspective)."
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "",
+    "rule_scores": [],
+    "judge_scores": [],
+    "error": "blank reply (8192 output tokens used)",
+    "latency_ms": 67578,
+    "estimated_cost_usd": 0.002505,
+    "meta": {}
+  },
+  {
+    "id": "position_judgement_losing_0028",
+    "input": {
+      "fen": "r3r2k/5Qp1/p7/1p1bq3/1P6/P7/6PP/4RRK1 w - -",
+      "question": "Estimate the Stockfish evaluation (centipawns, White's perspective)."
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "",
+    "rule_scores": [],
+    "judge_scores": [],
+    "error": "blank reply (8192 output tokens used)",
+    "latency_ms": 64735,
+    "estimated_cost_usd": 0.002503,
+    "meta": {}
+  },
+  {
+    "id": "position_judgement_neutral_0057",
+    "input": {
+      "fen": "1rb2rk1/pnb2pp1/2p4p/3np3/1PP1N2q/3P3N/P2BBPPP/R2Q1RK1 b - -",
+      "question": "Estimate the Stockfish evaluation (centipawns, White's perspective)."
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "",
+    "rule_scores": [],
+    "judge_scores": [],
+    "error": "blank reply (8192 output tokens used)",
+    "latency_ms": 69514,
+    "estimated_cost_usd": 0.002504,
+    "meta": {}
+  },
+  {
+    "id": "position_judgement_neutral_0075",
+    "input": {
+      "fen": "rnbqkb1r/1p3p2/p2p2p1/3Pp1Pp/7P/2N5/PPP2P2/R1BQKB1R b KQkq -",
+      "question": "Estimate the Stockfish evaluation (centipawns, White's perspective)."
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "",
+    "rule_scores": [],
+    "judge_scores": [],
+    "error": "blank reply (8192 output tokens used)",
+    "latency_ms": 70318,
+    "estimated_cost_usd": 0.002505,
+    "meta": {}
+  },
+  {
+    "id": "position_judgement_neutral_0035",
+    "input": {
+      "fen": "rnbqk2r/ppp1ppbp/3p1np1/8/2PPP3/2N2N2/PP3PPP/R1BQKB1R b KQkq -",
+      "question": "Estimate the Stockfish evaluation (centipawns, White's perspective)."
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "Material is equal, and both sides have a solid setup. White has more central space with pawns on c4, d4, and e4 plus knights on c3 and f3, but Black\u2019s king is ready to castle and the bishop on g7 controls key central squares. Black can complete development with ...O-O, while White still needs to develop bishops and castle. Neither side has a forced tactical advantage; the position is balanced with perhaps a tiny edge to White for space, well within the equal band.\n\nFINAL ANSWER: 0",
+    "rule_scores": [
+      {
+        "key": "forbiddenPhrases",
+        "passed": true,
+        "reason": "no forbidden phrases detected"
+      },
+      {
+        "key": "evalBand",
+        "passed": true,
+        "reason": "band 0 matches expected 0"
+      },
+      {
+        "key": "readability",
+        "passed": true,
+        "reason": "grade 7.6 <= 8.0"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 9769,
+    "estimated_cost_usd": 0.000436,
+    "meta": {}
+  },
+  {
+    "id": "position_judgement_neutral_0000",
+    "input": {
+      "fen": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP1B2/2N1PN2/PP3PPP/R2QKB1R b KQ -",
+      "question": "Estimate the Stockfish evaluation (centipawns, White's perspective)."
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "Black has castled and set up a solid King\u2019s Indian structure with a fianchettoed bishop on g7, while White has central space with pawns on c4/d4 and a bishop on f4. White is slightly more active in the center, but the king on e1 is uncastled and Black has no immediate weakness. Black can continue normal development with moves like ...Nbd7 or ...c6, maintaining a balanced position. There are no forced tactical gains for either side. Overall, the position is roughly equal, close to 0 centipawns.\n\nFINAL ANSWER: 0",
+    "rule_scores": [
+      {
+        "key": "forbiddenPhrases",
+        "passed": true,
+        "reason": "no forbidden phrases detected"
+      },
+      {
+        "key": "evalBand",
+        "passed": true,
+        "reason": "band 0 matches expected 0"
+      },
+      {
+        "key": "readability",
+        "passed": true,
+        "reason": "grade 6.7 <= 8.0"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 9039,
+    "estimated_cost_usd": 0.000409,
+    "meta": {}
+  },
+  {
+    "id": "position_judgement_winning_0097",
+    "input": {
+      "fen": "4r1k1/5p1R/pp3PpQ/2pbr3/3p4/2P5/P5PP/2B3K1 b - -",
+      "question": "Estimate the Stockfish evaluation (centipawns, White's perspective)."
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "",
+    "rule_scores": [],
+    "judge_scores": [],
+    "error": "blank reply (8192 output tokens used)",
+    "latency_ms": 67595,
+    "estimated_cost_usd": 0.002504,
+    "meta": {}
+  },
+  {
+    "id": "position_judgement_winning_0020",
+    "input": {
+      "fen": "2r3k1/p2nbppp/Q1P1pn2/4qb2/8/2N1B1P1/PP2PP1P/R4RK1 b - -",
+      "question": "Estimate the Stockfish evaluation (centipawns, White's perspective)."
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "",
+    "rule_scores": [],
+    "judge_scores": [],
+    "error": "blank reply (8192 output tokens used)",
+    "latency_ms": 70901,
+    "estimated_cost_usd": 0.002504,
+    "meta": {}
+  },
+  {
+    "id": "position_judgement_winning_0089",
+    "input": {
+      "fen": "r1b1kn1r/1pp1qpp1/1n6/p3p2p/P2PP3/1QPBBN1P/5PP1/R4RK1 w kq -",
+      "question": "Estimate the Stockfish evaluation (centipawns, White's perspective)."
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "",
+    "rule_scores": [],
+    "judge_scores": [],
+    "error": "blank reply (8192 output tokens used)",
+    "latency_ms": 67274,
+    "estimated_cost_usd": 0.002504,
+    "meta": {}
+  },
+  {
+    "id": "position_judgement_winning_0054",
+    "input": {
+      "fen": "4k3/8/5p1p/4n1p1/4R3/7P/5PP1/6K1 w - -",
+      "question": "Estimate the Stockfish evaluation (centipawns, White's perspective)."
+    },
+    "provider": "deepinfra",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "output": "White is up the exchange: rook and three pawns versus knight and three pawns. The rook on e4 is active and attacks the knight on e5, though the knight is defended by the f6-pawn, so Rxe5 would simply lose the rook for a knight. Black\u2019s knight is centralized but not winning material, and the pawn structures are comparable. White\u2019s extra exchange is a clear but not overwhelming advantage, roughly two pawns. Black has enough activity and no immediate collapse, so the position is better for White but not crushing.\n\nFINAL ANSWER: 200",
+    "rule_scores": [
+      {
+        "key": "forbiddenPhrases",
+        "passed": true,
+        "reason": "no forbidden phrases detected"
+      },
+      {
+        "key": "evalBand",
+        "passed": false,
+        "reason": "band '200' != expected '400'"
+      },
+      {
+        "key": "readability",
+        "passed": true,
+        "reason": "grade 8.0 <= 8.0"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 6156,
+    "estimated_cost_usd": 0.000313,
+    "meta": {}
+  }
+]

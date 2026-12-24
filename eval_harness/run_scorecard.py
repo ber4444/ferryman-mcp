@@ -230,14 +230,14 @@ def enumerate_providers() -> list[str]:
         return list(config.get("providers", {}).keys())
     except (FileNotFoundError, ImportError, Exception):
         # Graceful fallback — never crash the harness on config read.
-        return ["gemini", "hf-llama"]
+        return ["gemini", "deepinfra"]
 
 
 # When running --all-providers, run the most reliable first so an interrupted
 # run still leaves the good providers' results on disk (incremental writes
 # fire after each provider). Gemini is last because it rate-limits hardest.
 # Providers not listed here sort after the known ones, preserving config order.
-_PROVIDER_RUN_ORDER = ["hf-llama", "gemini"]
+_PROVIDER_RUN_ORDER = ["deepinfra", "gemini"]
 
 
 def order_providers(providers: list[str]) -> list[str]:

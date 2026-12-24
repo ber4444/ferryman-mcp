@@ -80,6 +80,8 @@ name the variable, never the value.
 
 1. Add a `[providers.<id>]` table to `ferryman/config.toml` with `type`,
    `baseUrl`, `model` and `apiKeyEnv`. For an OpenAI-compatible API, that's all.
+   Optional: `reasoningEffort`, sent as `reasoning_effort`. `"none"` stops models
+   that reason by default, which can otherwise return blank replies.
 2. For a different API, implement it in `providers/` and add it to
    `LlmProviderFactory`.
 3. Add its price to `eval_harness/pricing.json`, or its cost shows as blank.

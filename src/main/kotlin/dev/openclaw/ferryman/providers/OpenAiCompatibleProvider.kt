@@ -37,6 +37,7 @@ class OpenAiCompatibleProvider(
     private val baseUrl: String,
     private val apiKey: String,
     private val client: HttpClient = defaultClient(),
+    private val reasoningEffort: String? = null,
 ) : LlmProvider {
     override suspend fun complete(request: CompletionRequest): CompletionResult {
         val payload = buildChatRequest(request)
@@ -155,6 +156,7 @@ class OpenAiCompatibleProvider(
             model = model,
             messages = messages,
             tools = tools.ifEmpty { null },
+            reasoningEffort = reasoningEffort,
         )
     }
 
@@ -186,6 +188,8 @@ private data class ChatCompletionRequest(
     val messages: List<ChatMessage>,
     val tools: List<ToolDef>? = null,
     @SerialName("tool_choice") val toolChoice: String? = null,
+    // "none" stops models that reason by default, where the endpoint supports it.
+    @SerialName("reasoning_effort") val reasoningEffort: String? = null,
     // Covers hidden reasoning as well as the visible reply. At 2048, one
     // reasoning model spent the whole limit reasoning and returned a blank reply on 29 of 40 cases.
     @EncodeDefault @SerialName("max_tokens") val maxTokens: Int = 8192,
