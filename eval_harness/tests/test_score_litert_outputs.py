@@ -239,3 +239,15 @@ def test_score_file_clean_output_passes_all_three(tmp_path):
     assert r["faithfulness_passed"], r["faithfulness_reason"]
     assert r["piece_type_passed"], r["piece_type_reason"]
     assert r["honesty_passed"], r["honesty_reason"]
+
+
+def test_score_file_blank_reply_fails_every_check(tmp_path):
+    """A pawn move is the worst case: piece name optional, no phrase to forbid."""
+    record = _synthetic_record(
+        "opening-blank", output="<think>still going", uci="e2e4", tags=[],
+        fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    )
+    path = tmp_path / "litert-outputs.json"
+    path.write_text(json.dumps([record]))
+    (r,) = slo.score_file(path)
+    assert not (r["faithfulness_passed"] or r["piece_type_passed"] or r["honesty_passed"])

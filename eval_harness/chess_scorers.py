@@ -1,8 +1,7 @@
 """
 Deterministic chess scorers for the chess-opening-coach skill.
 
-Unlike the company-research rule scorers (positive-presence + citation checks),
-these are **objective exact-match** scorers: the golden set (ChessQA-derived)
+These are **objective exact-match** scorers: the golden set (ChessQA-derived)
 carries a single `correctAnswer` per case, and the model's answer is extracted
 via the `FINAL ANSWER:` contract and compared. No judge, no substring fuzziness
 — this is the maturity floor the chess-app repo's concept-substring scorer lacks.
@@ -23,9 +22,9 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 
-# Reused from rule_scorers so both skills share one verdict shape and the
+# Shared by every skill so there is one verdict shape and the
 # scorecard renderer needs no per-skill branching.
-from eval_harness.rule_scorers import ScoreResult
+from eval_harness.score_result import ScoreResult
 
 
 # --- the FINAL ANSWER extraction contract (ported from ChessQA) -------------
@@ -470,8 +469,8 @@ def score_for_case(output: str, case: dict) -> list[ScoreResult]:
     Run the correct exact-match scorer for the case's answer format, plus the
     always-on forbidden-phrase gate. UCI (best-move) cases additionally get the
     reason-faithfulness scorer, since they are the ones with a move — and thus
-    a tag set — to be faithful to. Mirrors rule_scorers.score_all's shape so
-    run_scorecard can treat both skills uniformly.
+    a tag set — to be faithful to. Returns the same shape as
+    every other skill's scorer so run_scorecard can treat them uniformly.
     """
     results: list[ScoreResult] = [score_forbidden_phrases(output, case)]
     fmt = case.get("answerFormat")

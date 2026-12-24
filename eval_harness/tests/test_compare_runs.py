@@ -70,3 +70,11 @@ def test_main_reads_two_snapshots(tmp_path, capsys):
     assert compare_runs.main([str(b), str(a), "--out", str(tmp_path / "cmp.md")]) == 0
     assert "+100 pp" in capsys.readouterr().out
     assert (tmp_path / "cmp.md").exists()
+
+
+def test_blank_reply_is_compared_as_a_miss_not_dropped():
+    """Dropping blanks would hide a prompt that made the model stop answering."""
+    before = [_row("a", True), _row("b", False, error="blank reply")]
+    after = [_row("a", False, error="blank reply (2048 output tokens used)"), _row("b", True)]
+    (cmp,) = compare_runs.compare(before, after, "executionAccuracy")
+    assert cmp.errored == 0 and (cmp.total.fixed_ids, cmp.total.broke_ids) == (["b"], ["a"])

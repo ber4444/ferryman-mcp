@@ -3,6 +3,10 @@
 Generated: 2026-07-17 10:35:03
 Cases: 120
 
+> **Out of date.** 29 of the 40 zai-glm replies in this run are blank, because they
+> hit a reply length limit that has since been raised. Their pass marks below,
+> including the AI judge's, mean nothing. Blank replies now count as errors.
+
 ## Rule-scorer results
 
 | Case | Provider | Pass rate | Failed checks | Latency | Cost |

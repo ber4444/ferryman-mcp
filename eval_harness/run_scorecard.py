@@ -11,8 +11,8 @@ Usage:
                                                               # scorecard-nl2sql.baseline.{md,json}
 
 Output:
-    eval_harness/scorecard.md  — human-readable scorecard
-    eval_harness/scorecard.json — machine-readable results
+    eval_harness/scorecard-<skill>.md   — human-readable scorecard
+    eval_harness/scorecard-<skill>.json — machine-readable results
 
 The scorecard is regenerated on every run with real numbers from real
 invocations. No placeholder rows, no fabricated deltas — the hard rule.
@@ -34,23 +34,19 @@ from typing import Callable
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
     from eval_harness import invoke as invoke_mod
-    from eval_harness import rule_scorers
     from eval_harness import chess_scorers
     from eval_harness import nl2sql_scorers
+    from eval_harness.score_result import BLANK_REPLY, is_blank_reply
 else:
     from . import invoke as invoke_mod
-    from . import rule_scorers
     from . import chess_scorers
     from . import nl2sql_scorers
+    from .score_result import BLANK_REPLY, is_blank_reply
 
 _GOLDEN_DIR = Path(__file__).resolve().parent / "golden"
-GOLDEN_PATH = _GOLDEN_DIR / "golden_set.json"
-SCORECARD_MD = Path(__file__).resolve().parent / "scorecard.md"
-SCORECARD_JSON = Path(__file__).resolve().parent / "scorecard.json"
 
-# Default skill id when --skill is not given. Preserved for backward
-# compatibility — the company-research harness runs unchanged with no args.
-DEFAULT_SKILL = "company-role-research"
+# Default skill id when --skill is not given.
+DEFAULT_SKILL = "chess-opening-coach"
 
 
 @dataclass
@@ -68,12 +64,10 @@ class SkillSpec:
     golden_path: Path
     scorecard_md: Path
     scorecard_json: Path
-    # (scorer_callable, case) -> list[ScoreResult]. Mirrors rule_scorers.score_all's shape.
+    # (scorer_callable, case) -> list[ScoreResult].
     scorer: Callable[[str, dict], list]
-    # The claim-like field the scorer reads from each case. company-research uses
-    # expectedClaims; chess uses the whole case (correctAnswer lives on the case).
-    # Kept as a label for the scorecard, not a behavioral branch.
-    # None means the skill has no judge layer: --judge records a skip.
+    # The rubric the judge grades against. None means the skill has no judge
+    # layer: --judge records a skip.
     rubric_path: Path | None = None
     # Derives the payload sent to the skill from a golden case. Default: the
     # case's own `input`. nl2sql renders the database schema here at run time,
@@ -94,17 +88,6 @@ class SkillSpec:
 # Registry of evaluable skills. Adding a skill is: add a SKILL.md, a golden set,
 # a scorer module, and one entry here.
 _SKILL_SPECS: dict[str, SkillSpec] = {
-    "company-role-research": SkillSpec(
-        name="company-role-research",
-        skill_id="company-role-research",
-        golden_path=_GOLDEN_DIR / "golden_set.json",
-        scorecard_md=Path(__file__).resolve().parent / "scorecard.md",
-        scorecard_json=Path(__file__).resolve().parent / "scorecard.json",
-        scorer=lambda output, case: rule_scorers.score_all(
-            output, case["expectedClaims"], case_input=case.get("input", {})
-        ),
-        rubric_path=Path(__file__).resolve().parent / "rubric.md",
-    ),
     "chess-opening-coach": SkillSpec(
         name="chess-opening-coach",
         skill_id="chess-opening-coach",
@@ -133,7 +116,7 @@ _SKILL_SPECS: dict[str, SkillSpec] = {
 
 
 def get_skill_spec(name: str | None) -> SkillSpec:
-    """Resolve a skill name to its spec, defaulting to company-role-research."""
+    """Resolve a skill name to its spec, defaulting to DEFAULT_SKILL."""
     return _SKILL_SPECS[name or DEFAULT_SKILL]
 
 
@@ -161,7 +144,7 @@ class CaseResult:
         return sum(1 for s in self.rule_scores if s["passed"]) / len(self.rule_scores)
 
 
-def load_golden(path: Path = GOLDEN_PATH) -> list[dict]:
+def load_golden(path: Path) -> list[dict]:
     with path.open() as f:
         return json.load(f)
 
@@ -183,7 +166,8 @@ def rescore_judge(results: list[CaseResult], spec: "SkillSpec | None" = None) ->
     """Re-run only the judge scorer over captured outputs.
 
     Rule scores, latency, cost, and the captured ``output`` text are preserved
-    as-is — only ``judge_scores`` is recomputed. This costs N judge calls (one
+    as-is — only ``judge_scores`` is recomputed (blank replies in old scorecards
+    are also marked as errors). This costs N judge calls (one
     per row) and zero provider calls, vs. a full ``--judge`` re-run which
     re-pays for both. Use it when only the judge config changed (model swap,
     rubric edit, a botched key) and the underlying generations are still valid.
@@ -194,11 +178,12 @@ def rescore_judge(results: list[CaseResult], spec: "SkillSpec | None" = None) ->
     """
     spec = spec or get_skill_spec(DEFAULT_SKILL)
     for r in results:
-        # judge() reads case["input"] and case["expectedClaims"] (company) /
-        # case fields (chess). The captured row's `input` + `id` are enough;
-        # expectedClaims isn't used by the judge prompt for chess, and for
-        # company-research the judge reads ground truth from the case dict —
-        # which the stored input doesn't carry. Load the golden case to restore
+        # Scorecards written before blank replies counted as errors.
+        if not r.error and is_blank_reply(r.output):
+            r.error = _blank_reply_error()
+            r.rule_scores = []
+        # The judge reads ground truth (e.g. correctAnswer) from the case dict,
+        # which the captured row doesn't carry. Load the golden case to restore
         # it so the judge sees the same ground truth the original run did.
         case = {"id": r.id, "input": r.input}
         golden_case = _find_golden_case(spec.golden_path, r.id)
@@ -311,14 +296,17 @@ def estimate_cost(result: invoke_mod.InvocationResult, pricing: dict) -> float |
 def run_one(case: dict, provider: str | None, mode: str, spec: SkillSpec | None = None) -> CaseResult:
     """Invoke the skill for one case and apply its scorers.
 
-    [spec] selects the skill + scorer; defaults to company-role-research so the
-    pre-existing call sites (and the harness's backward-compat contract) are
-    unchanged.
+    [spec] selects the skill + scorer; defaults to DEFAULT_SKILL.
     """
     spec = spec or get_skill_spec(DEFAULT_SKILL)
     skill_input = spec.build_input(case) if spec.build_input else case["input"]
     result = invoke_mod.invoke(skill_input, skill=spec.skill_id, provider=provider, mode=mode)
-    rule_scores = [s.as_dict() for s in spec.scorer(result.output, case)]
+    error = result.error
+    if not error and is_blank_reply(result.output):
+        error = _blank_reply_error(result.output_tokens)
+    # An errored row gets no rule scores: a check that looks for bad content
+    # (forbiddenPhrases) would otherwise "pass" on no content at all.
+    rule_scores = [] if error else [s.as_dict() for s in spec.scorer(result.output, case)]
     pricing = load_pricing()
     return CaseResult(
         id=case["id"],
@@ -327,11 +315,17 @@ def run_one(case: dict, provider: str | None, mode: str, spec: SkillSpec | None 
         model=result.model,
         output=result.output,
         rule_scores=rule_scores,
-        error=result.error,
+        error=error,
         latency_ms=result.latency_ms,
         estimated_cost_usd=estimate_cost(result, pricing),
         meta=_case_meta(case, spec),
     )
+
+
+def _blank_reply_error(output_tokens: int | None = None) -> str:
+    """Tokens billed with no text usually mean the reply hit the token limit
+    while the model was still reasoning, so the count is part of the message."""
+    return f"{BLANK_REPLY} ({output_tokens} output tokens used)" if output_tokens else BLANK_REPLY
 
 
 def _case_meta(case: dict, spec: SkillSpec) -> dict[str, object]:
@@ -362,7 +356,7 @@ def run_all(
     partial scorecard is always on disk if the run is interrupted later.
 
     [spec] selects the skill + scorer + output paths; defaults to
-    company-role-research.
+    DEFAULT_SKILL.
     """
     spec = spec or get_skill_spec(DEFAULT_SKILL)
     results: list[CaseResult] = []
@@ -428,8 +422,8 @@ def _judge_if_available(case_result: CaseResult, case: dict, spec: SkillSpec | N
         return [{"key": "_judge", "passed": False, "reason": "judge deps not installed (pip install -e .[judge])"}]
     try:
         # Pass the evaluated model so the judge can enforce family-exclusion
-        # (a judge never grades its own family), and the skill's rubric so chess
-        # is judged against the chess rubric, not the company-research one.
+        # (a judge never grades its own family), and the skill's rubric so it
+        # is judged against its own criteria.
         verdicts = judge_scorer.judge(
             case_result.output,
             case,
@@ -493,7 +487,7 @@ def _render_headline(results: list[CaseResult], spec: SkillSpec) -> list[str]:
         "",
         f"## Headline: {key}",
         "",
-        "Errored rows (provider timeouts, transport failures) count as misses.",
+        "Errored rows (blank replies, provider timeouts, transport failures) count as misses.",
         "",
         "| Provider | Passed | Rate | 95% CI | Errored |",
         "|---|---|---|---|---|",
@@ -533,6 +527,12 @@ def print_headline(results: list[CaseResult], spec: SkillSpec) -> None:
         print(f"  {spec.headline_key} [{provider_id}]: {k}/{n} = {k / n:.1%} (95% CI {lo:.1%}–{hi:.1%})")
 
 
+def _table_cell(text: str, limit: int = 80) -> str:
+    """One line, with no pipes, so an error message can't break the table."""
+    flat = " ".join(text.split()).replace("|", "/")
+    return flat if len(flat) <= limit else flat[: limit - 1] + "…"
+
+
 def _render_markdown(results: list[CaseResult], *, use_judge: bool, spec: SkillSpec | None = None) -> str:
     spec = spec or get_skill_spec(DEFAULT_SKILL)
     pricing = load_pricing()
@@ -553,7 +553,7 @@ def _render_markdown(results: list[CaseResult], *, use_judge: bool, spec: SkillS
         cost = f"${r.estimated_cost_usd:.4f}" if r.estimated_cost_usd is not None else "—"
         lines.append(
             f"| {r.id} | {r.provider} | {r.rule_pass_rate:.0%} | "
-            f"{', '.join(failed) or '—'} | {latency} | {cost} |",
+            f"{_table_cell(r.error) if r.error else ', '.join(failed) or '—'} | {latency} | {cost} |",
         )
     overall = sum(r.rule_pass_rate for r in results) / max(len(results), 1)
     lines.append("")
@@ -562,8 +562,8 @@ def _render_markdown(results: list[CaseResult], *, use_judge: bool, spec: SkillS
     lines.append("")
     lines.append("## Per-provider summary")
     lines.append("")
-    lines.append("| Provider | Cases | Mean pass rate | Mean latency | Mean cost | Pricing date |")
-    lines.append("|---|---|---|---|---|---|")
+    lines.append("| Provider | Cases | Errors | Mean pass rate | Mean latency | Mean cost | Pricing date |")
+    lines.append("|---|---|---|---|---|---|---|")
     for provider_id in sorted({r.provider for r in results}):
         prov_results = [r for r in results if r.provider == provider_id]
         mean_pass = sum(r.rule_pass_rate for r in prov_results) / len(prov_results)
@@ -573,7 +573,7 @@ def _render_markdown(results: list[CaseResult], *, use_judge: bool, spec: SkillS
         mean_cost = f"${sum(costs) / len(costs):.4f}" if costs else "—"
         date_checked = pricing.get(provider_id, {}).get("dateChecked", "—")
         lines.append(
-            f"| {provider_id} | {len(prov_results)} | {mean_pass:.0%} | {mean_lat} | {mean_cost} | {date_checked} |",
+            f"| {provider_id} | {len(prov_results)} | {sum(1 for r in prov_results if r.error)} | {mean_pass:.0%} | {mean_lat} | {mean_cost} | {date_checked} |",
         )
     if spec.headline_key:
         lines.extend(_render_headline(results, spec))

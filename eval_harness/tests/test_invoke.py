@@ -155,8 +155,8 @@ def test_invoke_http_reads_tokens_from_response_body(monkeypatch):
     monkeypatch.setattr(urllib, "error", fake_error, raising=False)
 
     result = invoke_mod._invoke_http(
-        skill_input={"company": "X"},
-        skill="company-role-research",
+        skill_input={"fen": "X"},
+        skill="chess-opening-coach",
         provider=None,
         http_url="http://localhost:8080",
         http_token="test-token",

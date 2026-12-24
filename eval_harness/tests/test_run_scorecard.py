@@ -21,7 +21,7 @@ from eval_harness.run_scorecard import CaseResult
 def _stub_result(case_id: str, provider: str) -> CaseResult:
     return CaseResult(
         id=case_id,
-        input={"company": "X", "role": "Y"},
+        input={"fen": "X", "question": "Y"},
         provider=provider,
         model="stub",
         output="stub output",
@@ -148,11 +148,11 @@ def test_estimate_cost_real_tokens_override_chars_even_if_both_set():
 # --- multi-skill harness (--skill / SkillSpec) -----------------------------
 
 
-def test_get_skill_spec_default_is_company_research():
-    """No skill name resolves to company-role-research (backward compat)."""
+def test_get_skill_spec_default_is_chess():
+    """No skill name resolves to chess-opening-coach."""
     spec = run_scorecard.get_skill_spec(None)
-    assert spec.name == "company-role-research"
-    assert spec.skill_id == "company-role-research"
+    assert spec.name == "chess-opening-coach"
+    assert spec.skill_id == "chess-opening-coach"
 
 
 def test_get_skill_spec_chess_resolves_separate_outputs():
@@ -391,3 +391,53 @@ def test_load_results_accepts_scorecards_written_before_meta_existed(tmp_path):
     path = tmp_path / "old.json"
     path.write_text(json.dumps([row]))
     assert run_scorecard.load_results(path)[0].meta == {}
+
+
+# --- blank replies are errors ------------------------------------------------
+
+
+def _invoke_returning(monkeypatch, output, **kw):
+    monkeypatch.setattr(
+        invoke_mod, "invoke",
+        lambda *a, **k: invoke_mod.InvocationResult(output=output, provider="zai-glm", model="m", **kw),
+    )
+    return {"id": "t1", "input": {"fen": "..."}, "correctAnswer": "e2e4", "answerFormat": "uci"}
+
+
+def test_blank_replies_are_errors_and_pass_no_check(monkeypatch):
+    for output in ("", "  \n", "<think>cut off mid-thought", "<think>done</think>\n"):
+        case = _invoke_returning(monkeypatch, output, output_tokens=2048)
+        r = run_scorecard.run_one(case, provider=None, mode="subprocess")
+        assert r.error == "blank reply (2048 output tokens used)", repr(output)
+        assert r.rule_scores == [] and r.rule_pass_rate == 0.0
+
+
+def test_a_real_reply_is_not_blank(monkeypatch):
+    case = _invoke_returning(monkeypatch, "<think>hm</think>\nFINAL ANSWER: e2e4")
+    r = run_scorecard.run_one(case, provider=None, mode="subprocess")
+    assert r.error is None and r.rule_scores
+
+
+def test_transport_error_is_kept_over_blank(monkeypatch):
+    case = _invoke_returning(monkeypatch, "", error="timed out")
+    assert run_scorecard.run_one(case, provider=None, mode="subprocess").error == "timed out"
+
+
+def test_blank_reply_never_reaches_the_judge(monkeypatch):
+    def boom(*a, **k):
+        raise AssertionError("judge must never see a blank reply")
+
+    monkeypatch.setattr(run_scorecard, "_judge_if_available", boom)
+    case = _invoke_returning(monkeypatch, "")
+    (fresh,) = run_scorecard.run_all([case], providers=["zai-glm"], mode="subprocess", use_judge=True)
+    # A scorecard saved before this rule has error=None on its blank rows.
+    (old,) = run_scorecard.rescore_judge([_result_with_output("c1", "")])
+    for r in (fresh, old):
+        assert r.error == "blank reply" and not any(s["passed"] for s in r.rule_scores + r.judge_scores)
+
+
+def test_scorecard_shows_errors_without_breaking_the_table():
+    r = _stub_result("c", "zai-glm")
+    r.error = "a | b\nc"
+    md = run_scorecard._render_markdown([r], use_judge=False)
+    assert "| c | zai-glm | 0% | a / b c |" in md and "| zai-glm | 1 | 1 | 0% |" in md

@@ -49,6 +49,7 @@ from eval_harness.judge_scorer import (
     _call_judge,
     model_family,
 )
+from eval_harness.score_result import is_blank_reply
 
 # The identifier the *model* is judged under. Deliberately not the row's
 # `mlkit-aicore-full`, which family-exclusion would read as family "mlkit" and
@@ -138,7 +139,7 @@ def _facts_block(row: dict) -> str:
 def judge_row(row: dict, api_key: str, rng_seed: int) -> dict | None:
     model_text = (row.get("rawOutput") or "").strip()
     baseline = (row.get("deterministicExplanation") or "").strip()
-    if not model_text or not baseline:
+    if is_blank_reply(model_text) or is_blank_reply(baseline):
         return None
     if not row.get("factsPopulated") or row.get("isFallbackGolden"):
         return None

@@ -1,7 +1,7 @@
 """
 Judge consistency sanity check.
 
-Per the z.ai/GLM addendum (M3) and the eval-harness plan: before trusting judge
+Before trusting judge
 scores in the scorecard, run the same case through the judge 3–5 times and
 confirm the score doesn't swing by more than ~1.0 across runs. A wildly
 inconsistent judge is worse than no judge.
@@ -25,7 +25,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent))
 
 from eval_harness import judge_scorer
-from eval_harness.judge_scorer import CRITERIA, JudgeFamilyConflict, model_family
+from eval_harness.judge_scorer import CHESS_CRITERIA, JudgeFamilyConflict, model_family
 
 
 def judge_variance(
@@ -42,7 +42,7 @@ def judge_variance(
     Returns {criterion: {"mean": float, "stdev": float, "spread": float}} where
     spread is max−min. A spread > 1.0 is the "don't trust this judge" signal.
     """
-    per_criterion: dict[str, list[float]] = {c: [] for c in CRITERIA}
+    per_criterion: dict[str, list[float]] = {c: [] for c in CHESS_CRITERIA}
     for _ in range(repeats):
         verdicts = judge_fn(output, case)
         for v in verdicts:
@@ -82,7 +82,7 @@ def test_judge_variance_reports_spread_on_stub():
     def flaky_judge(output, case, **kwargs):
         score = flaky_scores[call_count["n"] % len(flaky_scores)]
         call_count["n"] += 1
-        return [judge_scorer.JudgeVerdict(c, score >= 3.0, f"stub {score}", score) for c in CRITERIA]
+        return [judge_scorer.JudgeVerdict(c, score >= 3.0, f"stub {score}", score) for c in CHESS_CRITERIA]
 
     stats = judge_variance(flaky_judge, "test output", {"input": {}}, repeats=5)
     # Spread should be 3.0 (max 5 - min 2) — well above the 1.0 trust threshold.
@@ -95,7 +95,7 @@ def test_judge_variance_reports_zero_spread_on_consistent_stub():
     """A perfectly consistent stub judge reports zero spread."""
 
     def consistent_judge(output, case, **kwargs):
-        return [judge_scorer.JudgeVerdict(c, True, "stub", 4.0) for c in CRITERIA]
+        return [judge_scorer.JudgeVerdict(c, True, "stub", 4.0) for c in CHESS_CRITERIA]
 
     stats = judge_variance(consistent_judge, "test", {"input": {}}, repeats=5)
     for crit_stats in stats.values():
@@ -154,34 +154,32 @@ def test_chess_rubric_selects_chess_profile():
 
     profile = judge_scorer._profile_for_rubric(Path("eval_harness/rubric-chess.md"))
     assert profile.criteria == judge_scorer.CHESS_CRITERIA
-    # The two degenerate company keys must not be graded for chess.
-    assert "source_traceability" not in profile.criteria
-    assert "honesty_about_missing_data" not in profile.criteria
-    # The chess-specific criteria that used to be missing must be present.
     assert "grounding" in profile.criteria
     assert "reasoning_quality" in profile.criteria
 
 
-def test_non_chess_rubric_uses_company_profile():
-    """Any non-chess (or absent) rubric keeps the company-research profile."""
+def test_default_rubric_is_chess():
+    assert judge_scorer._profile_for_rubric(None).criteria == judge_scorer.CHESS_CRITERIA
+
+
+def test_unknown_rubric_is_rejected():
+    """A new skill must register a profile, not be graded with chess criteria."""
     from pathlib import Path
 
-    assert judge_scorer._profile_for_rubric(Path("eval_harness/rubric.md")).criteria == judge_scorer.CRITERIA
-    assert judge_scorer._profile_for_rubric(None).criteria == judge_scorer.CRITERIA
+    import pytest
+
+    with pytest.raises(ValueError):
+        judge_scorer._profile_for_rubric(Path("rubric-other.md"))
 
 
-def test_chess_prompt_injects_correct_answer_not_expected_claims():
-    """The chess judge prompt grades against correctAnswer, not expectedClaims."""
+def test_chess_prompt_injects_correct_answer():
+    """The chess judge prompt grades against the case's correctAnswer."""
     case = {
         "input": {"fen": "8/8/8/8/8/8/8/8 w - -", "question": "Find best move."},
         "correctAnswer": "e2e4",
-        "expectedClaims": {},  # chess cases carry none — must not be referenced
     }
     prompt = judge_scorer._build_chess_prompt("RUBRIC", "FINAL ANSWER: e2e4", case)
     assert "e2e4" in prompt and "Ground-truth correct answer" in prompt
     assert "chess-coaching answer" in prompt
-    assert "expectedClaims" not in prompt
-    assert "mobile-engineer" not in prompt
     # Judge is asked for the chess keys only.
     assert '"grounding"' in prompt and '"reasoning_quality"' in prompt
-    assert "source_traceability" not in prompt

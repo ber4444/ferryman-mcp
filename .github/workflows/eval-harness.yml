@@ -5,8 +5,7 @@ name: eval-harness
 # run on every PR cheaply.
 #
 # The LLM-judge pass is a separate, less-frequent job (ci-eval-judge.yml, not
-# yet wired) — per-PR judge-model cost is not worth paying on every push, and
-# the plan states that tradeoff explicitly.
+# yet wired) — per-PR judge-model cost is not worth paying on every push.
 
 on:
   push:
