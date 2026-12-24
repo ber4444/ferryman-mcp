@@ -186,7 +186,9 @@ private data class ChatCompletionRequest(
     val messages: List<ChatMessage>,
     val tools: List<ToolDef>? = null,
     @SerialName("tool_choice") val toolChoice: String? = null,
-    @EncodeDefault @SerialName("max_tokens") val maxTokens: Int = 2048,
+    // Covers hidden reasoning as well as the visible reply. At 2048, glm-5-turbo
+    // spent the whole limit reasoning and returned a blank reply on 29 of 40 cases.
+    @EncodeDefault @SerialName("max_tokens") val maxTokens: Int = 8192,
 )
 
 @Serializable

@@ -41,6 +41,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from eval_harness.chess_scorers import _check_faithfulness, check_invention, score_forbidden_phrases
 from eval_harness.score_litert_outputs import _check_piece_type, _expected_piece_name
 
+from eval_harness.score_result import is_blank_reply
+
 
 def _score_text(text: str, tags: set[str], fen: str, uci: str) -> dict:
     """Faithfulness + honesty + piece-type for one candidate sentence.
@@ -96,7 +98,7 @@ def score_run(rows: list[dict], cases: dict[str, dict], verbose: bool = False) -
             continue
         text = row.get("rawOutput")
         baseline = row.get("deterministicExplanation")
-        if not text or not baseline:
+        if is_blank_reply(text) or is_blank_reply(baseline):
             skipped["no answer"] += 1
             continue
         case = cases.get(row["caseId"])

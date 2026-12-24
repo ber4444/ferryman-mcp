@@ -20,6 +20,9 @@ Rows that errored on either side (timeouts, transport failures) are left out of
 the paired comparison and counted separately: an infra failure says nothing
 about the prompt. That differs on purpose from the scorecard's headline, which
 counts an errored row as a miss.
+
+A blank reply is the exception: the model was reached and gave no answer, which a
+prompt change can cause or cure, so it is compared as a miss.
 """
 from __future__ import annotations
 
@@ -29,6 +32,10 @@ import math
 import sys
 from dataclasses import dataclass, field
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+from eval_harness.score_result import BLANK_REPLY
 
 
 def mcnemar_exact_p(fixed: int, broke: int) -> float:
@@ -43,6 +50,11 @@ def mcnemar_exact_p(fixed: int, broke: int) -> float:
 
 def _passed(row: dict, key: str) -> bool:
     return any(s.get("key") == key and s.get("passed") for s in row.get("rule_scores", []))
+
+
+def _infra_error(row: dict) -> bool:
+    error = row.get("error")
+    return bool(error) and not error.startswith(BLANK_REPLY)
 
 
 @dataclass
@@ -96,7 +108,7 @@ def compare(before: list[dict], after: list[dict], key: str, by: tuple[str, ...]
             if b_row is None or a_row is None:
                 cmp.unmatched += 1
                 continue
-            if b_row.get("error") or a_row.get("error"):
+            if _infra_error(b_row) or _infra_error(a_row):
                 cmp.errored += 1
                 continue
             b, a = _passed(b_row, key), _passed(a_row, key)

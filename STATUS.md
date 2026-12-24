@@ -23,12 +23,10 @@ Updated 2026-12-23. For what the project is, see the [README](README.md).
 
 ## Known problems
 
-- **Blank replies are not treated as errors.** 29 of 40 GLM replies in the chess
-  run were empty. They correctly fail the right-answer checks, but the AI grader
-  passed most of them, and they pass the forbidden-phrase check. Ignore the GLM
-  grader scores and the blended "mean pass rate" in that scorecard.
-- **The chess scorecard is older than some checks.** It was made before the
-  reading-level check and later fixes to the invented-claims check. The
-  right-move and right-score results are not affected.
+- **The chess scorecard needs a new run.** It is from before three fixes: the reply
+  length limit that left 29 of 40 GLM replies blank, blank replies counting as
+  errors, and later changes to the reading-level and invented-claims checks. Ignore
+  its GLM row, its AI grader scores for GLM, and its blended "mean pass rate". The
+  higher limit has not been tried against the real GLM model yet.
 - **Ktor, kotlinx.serialization and Kotlin need security updates:**
   [ferryman-mcp#20](https://github.com/ber4444/ferryman-mcp/issues/20).

@@ -37,6 +37,10 @@ measured end to end. Cost uses the token counts the provider reports and the
 dated prices in `pricing.json`; if a provider reports no counts, it is estimated
 from text length.
 
+A blank reply counts as an error and passes no check. The error shows how many
+tokens were used: a high number means the model ran out of room while still
+"thinking", so raise `maxTokens` in `OpenAiCompatibleProvider.kt`.
+
 ## The test sets
 
 ### Chess coach (`chess-opening-coach`)
@@ -102,6 +106,7 @@ all found in this repo:
 - **A check that never fails tells you nothing.** The AI grader passed all 120
   chess replies on tone. The reading-level check replaced it.
 - **AI graders pass empty answers.** 24 of 29 blank replies passed on reasoning.
+  Blank replies are now errors and are never sent to the grader.
 - **AI graders raise false alarms.** Of 12 flagged replies checked by hand, 1 had
   a real problem.
 

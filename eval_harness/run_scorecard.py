@@ -36,10 +36,12 @@ if __package__ in (None, ""):
     from eval_harness import invoke as invoke_mod
     from eval_harness import chess_scorers
     from eval_harness import nl2sql_scorers
+    from eval_harness.score_result import BLANK_REPLY, is_blank_reply
 else:
     from . import invoke as invoke_mod
     from . import chess_scorers
     from . import nl2sql_scorers
+    from .score_result import BLANK_REPLY, is_blank_reply
 
 _GOLDEN_DIR = Path(__file__).resolve().parent / "golden"
 
@@ -164,7 +166,8 @@ def rescore_judge(results: list[CaseResult], spec: "SkillSpec | None" = None) ->
     """Re-run only the judge scorer over captured outputs.
 
     Rule scores, latency, cost, and the captured ``output`` text are preserved
-    as-is — only ``judge_scores`` is recomputed. This costs N judge calls (one
+    as-is — only ``judge_scores`` is recomputed (blank replies in old scorecards
+    are also marked as errors). This costs N judge calls (one
     per row) and zero provider calls, vs. a full ``--judge`` re-run which
     re-pays for both. Use it when only the judge config changed (model swap,
     rubric edit, a botched key) and the underlying generations are still valid.
@@ -175,6 +178,10 @@ def rescore_judge(results: list[CaseResult], spec: "SkillSpec | None" = None) ->
     """
     spec = spec or get_skill_spec(DEFAULT_SKILL)
     for r in results:
+        # Scorecards written before blank replies counted as errors.
+        if not r.error and is_blank_reply(r.output):
+            r.error = _blank_reply_error()
+            r.rule_scores = []
         # The judge reads ground truth (e.g. correctAnswer) from the case dict,
         # which the captured row doesn't carry. Load the golden case to restore
         # it so the judge sees the same ground truth the original run did.
@@ -294,7 +301,12 @@ def run_one(case: dict, provider: str | None, mode: str, spec: SkillSpec | None 
     spec = spec or get_skill_spec(DEFAULT_SKILL)
     skill_input = spec.build_input(case) if spec.build_input else case["input"]
     result = invoke_mod.invoke(skill_input, skill=spec.skill_id, provider=provider, mode=mode)
-    rule_scores = [s.as_dict() for s in spec.scorer(result.output, case)]
+    error = result.error
+    if not error and is_blank_reply(result.output):
+        error = _blank_reply_error(result.output_tokens)
+    # An errored row gets no rule scores: a check that looks for bad content
+    # (forbiddenPhrases) would otherwise "pass" on no content at all.
+    rule_scores = [] if error else [s.as_dict() for s in spec.scorer(result.output, case)]
     pricing = load_pricing()
     return CaseResult(
         id=case["id"],
@@ -303,11 +315,17 @@ def run_one(case: dict, provider: str | None, mode: str, spec: SkillSpec | None 
         model=result.model,
         output=result.output,
         rule_scores=rule_scores,
-        error=result.error,
+        error=error,
         latency_ms=result.latency_ms,
         estimated_cost_usd=estimate_cost(result, pricing),
         meta=_case_meta(case, spec),
     )
+
+
+def _blank_reply_error(output_tokens: int | None = None) -> str:
+    """Tokens billed with no text usually mean the reply hit the token limit
+    while the model was still reasoning, so the count is part of the message."""
+    return f"{BLANK_REPLY} ({output_tokens} output tokens used)" if output_tokens else BLANK_REPLY
 
 
 def _case_meta(case: dict, spec: SkillSpec) -> dict[str, object]:
@@ -469,7 +487,7 @@ def _render_headline(results: list[CaseResult], spec: SkillSpec) -> list[str]:
         "",
         f"## Headline: {key}",
         "",
-        "Errored rows (provider timeouts, transport failures) count as misses.",
+        "Errored rows (blank replies, provider timeouts, transport failures) count as misses.",
         "",
         "| Provider | Passed | Rate | 95% CI | Errored |",
         "|---|---|---|---|---|",
@@ -509,6 +527,12 @@ def print_headline(results: list[CaseResult], spec: SkillSpec) -> None:
         print(f"  {spec.headline_key} [{provider_id}]: {k}/{n} = {k / n:.1%} (95% CI {lo:.1%}–{hi:.1%})")
 
 
+def _table_cell(text: str, limit: int = 80) -> str:
+    """One line, with no pipes, so an error message can't break the table."""
+    flat = " ".join(text.split()).replace("|", "/")
+    return flat if len(flat) <= limit else flat[: limit - 1] + "…"
+
+
 def _render_markdown(results: list[CaseResult], *, use_judge: bool, spec: SkillSpec | None = None) -> str:
     spec = spec or get_skill_spec(DEFAULT_SKILL)
     pricing = load_pricing()
@@ -529,7 +553,7 @@ def _render_markdown(results: list[CaseResult], *, use_judge: bool, spec: SkillS
         cost = f"${r.estimated_cost_usd:.4f}" if r.estimated_cost_usd is not None else "—"
         lines.append(
             f"| {r.id} | {r.provider} | {r.rule_pass_rate:.0%} | "
-            f"{', '.join(failed) or '—'} | {latency} | {cost} |",
+            f"{_table_cell(r.error) if r.error else ', '.join(failed) or '—'} | {latency} | {cost} |",
         )
     overall = sum(r.rule_pass_rate for r in results) / max(len(results), 1)
     lines.append("")
@@ -538,8 +562,8 @@ def _render_markdown(results: list[CaseResult], *, use_judge: bool, spec: SkillS
     lines.append("")
     lines.append("## Per-provider summary")
     lines.append("")
-    lines.append("| Provider | Cases | Mean pass rate | Mean latency | Mean cost | Pricing date |")
-    lines.append("|---|---|---|---|---|---|")
+    lines.append("| Provider | Cases | Errors | Mean pass rate | Mean latency | Mean cost | Pricing date |")
+    lines.append("|---|---|---|---|---|---|---|")
     for provider_id in sorted({r.provider for r in results}):
         prov_results = [r for r in results if r.provider == provider_id]
         mean_pass = sum(r.rule_pass_rate for r in prov_results) / len(prov_results)
@@ -549,7 +573,7 @@ def _render_markdown(results: list[CaseResult], *, use_judge: bool, spec: SkillS
         mean_cost = f"${sum(costs) / len(costs):.4f}" if costs else "—"
         date_checked = pricing.get(provider_id, {}).get("dateChecked", "—")
         lines.append(
-            f"| {provider_id} | {len(prov_results)} | {mean_pass:.0%} | {mean_lat} | {mean_cost} | {date_checked} |",
+            f"| {provider_id} | {len(prov_results)} | {sum(1 for r in prov_results if r.error)} | {mean_pass:.0%} | {mean_lat} | {mean_cost} | {date_checked} |",
         )
     if spec.headline_key:
         lines.extend(_render_headline(results, spec))

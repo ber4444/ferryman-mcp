@@ -29,9 +29,10 @@ move (20), and judge who is winning by picking one of five scores (20).
 |---|---|---|---|---|
 | Gemini 3.1 Flash-Lite | 6 / 20 | 5 / 20 | 3.7 s | $0.0012 |
 | Llama 3.1 70B | 0 / 20 | 2 / 20 | 4.8 s | $0.0027 |
-| GLM-5 Turbo | 0 / 20 | 3 / 20 | 23.7 s | $0.0117 |
+| GLM-5 Turbo* | 0 / 20 | 3 / 20 | 23.7 s | $0.0117 |
 
-<sub>Run on 2026-07-17. Every reply is in
+<sub>* Most GLM replies were cut off by a limit in this harness, so its row is not a
+fair score; see below. Run on 2026-07-17. Every reply is in
 [`scorecard-chess.json`](eval_harness/scorecard-chess.json).</sub>
 
 A quick demo would have hidden most of this:
@@ -40,12 +41,14 @@ A quick demo would have hidden most of this:
   prose and never found the right one. Picking one of the five scores at random
   would get about 4 out of 20. The lesson for an app: let a chess engine choose
   the move, and use the model only to explain it.
-- **Blank replies.** GLM returned an empty answer to 29 of the 40 questions,
-  without reporting an error.
+- **Blank replies.** GLM returned nothing for 29 of the 40 questions, with no
+  error. The cause was on our side: its hidden "thinking" used up the reply length
+  limit before it wrote an answer. The limit is now four times higher, and a blank
+  reply counts as an error. The run above is from before that fix.
 - **An AI grader that can't be trusted alone.** A second model was asked to grade
   the replies. It gave passing marks for reasoning to 24 of those 29 *blank*
-  answers. That is why the pass/fail checks here are plain code wherever the
-  answer can be checked by code.
+  answers. Blank replies no longer reach the grader, and wherever an answer can be
+  checked by plain code, it is.
 
 ## Try it without an API key
 

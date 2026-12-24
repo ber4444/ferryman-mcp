@@ -63,9 +63,9 @@ def test_placeholder_rows_are_never_scored():
 
 
 def test_a_row_with_no_answer_is_skipped_not_counted_as_a_failure():
-    report = score.score_run([_row(rawOutput=None)], _CASES)
+    report = score.score_run([_row(rawOutput=None), _row(rawOutput=" \n")], _CASES)
     assert report["compared"] == 0
-    assert report["skipped"]["no answer"] == 1
+    assert report["skipped"]["no answer"] == 2
 
 
 def test_coverage_is_reported_but_does_not_fail_a_candidate():
