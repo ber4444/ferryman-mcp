@@ -1,7 +1,7 @@
 # ferryman
 
-[![CI](https://github.com/ber4444/ferryman-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/ber4444/ferryman-mcp/actions/workflows/ci.yml)
-[![Eval harness](https://github.com/ber4444/ferryman-mcp/actions/workflows/eval-harness.yml/badge.svg)](https://github.com/ber4444/ferryman-mcp/actions/workflows/eval-harness.yml)
+[![CI](https://github.com/ber4444/ferryman-evals/actions/workflows/ci.yml/badge.svg)](https://github.com/ber4444/ferryman-evals/actions/workflows/ci.yml)
+[![Eval harness](https://github.com/ber4444/ferryman-evals/actions/workflows/eval-harness.yml/badge.svg)](https://github.com/ber4444/ferryman-evals/actions/workflows/eval-harness.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
 **Tests for AI features, so you know how often the model is wrong before your
@@ -94,7 +94,7 @@ This needs only Python 3.11 or later. It tests the tests: it feeds deliberately
 wrong database queries to the checker and counts how many slip through.
 
 ```bash
-git clone https://github.com/ber4444/ferryman-mcp && cd ferryman-mcp
+git clone https://github.com/ber4444/ferryman-evals && cd ferryman-evals
 python3 eval_harness/nl2sql_controls.py
 ```
 

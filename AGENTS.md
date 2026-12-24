@@ -6,7 +6,7 @@ prompts the app sends to a model.
 
 ## What this is
 
-- **ferryman** (command: `ferry`, repo: `ferryman-mcp`): a Kotlin app that sends
+- **ferryman** (command: `ferry`, repo: `ferryman-evals`): a Kotlin app that sends
   prompts to several AI providers and gives them tools over MCP.
 - **`eval_harness/`**: a Python test suite that scores the replies.
 - Stack: Kotlin on JDK 21, Gradle, Ktor, kotlinx.serialization, the MCP Kotlin
