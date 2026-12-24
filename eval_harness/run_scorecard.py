@@ -26,6 +26,7 @@ import os
 import re
 import sys
 import time
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Callable
@@ -219,7 +220,7 @@ def _find_golden_case(golden_path: Path, case_id: str) -> dict | None:
 def enumerate_providers() -> list[str]:
     """
     Read ferryman's config.toml to list configured providers. Falls back to the
-    ZAI/ANTHROPIC env-var convention if the config or toml parse fails.
+    known providers if the config or toml parse fails.
     """
     config_path = Path(__file__).resolve().parent.parent / "ferryman" / "config.toml"
     try:
@@ -229,14 +230,14 @@ def enumerate_providers() -> list[str]:
         return list(config.get("providers", {}).keys())
     except (FileNotFoundError, ImportError, Exception):
         # Graceful fallback — never crash the harness on config read.
-        return ["zai-glm", "anthropic"]
+        return ["gemini", "hf-llama"]
 
 
 # When running --all-providers, run the most reliable first so an interrupted
 # run still leaves the good providers' results on disk (incremental writes
 # fire after each provider). Gemini is last because it rate-limits hardest.
 # Providers not listed here sort after the known ones, preserving config order.
-_PROVIDER_RUN_ORDER = ["hf-llama", "zai-glm", "gemini"]
+_PROVIDER_RUN_ORDER = ["hf-llama", "gemini"]
 
 
 def order_providers(providers: list[str]) -> list[str]:
@@ -302,6 +303,10 @@ def run_one(case: dict, provider: str | None, mode: str, spec: SkillSpec | None 
     skill_input = spec.build_input(case) if spec.build_input else case["input"]
     result = invoke_mod.invoke(skill_input, skill=spec.skill_id, provider=provider, mode=mode)
     error = result.error
+    if not error and result.model == "none":
+        # ferry never reached a model (no key, unknown provider or skill) and
+        # said so in the reply text. That is not an answer to score.
+        error = result.output.strip() or "no model was called"
     if not error and is_blank_reply(result.output):
         error = _blank_reply_error(result.output_tokens)
     # An errored row gets no rule scores: a check that looks for bad content
@@ -346,6 +351,7 @@ def run_all(
     use_judge: bool = False,
     on_provider_done: "Callable[[list[CaseResult]], None] | None" = None,
     spec: SkillSpec | None = None,
+    jobs: int = 1,
 ) -> list[CaseResult]:
     """Run the full golden set across the given providers.
 
@@ -360,42 +366,47 @@ def run_all(
     """
     spec = spec or get_skill_spec(DEFAULT_SKILL)
     results: list[CaseResult] = []
+
+    def run_case(provider: str | None, case: dict) -> CaseResult:
+        print(f"  [{provider or 'default'}] {case['id']}...", flush=True)
+        # Per-case isolation: a thrown exception becomes an error CaseResult,
+        # not a batch abort. Follows the harness's own _judge_if_available
+        # convention (broad except, record, continue).
+        try:
+            case_result = run_one(case, provider, mode, spec=spec)
+        except Exception as e:  # noqa: BLE001 — one case must not kill the batch
+            case_result = CaseResult(
+                id=case["id"],
+                input=case.get("input", {}),
+                provider=provider or "unknown",
+                model="unknown",
+                output="",
+                error=f"{type(e).__name__}: {e}",
+                meta=_case_meta(case, spec),
+            )
+        if use_judge:
+            # Don't judge a case that errored: its output is empty, so the
+            # judge would burn an API call and record scores that look like
+            # model-quality failures when the real failure is infra. The
+            # error is already captured on case_result.error.
+            if case_result.error:
+                case_result.judge_scores = [
+                    {
+                        "key": "_judge",
+                        "passed": False,
+                        "reason": f"skipped — case errored: {case_result.error}",
+                    }
+                ]
+            else:
+                case_result.judge_scores = _judge_if_available(case_result, case, spec=spec)
+        if _THROTTLE_SECONDS > 0:
+            time.sleep(_THROTTLE_SECONDS)
+        return case_result
+
     for provider in providers:
-        for case in golden:
-            print(f"  [{provider or 'default'}] {case['id']}...", flush=True)
-            # Per-case isolation: a thrown exception becomes an error CaseResult,
-            # not a batch abort. Follows the harness's own _judge_if_available
-            # convention (broad except, record, continue).
-            try:
-                case_result = run_one(case, provider, mode, spec=spec)
-            except Exception as e:  # noqa: BLE001 — one case must not kill the batch
-                case_result = CaseResult(
-                    id=case["id"],
-                    input=case.get("input", {}),
-                    provider=provider or "unknown",
-                    model="unknown",
-                    output="",
-                    error=f"{type(e).__name__}: {e}",
-                    meta=_case_meta(case, spec),
-                )
-            if use_judge:
-                # Don't judge a case that errored: its output is empty, so the
-                # judge would burn an API call and record scores that look like
-                # model-quality failures when the real failure is infra. The
-                # error is already captured on case_result.error.
-                if case_result.error:
-                    case_result.judge_scores = [
-                        {
-                            "key": "_judge",
-                            "passed": False,
-                            "reason": f"skipped — case errored: {case_result.error}",
-                        }
-                    ]
-                else:
-                    case_result.judge_scores = _judge_if_available(case_result, case, spec=spec)
-            results.append(case_result)
-            if _THROTTLE_SECONDS > 0:
-                time.sleep(_THROTTLE_SECONDS)
+        # map() keeps golden-set order whatever order the cases finish in.
+        with ThreadPoolExecutor(max_workers=jobs) as pool:
+            results.extend(pool.map(lambda case, p=provider: run_case(p, case), golden))
         # Incremental save: write whatever's accumulated after each provider.
         if on_provider_done is not None:
             on_provider_done(results)
@@ -633,7 +644,16 @@ def main(argv: list[str] | None = None) -> int:
         help="write scorecard-<skill>.<tag>.{md,json} instead of overwriting the default "
         "scorecard — keeps before/after snapshots for compare_runs.py",
     )
+    parser.add_argument(
+        "--jobs",
+        type=int,
+        default=1,
+        help="cases to run at once per provider (default 1; higher is faster but can raise "
+        "measured latency and hit rate limits)",
+    )
     args = parser.parse_args(argv)
+    if args.jobs < 1:
+        parser.error("--jobs must be at least 1")
 
     spec = get_skill_spec(args.skill)
     golden_path = args.golden or spec.golden_path
@@ -692,6 +712,7 @@ def main(argv: list[str] | None = None) -> int:
         use_judge=args.judge,
         on_provider_done=save_so_far if args.all_providers else None,
         spec=spec,
+        jobs=args.jobs,
     )
     write_scorecard(results, use_judge=args.judge, spec=spec, tag=args.tag)
     print_headline(results, spec)

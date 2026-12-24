@@ -29,6 +29,7 @@ JUDGE_API_KEY=... python eval_harness/run_scorecard.py --judge   # add the AI gr
 |---|---|
 | `--tag NAME` | Save as `scorecard-<skill>.NAME.*` instead of overwriting the last run |
 | `--split NAME` | Run only part of the question set |
+| `--jobs N` | Ask N questions at once. Faster, but measured times can rise |
 | `--rescore-judge` | Re-run only the AI grader on saved replies |
 | `--mode http` | Use a running `ferry serve` (set `FERRY_HTTP_TOKEN`) instead of the command line |
 
@@ -79,8 +80,19 @@ that the prompt fits the questions you tuned it on. The full steps are in the
 [plan](../docs/plans/nl2sql-hillclimb.md). Scores can't be compared with the
 public Spider leaderboard, because the databases were rebuilt from another copy.
 
+The model also sees three example rows per table. Set `FERRY_NL2SQL_SAMPLE_ROWS=0`
+to leave them out, as the "before" runs did.
+
 `compare_runs.py BEFORE.json AFTER.json` shows which questions a change fixed or
-broke, and how likely the difference is to be luck.
+broke, and how likely the difference is to be luck. The same prompt can score 4
+points apart on two runs, so for a result you want to quote, run each version three
+times and use `compare_repeats.py`:
+
+```bash
+python eval_harness/compare_repeats.py \
+  --before eval_harness/runs/nl2sql/heldout-before-gemini-*.json \
+  --after eval_harness/runs/nl2sql/heldout-after-gemini-*.json
+```
 
 ### Replies saved by a mobile app
 
@@ -121,7 +133,9 @@ So, before trusting a score:
 
 ## Add your own test set
 
-1. Write the prompt: `ferryman/skills/<name>/SKILL.md`.
+1. Write the prompt: `ferryman/skills/<name>/SKILL.md`. If it needs no tools, add
+   `tools: none` to the header: it is faster and cheaper, and the model can't open
+   the file with the answers.
 2. Write the questions and known answers: `golden/<name>.json`. **Have a person
    check them**, because every score depends on them.
 3. Write the checks: a function that takes a reply and a question and returns a

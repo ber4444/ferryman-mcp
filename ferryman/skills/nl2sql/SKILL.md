@@ -1,7 +1,8 @@
 ---
 name: nl2sql
 description: Translate a natural-language question into one read-only SQLite query against a supplied database schema. Evaluated by execution accuracy on a stratified, held-out-split subset of the Spider 1.0 dev set.
-provider: zai-glm
+provider: gemini
+tools: none
 ---
 
 # NL2SQL
@@ -34,6 +35,21 @@ The user message is a JSON object:
 4. The query must be read-only: no `INSERT`, `UPDATE`, `DELETE`, DDL, or
    `PRAGMA`, and exactly one statement.
 5. Do not call tools. Everything you need is in the input.
+
+Check these before you answer. They are the usual causes of a query that runs
+but returns the wrong rows:
+
+- **Columns.** Return exactly what the question asks for, in that order. Do not
+  add an id, a count or the value you sorted by unless it was asked for.
+- **Text values.** If example rows are shown, copy their spelling and
+  capitalization. Otherwise copy the value exactly as the question writes it.
+- **"Not", "no", "without", "never".** Find the rows that do have the thing, then
+  exclude them with `NOT IN (SELECT ...)` or `EXCEPT`. A `LEFT JOIN` with `!=`
+  keeps anyone who also has something else.
+- **Repeated rows after a join.** To count or average one table's rows, filter it
+  with `IN (SELECT ...)` instead of joining a table with several matches per row.
+- **"Both A and B".** One row cannot equal two values. Use `INTERSECT` or two
+  subqueries, not `OR` or `IN`.
 
 ## Output format
 

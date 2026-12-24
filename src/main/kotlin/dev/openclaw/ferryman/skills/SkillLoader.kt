@@ -11,13 +11,15 @@ data class Skill(
     val name: String,
     val description: String,
     val providerHint: String?,
+    /** False when the frontmatter says `tools: none`: the model is offered no MCP tools. */
+    val usesTools: Boolean = true,
     val body: String,
     val path: Path,
 )
 
 /**
  * Scans the skills directory for SKILL.md files, parses YAML frontmatter
- * (`name`, `description`, optional `provider` hint), and keeps the Markdown
+ * (`name`, `description`, optional `provider` hint, optional `tools: none`), and keeps the Markdown
  * body as the skill's instructions. This is the eval-harness contract for
  * skill discovery.
  */
@@ -69,6 +71,7 @@ class SkillLoader(
             name = name,
             description = description,
             providerHint = fm["provider"],
+            usesTools = !fm["tools"].equals("none", ignoreCase = true),
             body = body.trim(),
             path = path,
         )

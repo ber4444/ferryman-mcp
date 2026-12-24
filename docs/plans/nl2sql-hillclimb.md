@@ -2,13 +2,9 @@
 
 > Unfamiliar terms are explained in the [glossary](../../eval_harness/README.md#glossary).
 
-Status: **harness ready, not yet run.** The skill, golden set, scorer, controls
-and comparison tooling are built and tested. No provider has been scored yet,
-so this file has no results. Fill in the log below from real runs only.
-
-Why it isn't run: the cloud sandbox this was built in has no provider API
-keys, and Hugging Face and Ollama are blocked, so there was no local model
-either. Run it where the keys are set (see AGENTS.md → Cloud sandboxes).
+Status: **run on 2026-12-23** on Gemini 3.1 Flash-Lite and Llama 3.3 70B. Held-out
+accuracy rose 2.3 and 3.0 points, which is not statistically significant. Results
+are in the [log](#log).
 
 ## What gets claimed, and how
 
@@ -21,8 +17,8 @@ Three rules keep that sentence honest:
 
 1. **Iterate on `hillclimb`, report `heldout`.** The two splits use disjoint
    databases. Every prompt change is tried and judged on `hillclimb` only.
-   `heldout` runs exactly twice per provider: once with the baseline prompt,
-   once with the final one. A gain that only shows up on `hillclimb` is
+   `heldout` is scored for two versions only, the baseline prompt and the final
+   one, with the number of runs fixed in advance. A gain that only shows up on `hillclimb` is
    selection bias, not progress, because you kept the changes that happened to
    help those 100 questions.
 2. **Paired comparison, not two headline numbers.** Use `compare_runs.py`. It
@@ -36,7 +32,7 @@ Three rules keep that sentence honest:
 ## Protocol
 
 ```bash
-P=hf-llama   # or zai-glm, gemini
+P=hf-llama   # or gemini
 
 # 0. Baseline on both splits, committed SKILL.md as-is.
 python eval_harness/run_scorecard.py --skill nl2sql --provider $P --tag baseline
@@ -97,12 +93,39 @@ points at semantics (H1–H3, H5).
 
 ## Log
 
-Fill from real runs only. One row per iteration, kept or reverted.
+Run on 2026-12-23. The same unchanged prompt scored 86 and 82 on two Gemini runs, so
+single runs were not trusted: each version ran three times on Gemini and twice on
+Llama. The rule for choosing, set before the runs below, was the best average over
+both models. A few single practice runs had been seen by then. They are not counted
+here, because the server was failing during some of them.
 
-| Iter | Change | Provider | hillclimb EX | Δ vs prev kept | Fixed / broke | p | Kept? |
-|---|---|---|---|---|---|---|---|
-| 0 | baseline (committed SKILL.md) | | | — | — | — | — |
+Practice half (`hillclimb`), passes out of 100:
 
-| Provider | heldout baseline | heldout final | Δ | Fixed / broke | p |
+| Version | Gemini runs | Average | Llama runs | Average | Both models |
 |---|---|---|---|---|---|
-| | | | | | |
+| `before`: original prompt | 82, 80, 81 | 81.0 | 75, 74 | 74.5 | 77.8 |
+| `rows`: three example rows per table (H4) | 87, 87, 85 | 86.3 | 77, 71 | 74.0 | 80.2 |
+| `rules`: five rules in the prompt (H1, H3, and three found by reading failures) | 84, 85, 86 | 85.0 | 71, 73 | 72.0 | 78.5 |
+| `after`: rows and rules together | 86, 89, 88 | 87.7 | 72, 76 | 74.0 | **80.8** |
+
+Held-out half (`heldout`), three runs per version, compared with `compare_repeats.py`:
+
+| Model | Before | After | Change | 95% interval | p |
+|---|---|---|---|---|---|
+| Gemini 3.1 Flash-Lite | 91.7 (91, 91, 93) | 94.0 (94, 95, 93) | +2.3 | −1.0 to +6.3 | 0.29 |
+| Llama 3.3 70B | 80.7 (83, 79, 80) | 83.7 (85, 83, 83) | +3.0 | −1.0 to +7.3 | 0.23 |
+
+No reply errored in any run above. The files are in `eval_harness/runs/nl2sql/`.
+
+What to know before quoting these:
+
+- **The gain is not proven.** Both intervals include zero.
+- **The held-out half was also run once before these six runs per model,** with the
+  original prompt, and once again after the tools were turned off. Both were set
+  aside: connection failures hit 14 Gemini and 5 Llama questions, because
+  `ferry serve` leaked connections, and the tools changed what the model was sent.
+  Only their totals and connection errors were looked at. No wrong held-out answer was read or used to change
+  the prompt.
+- **Work stopped on purpose.** Several of the remaining Gemini failures on the
+  practice half are questions where the published answer looks wrong. Tuning the
+  prompt towards those would teach it a bad answer key.

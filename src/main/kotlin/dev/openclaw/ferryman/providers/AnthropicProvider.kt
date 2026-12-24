@@ -15,7 +15,7 @@ import kotlinx.serialization.Serializable
  * so multi-provider routing is a real, measured capability rather than a config
  * option nobody exercises. The shape mirrors Anthropic's documented request format.
  *
- * The MVP uses the OpenAI-compatible path for z.ai GLM; this provider is what
+ * The MVP uses the OpenAI-compatible path for Gemini and Llama; this provider is what
  * makes `anthropic` a second routable entry in config.toml.
  */
 class AnthropicProvider(

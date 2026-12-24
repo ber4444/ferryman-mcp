@@ -262,7 +262,7 @@ def test_gold_results_do_not_depend_on_storage_order():
 
 
 def test_build_input_renders_schema_from_vendored_db(monkeypatch):
-    monkeypatch.delenv(ns.SAMPLE_ROWS_ENV, raising=False)
+    monkeypatch.setenv(ns.SAMPLE_ROWS_ENV, "0")
     payload = ns.build_input(_case("SELECT 1", question="How many pets?"))
     assert payload["question"] == "How many pets?" and payload["db_id"] == "pets_1"
     assert 'CREATE TABLE "pets"' in payload["schema"] and "example rows" not in payload["schema"]
@@ -277,7 +277,9 @@ def test_sample_rows_setting_adds_example_rows(monkeypatch):
 
 def test_sample_rows_setting_ignores_garbage(monkeypatch):
     monkeypatch.setenv(ns.SAMPLE_ROWS_ENV, "lots")
-    assert ns.sample_rows_setting() == 0
+    assert ns.sample_rows_setting() == ns.DEFAULT_SAMPLE_ROWS
+    monkeypatch.delenv(ns.SAMPLE_ROWS_ENV)
+    assert ns.sample_rows_setting() == ns.DEFAULT_SAMPLE_ROWS == 3
 
 
 # --- controls ---------------------------------------------------------------
@@ -351,3 +353,16 @@ def test_convert_dump_replays_schema_keys_and_rows(tmp_path):
 )
 def test_degenerate_gold_results(rows, degenerate):
     assert (build.degenerate(rows) is not None) == degenerate
+
+
+def test_scoring_from_several_threads_gives_the_same_verdicts():
+    """run_scorecard --jobs scores in parallel; the databases are shared."""
+    from concurrent.futures import ThreadPoolExecutor
+
+    def gold_passes(case):
+        ns.build_input(case)
+        scores = ns.score_for_case(f"```sql\n{case['goldSql']}\n```", case)
+        return all(s.passed for s in scores)
+
+    with ThreadPoolExecutor(8) as pool:
+        assert all(pool.map(gold_passes, GOLDEN))

@@ -76,6 +76,16 @@ class SkillLoaderTest {
     }
 
     @Test
+    fun `tools none turns tools off and they are on by default`() {
+        writeSkill("alpha", "First skill.", null, "body")
+        val dir = Files.createDirectories(tmp.resolve("beta"))
+        Files.writeString(dir.resolve("SKILL.md"), "---\nname: beta\ntools: none\n---\nBody")
+        val loader = SkillLoader(tmp)
+        assertEquals(true, loader.find("alpha")?.usesTools)
+        assertEquals(false, loader.find("beta")?.usesTools)
+    }
+
+    @Test
     fun `splitFrontmatter returns null when no frontmatter present`() {
         assertNull(splitFrontmatter("just plain markdown, no frontmatter"))
     }

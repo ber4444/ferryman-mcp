@@ -4,6 +4,7 @@ import dev.openclaw.ferryman.config.FerryConfig
 import dev.openclaw.ferryman.config.ProviderConfig
 import dev.openclaw.ferryman.config.ProviderType
 import dev.openclaw.ferryman.host.McpHost
+import dev.openclaw.ferryman.host.ServerSpec
 import dev.openclaw.ferryman.logging.RoutingLogger
 import dev.openclaw.ferryman.providers.CompletionRequest
 import dev.openclaw.ferryman.providers.CompletionResult
@@ -77,6 +78,16 @@ class OrchestratorTest {
     }
 
     @Test
+    fun `runSkill never connects tool servers for a skill that opts out`() {
+        val dir = Files.createDirectories(skillsDir.resolve("no-tools"))
+        Files.writeString(dir.resolve("SKILL.md"), "---\nname: no-tools\ntools: none\n---\nBody")
+        val broken = ServerSpec.Stdio(name = "broken", command = "/does/not/exist", args = emptyList(), env = emptyMap())
+        val provider = FakeProvider("gemini", "m", CompletionResult(output = "ok"))
+        val result = runBlocking { buildOrchestrator(provider, McpHost(listOf(broken))).runSkill("no-tools", "x") }
+        assertEquals("ok", result.output)
+    }
+
+    @Test
     fun `runSkill writes error outcome when provider throws`() {
         Files.createDirectories(skillsDir.resolve("boom"))
         Files.writeString(
@@ -95,7 +106,11 @@ class OrchestratorTest {
         assertTrue(line.contains("\"outcome\":\"error\""))
     }
 
-    private fun buildOrchestrator(provider: LlmProvider): Orchestrator {
+    private fun buildOrchestrator(
+        provider: LlmProvider,
+        // Empty host by default: no real MCP servers spawned.
+        host: McpHost = McpHost(emptyList()),
+    ): Orchestrator {
         val config =
             FerryConfig(
                 providers =
@@ -120,8 +135,7 @@ class OrchestratorTest {
             )
         return Orchestrator(
             skills = SkillLoader(skillsDir),
-            // Empty host — no real MCP servers spawned.
-            host = McpHost(emptyList()),
+            host = host,
             providers = registry,
             logger = RoutingLogger(logPath),
         )

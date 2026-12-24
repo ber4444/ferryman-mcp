@@ -1,0 +1,3702 @@
+[
+  {
+    "id": "spider_dev_0001",
+    "input": {
+      "question": "What is the total number of singers?",
+      "db_id": "concert_singer"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To find the total number of singers, we need to look at the \"singer\" table. Since the question asks for the total count, we will use the COUNT() function in SQL. We don't need to join any tables because the information is contained within the \"singer\" table itself.\n\n```sql\nSELECT COUNT(*) FROM singer;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 3512,
+    "estimated_cost_usd": 9.7e-05,
+    "meta": {
+      "hardness": "easy",
+      "split": "heldout",
+      "db_id": "concert_singer",
+      "sampleRows": 0
+    }
+  },
+  {
+    "id": "spider_dev_0008",
+    "input": {
+      "question": "What are all distinct countries where singers above age 20 are from?",
+      "db_id": "concert_singer"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To solve this problem, we first identify the relevant tables and columns. The `singer` table contains information about each singer, including their country of origin and age. We need to find all distinct countries where singers above the age of 20 are from. This requires filtering the `singer` table based on the `Age` column and then selecting the distinct `Country` values.\n\nWe will use a `SELECT DISTINCT` statement to ensure we only get unique countries, and a `WHERE` clause to filter singers based on their age.\n\n```sql\nSELECT DISTINCT \"Country\" \nFROM \"singer\" \nWHERE \"Age\" > 20;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (6 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 4671,
+    "estimated_cost_usd": 0.000117,
+    "meta": {
+      "hardness": "easy",
+      "split": "heldout",
+      "db_id": "concert_singer",
+      "sampleRows": 0
+    }
+  },
+  {
+    "id": "spider_dev_0009",
+    "input": {
+      "question": "What are  the different countries with singers above age 20?",
+      "db_id": "concert_singer"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To answer this question, we need to find the countries of singers who are above the age of 20. This information can be directly retrieved from the \"singer\" table, which contains the columns \"Country\" and \"Age\". We will use a SELECT statement with a WHERE clause to filter singers above 20 years old and a DISTINCT keyword to get different countries.\n\n```sql\nSELECT DISTINCT \"Country\" \nFROM \"singer\" \nWHERE \"Age\" > 20;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (6 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 4623,
+    "estimated_cost_usd": 0.000106,
+    "meta": {
+      "hardness": "easy",
+      "split": "heldout",
+      "db_id": "concert_singer",
+      "sampleRows": 0
+    }
+  },
+  {
+    "id": "spider_dev_0179",
+    "input": {
+      "question": "Which country does Airline \"JetBlue Airways\" belong to?",
+      "db_id": "flight_2"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To answer this question, we need to find the country of the airline \"JetBlue Airways\". We can do this by querying the \"AIRLINES\" table, where the \"Airline\" column matches \"JetBlue Airways\". The \"Country\" column in the same table will give us the country of the airline.\n\nWe will use a simple SELECT statement with a WHERE clause to filter the results.\n\n```sql\nSELECT Country FROM AIRLINES WHERE Airline = \"JetBlue Airways\"\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 5209,
+    "estimated_cost_usd": 9.5e-05,
+    "meta": {
+      "hardness": "easy",
+      "split": "heldout",
+      "db_id": "flight_2",
+      "sampleRows": 0
+    }
+  },
+  {
+    "id": "spider_dev_0180",
+    "input": {
+      "question": "What country is Jetblue Airways affiliated with?",
+      "db_id": "flight_2"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To find the country Jetblue Airways is affiliated with, we need to look at the `AIRLINES` table, which contains information about airlines, including their country of affiliation. We can simply select the `Country` column from this table where the `Airline` column matches 'Jetblue Airways'. \n\n```sql\nSELECT Country FROM AIRLINES WHERE Airline = 'Jetblue Airways'\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": false,
+        "reason": "result differs from gold \u2014 0 rows vs gold 1"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 3038,
+    "estimated_cost_usd": 8.9e-05,
+    "meta": {
+      "hardness": "easy",
+      "split": "heldout",
+      "db_id": "flight_2",
+      "sampleRows": 0
+    }
+  },
+  {
+    "id": "spider_dev_0248",
+    "input": {
+      "question": "Give the flight numbers of flights leaving from APG.",
+      "db_id": "flight_2"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To answer this question, we need to identify the flights that leave from the airport with the code 'APG'. We can do this by joining the `FLIGHTS` table with the `AIRPORTS` table on the `SourceAirport` column. Since we are looking for flights from 'APG', we will filter the results to include only rows where `SourceAirport` is 'APG'.\n\n```sql\nSELECT F.FlightNo \nFROM FLIGHTS F \nJOIN AIRPORTS A ON F.SourceAirport = A.AirportCode \nWHERE A.AirportCode = 'APG';\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 7583,
+    "estimated_cost_usd": 0.000103,
+    "meta": {
+      "hardness": "easy",
+      "split": "heldout",
+      "db_id": "flight_2",
+      "sampleRows": 0
+    }
+  },
+  {
+    "id": "spider_dev_0259",
+    "input": {
+      "question": "How many employees are there?",
+      "db_id": "employee_hire_evaluation"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To find the number of employees, we need to count the number of rows in the \"employee\" table, which represents individual employees. The \"employee\" table has a primary key \"Employee_ID\", ensuring each row is a unique employee. We can use a simple COUNT() function in SQL to achieve this. \n\n```sql\nSELECT COUNT(*) FROM employee;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 3925,
+    "estimated_cost_usd": 9.2e-05,
+    "meta": {
+      "hardness": "easy",
+      "split": "heldout",
+      "db_id": "employee_hire_evaluation",
+      "sampleRows": 0
+    }
+  },
+  {
+    "id": "spider_dev_0260",
+    "input": {
+      "question": "Count the number of employees",
+      "db_id": "employee_hire_evaluation"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To answer the question, we first identify the relevant table, which is the \"employee\" table since it contains information about employees. We then determine that we need to count the total number of rows in this table, as each row represents an employee. This can be achieved with a simple `COUNT` function in SQL.\n\n```sql\nSELECT COUNT(*) FROM employee;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 5234,
+    "estimated_cost_usd": 9.3e-05,
+    "meta": {
+      "hardness": "easy",
+      "split": "heldout",
+      "db_id": "employee_hire_evaluation",
+      "sampleRows": 0
+    }
+  },
+  {
+    "id": "spider_dev_0295",
+    "input": {
+      "question": "How many different store locations are there?",
+      "db_id": "employee_hire_evaluation"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To find the number of different store locations, we need to look at the `shop` table, which contains information about each store location. The `Location` column in this table stores the location of each store. We can use a `SELECT` statement with the `COUNT` function and `DISTINCT` keyword to count the number of unique locations.\n\nWe will use the `COUNT` function to count the number of rows in the result set, and the `DISTINCT` keyword to ensure that each location is only counted once.\n\n```sql\nSELECT COUNT(DISTINCT Location) FROM shop\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 6665,
+    "estimated_cost_usd": 0.000108,
+    "meta": {
+      "hardness": "easy",
+      "split": "heldout",
+      "db_id": "employee_hire_evaluation",
+      "sampleRows": 0
+    }
+  },
+  {
+    "id": "spider_dev_0297",
+    "input": {
+      "question": "How many documents do we have?",
+      "db_id": "cre_Doc_Template_Mgt"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To answer this question, we need to find the table that stores information about documents and count the number of rows in that table. The \"Documents\" table seems to be the one that stores information about documents, as it has a \"Document_ID\" column which is the primary key. We can use the `COUNT` function in SQL to count the number of rows in this table.\n\n```sql\nSELECT COUNT(*) FROM Documents;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 5397,
+    "estimated_cost_usd": 0.000103,
+    "meta": {
+      "hardness": "easy",
+      "split": "heldout",
+      "db_id": "cre_Doc_Template_Mgt",
+      "sampleRows": 0
+    }
+  },
+  {
+    "id": "spider_dev_0306",
+    "input": {
+      "question": "Count the number of different templates used for documents.",
+      "db_id": "cre_Doc_Template_Mgt"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To count the number of different templates used for documents, we need to look at the `Documents` table and specifically the `Template_ID` column, as it directly references the `Templates` table. We then need to count the distinct `Template_ID` values to find out how many unique templates are being used. This can be achieved with a simple `SELECT` statement using the `COUNT` and `DISTINCT` keywords.\n\n```sql\nSELECT COUNT(DISTINCT Template_ID) \nFROM Documents\nWHERE Template_ID IS NOT NULL;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 5300,
+    "estimated_cost_usd": 0.00011,
+    "meta": {
+      "hardness": "easy",
+      "split": "heldout",
+      "db_id": "cre_Doc_Template_Mgt",
+      "sampleRows": 0
+    }
+  },
+  {
+    "id": "spider_dev_0357",
+    "input": {
+      "question": "How many paragraphs in total?",
+      "db_id": "cre_Doc_Template_Mgt"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To find the total number of paragraphs, we need to look at the \"Paragraphs\" table, which stores information about each paragraph. The question asks for the total count, so we'll use a simple COUNT query on this table. Since we're not filtering by any specific conditions, we can directly count all rows in the \"Paragraphs\" table.\n\n```sql\nSELECT COUNT(*) FROM Paragraphs;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 3485,
+    "estimated_cost_usd": 0.000101,
+    "meta": {
+      "hardness": "easy",
+      "split": "heldout",
+      "db_id": "cre_Doc_Template_Mgt",
+      "sampleRows": 0
+    }
+  },
+  {
+    "id": "spider_dev_0586",
+    "input": {
+      "question": "What are the titles of the cartoons sorted alphabetically?",
+      "db_id": "tvshow"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To answer this question, we first need to identify the relevant table and column. The question asks for the titles of cartoons, which are stored in the \"cartoon\" table under the \"Title\" column. Since the question also asks for the titles to be sorted alphabetically, we will use the `ORDER BY` clause in our SQL query.\n\nThe \"cartoon\" table is the only table needed for this query, as it contains all the necessary information.\n\n```sql\nSELECT Title FROM cartoon ORDER BY Title ASC;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (12 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 4838,
+    "estimated_cost_usd": 0.000106,
+    "meta": {
+      "hardness": "easy",
+      "split": "heldout",
+      "db_id": "tvshow",
+      "sampleRows": 0
+    }
+  },
+  {
+    "id": "spider_dev_0603",
+    "input": {
+      "question": "How many TV Channel using language English?",
+      "db_id": "tvshow"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To answer this question, we first identify the relevant table and column, which in this case is the \"Language\" column in the \"TV_Channel\" table. We then write a SQL query that counts the number of rows in this table where the language is English. This will give us the total number of TV channels that use the English language.\n\n```sql\nSELECT COUNT(*) \nFROM TV_Channel \nWHERE Language = 'English';\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 4526,
+    "estimated_cost_usd": 0.0001,
+    "meta": {
+      "hardness": "easy",
+      "split": "heldout",
+      "db_id": "tvshow",
+      "sampleRows": 0
+    }
+  },
+  {
+    "id": "spider_dev_0621",
+    "input": {
+      "question": "What is Weekly Rank of TV series with Episode \"A Love of a Lifetime\"?",
+      "db_id": "tvshow"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To answer this question, we first identify the relevant tables and columns. The `TV_series` table contains information about TV series episodes, including the episode name, air date, rating, and weekly rank. The question asks for the weekly rank of the TV series with the episode \"A Love of a Lifetime\". We can find this information by querying the `TV_series` table. \n\nWe will use a SELECT statement to retrieve the Weekly Rank from the `TV_series` table where the Episode is \"A Love of a Lifetime\".\n\n```sql\nSELECT Weekly_Rank FROM TV_series WHERE Episode = \"A Love of a Lifetime\"\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 5234,
+    "estimated_cost_usd": 0.000113,
+    "meta": {
+      "hardness": "easy",
+      "split": "heldout",
+      "db_id": "tvshow",
+      "sampleRows": 0
+    }
+  },
+  {
+    "id": "spider_dev_0649",
+    "input": {
+      "question": "List the earnings of poker players in descending order.",
+      "db_id": "poker_player"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To answer this question, we need to access the \"Earnings\" column in the \"poker_player\" table. Since the question asks for the earnings in descending order, we will use the ORDER BY clause with the DESC keyword. We do not need to join with the \"people\" table as the required information is available in the \"poker_player\" table.\n\n```sql\nSELECT Earnings\nFROM poker_player\nORDER BY Earnings DESC;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (5 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 4747,
+    "estimated_cost_usd": 8.6e-05,
+    "meta": {
+      "hardness": "easy",
+      "split": "heldout",
+      "db_id": "poker_player",
+      "sampleRows": 0
+    }
+  },
+  {
+    "id": "spider_dev_0653",
+    "input": {
+      "question": "What is the average earnings of poker players?",
+      "db_id": "poker_player"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To find the average earnings of poker players, we need to look at the \"poker_player\" table, which contains the relevant column \"Earnings\". The average can be calculated using the AVG function in SQL. Since we're only interested in poker players, we don't need to join the \"people\" table for this specific question.\n\n```sql\nSELECT AVG(Earnings) FROM poker_player\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 3337,
+    "estimated_cost_usd": 8.2e-05,
+    "meta": {
+      "hardness": "easy",
+      "split": "heldout",
+      "db_id": "poker_player",
+      "sampleRows": 0
+    }
+  },
+  {
+    "id": "spider_dev_0682",
+    "input": {
+      "question": "What are the names of people who are not from Russia?",
+      "db_id": "poker_player"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To find the names of people who are not from Russia, we need to access the \"people\" table, specifically the \"Name\" and \"Nationality\" columns. We will use a `SELECT` statement with a `WHERE` clause to filter out individuals from Russia. The \"Nationality\" column will be used to determine the country of origin.\n\n```sql\nSELECT Name\nFROM people\nWHERE Nationality!= 'Russia';\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 2507,
+    "estimated_cost_usd": 8.5e-05,
+    "meta": {
+      "hardness": "easy",
+      "split": "heldout",
+      "db_id": "poker_player",
+      "sampleRows": 0
+    }
+  },
+  {
+    "id": "spider_dev_0732",
+    "input": {
+      "question": "How many unique languages are spoken in the world?",
+      "db_id": "world_1"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To answer the question, we need to find the table that stores information about languages spoken in each country. The `countrylanguage` table seems to be the relevant one, as it contains a `Language` column. We can use this table to count the number of unique languages spoken in the world. The `DISTINCT` keyword will be used to count each language only once.\n\n```sql\nSELECT COUNT(DISTINCT Language) FROM countrylanguage;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 8206,
+    "estimated_cost_usd": 0.000112,
+    "meta": {
+      "hardness": "easy",
+      "split": "heldout",
+      "db_id": "world_1",
+      "sampleRows": 0
+    }
+  },
+  {
+    "id": "spider_dev_0745",
+    "input": {
+      "question": "What is the number of nations that use English and Dutch?",
+      "db_id": "world_1"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To find the number of nations that use English and Dutch, we need to query the `countrylanguage` table where `Language` is either 'English' or 'Dutch'. We will use the `CountryCode` to identify unique countries. \n\nWe use a `SELECT` statement with a `WHERE` clause to filter the languages and a `GROUP BY` or `DISTINCT` to count the unique countries.\n\n```sql\nSELECT COUNT(DISTINCT T1.CountryCode) \nFROM countrylanguage AS T1 \nWHERE T1.Language = 'English' \nAND T1.CountryCode IN (SELECT CountryCode FROM countrylanguage WHERE Language = 'Dutch');\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 6596,
+    "estimated_cost_usd": 0.000126,
+    "meta": {
+      "hardness": "easy",
+      "split": "heldout",
+      "db_id": "world_1",
+      "sampleRows": 0
+    }
+  },
+  {
+    "id": "spider_dev_0812",
+    "input": {
+      "question": "What are the cities whose population is between 160000 and 900000?",
+      "db_id": "world_1"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To find the cities with a population between 160,000 and 900,000, we need to query the `city` table, focusing on the `Population` column. We will use a `SELECT` statement with a `WHERE` clause to filter the cities based on the given population range. The `Name` column will be selected to provide the names of the cities that meet the criteria.\n\n```sql\nSELECT Name \nFROM city \nWHERE Population BETWEEN 160000 AND 900000;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1860 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 7748,
+    "estimated_cost_usd": 0.000116,
+    "meta": {
+      "hardness": "easy",
+      "split": "heldout",
+      "db_id": "world_1",
+      "sampleRows": 0
+    }
+  },
+  {
+    "id": "spider_dev_1001",
+    "input": {
+      "question": "What is the count of singers?",
+      "db_id": "singer"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To answer the question, we need to count the number of rows in the \"singer\" table, which represents the total number of singers. We can achieve this by using a simple `SELECT COUNT` statement that targets the \"singer\" table. Since we only need to count the singers and do not require any additional information from other tables, the query will be straightforward.\n\n```sql\nSELECT COUNT(*) FROM singer\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 3104,
+    "estimated_cost_usd": 8.3e-05,
+    "meta": {
+      "hardness": "easy",
+      "split": "heldout",
+      "db_id": "singer",
+      "sampleRows": 0
+    }
+  },
+  {
+    "id": "spider_dev_1002",
+    "input": {
+      "question": "List the name of singers in ascending order of net worth.",
+      "db_id": "singer"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To answer this question, we need to find the relevant table and columns in the database schema. The \"singer\" table contains the necessary information, including the singer's name and net worth. We will use the `ORDER BY` clause to sort the results in ascending order of net worth.\n\n```sql\nSELECT Name\nFROM singer\nORDER BY Net_Worth_Millions ASC;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (8 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 7947,
+    "estimated_cost_usd": 8.1e-05,
+    "meta": {
+      "hardness": "easy",
+      "split": "heldout",
+      "db_id": "singer",
+      "sampleRows": 0
+    }
+  },
+  {
+    "id": "spider_dev_1006",
+    "input": {
+      "question": "List the name of singers whose citizenship is not \"France\".",
+      "db_id": "singer"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To answer this question, we need to find the singers whose citizenship is not \"France\". This requires accessing the \"singer\" table and filtering based on the \"Citizenship\" column. We can achieve this using a simple `SELECT` statement with a `WHERE` clause.\n\n```sql\nSELECT Name\nFROM singer\nWHERE Citizenship != 'France';\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (7 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 4634,
+    "estimated_cost_usd": 7.9e-05,
+    "meta": {
+      "hardness": "easy",
+      "split": "heldout",
+      "db_id": "singer",
+      "sampleRows": 0
+    }
+  },
+  {
+    "id": "spider_dev_1030",
+    "input": {
+      "question": "How many available features are there in total?",
+      "db_id": "real_estate_properties"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To find the total number of available features, we need to look at the \"Other_Available_Features\" table, which stores all the available features. Since the question asks for the total count of available features, we can simply count the rows in this table. The feature_id in this table is the primary key, ensuring each feature is unique, and thus counting the rows gives the total number of available features.\n\n```sql\nSELECT COUNT(*) FROM Other_Available_Features;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 3008,
+    "estimated_cost_usd": 0.000142,
+    "meta": {
+      "hardness": "easy",
+      "split": "heldout",
+      "db_id": "real_estate_properties",
+      "sampleRows": 0
+    }
+  },
+  {
+    "id": "spider_dev_0006",
+    "input": {
+      "question": "Show the name and the release year of the song by the youngest singer.",
+      "db_id": "concert_singer"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To answer this question, we need to find the singer with the minimum age and then retrieve their name and song release year. The relevant table is \"singer\" since it contains information about singers, including their age, name, and song details.\n\n```sql\nSELECT Name, Song_release_year\nFROM singer\nORDER BY Age ASC\nLIMIT 1;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": false,
+        "reason": "result differs from gold \u2014 1 rows vs gold 1 (row order checked: gold has ORDER BY)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 3372,
+    "estimated_cost_usd": 9.8e-05,
+    "meta": {
+      "hardness": "medium",
+      "split": "heldout",
+      "db_id": "concert_singer",
+      "sampleRows": 0
+    }
+  },
+  {
+    "id": "spider_dev_0035",
+    "input": {
+      "question": "List singer names and number of concerts for each singer.",
+      "db_id": "concert_singer"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To answer the question, we need to join the \"singer\" table with the \"singer_in_concert\" table to get the number of concerts for each singer. We can use the COUNT() function to count the number of rows in the \"singer_in_concert\" table for each singer. \n\n```sql\nSELECT s.Name, COUNT(sic.concert_ID) as num_concerts\nFROM singer s\nLEFT JOIN singer_in_concert sic ON s.Singer_ID = sic.Singer_ID\nGROUP BY s.Name\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": false,
+        "reason": "result differs from gold \u2014 6 rows vs gold 5"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 4112,
+    "estimated_cost_usd": 0.00011,
+    "meta": {
+      "hardness": "medium",
+      "split": "heldout",
+      "db_id": "concert_singer",
+      "sampleRows": 0
+    }
+  },
+  {
+    "id": "spider_dev_0040",
+    "input": {
+      "question": "What is the name and country of origin of every singer who has a song with the word 'Hey' in its title?",
+      "db_id": "concert_singer"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To find the name and country of origin of every singer who has a song with the word 'Hey' in its title, we need to look at the `singer` table, as it contains information about singers and their songs. We can use the `Song_Name` column to filter singers who have a song with 'Hey' in its title. We will use a `SELECT` statement with a `WHERE` clause to achieve this.\n\n```sql\nSELECT Name, Country \nFROM singer \nWHERE Song_Name LIKE '%Hey%';\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 3751,
+    "estimated_cost_usd": 0.000111,
+    "meta": {
+      "hardness": "medium",
+      "split": "heldout",
+      "db_id": "concert_singer",
+      "sampleRows": 0
+    }
+  },
+  {
+    "id": "spider_dev_0241",
+    "input": {
+      "question": "Find all airlines that have at least 10 flights.",
+      "db_id": "flight_2"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To answer this question, we need to join the `FLIGHTS` table with the `AIRLINES` table based on the `Airline` column, and then count the number of flights for each airline. We will use a `GROUP BY` clause to group the results by airline and a `HAVING` clause to filter the results to only include airlines with at least 10 flights. \n\nWe can achieve this by using a `SELECT` statement with a `JOIN` and a `GROUP BY` clause.\n\n```sql\nSELECT A.Airline \nFROM AIRLINES A \nJOIN FLIGHTS F ON A.uid = F.Airline \nGROUP BY A.Airline \nHAVING COUNT(F.FlightNo) >= 10;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (3 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 5755,
+    "estimated_cost_usd": 0.000113,
+    "meta": {
+      "hardness": "medium",
+      "split": "heldout",
+      "db_id": "flight_2",
+      "sampleRows": 0
+    }
+  },
+  {
+    "id": "spider_dev_0242",
+    "input": {
+      "question": "Which airlines have at least 10 flights?",
+      "db_id": "flight_2"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To answer this question, we need to count the number of flights for each airline and then select the airlines that have at least 10 flights. This involves joining the `FLIGHTS` table with the `AIRLINES` table to get the airline names, and then using a `GROUP BY` and `HAVING` clause to filter the results. We will use a `SELECT` statement with a subquery to achieve this.\n\n```sql\nSELECT A.Airline\nFROM AIRLINES A\nJOIN (\n  SELECT Airline, COUNT(*) as num_flights\n  FROM FLIGHTS\n  GROUP BY Airline\n  HAVING COUNT(*) >= 10\n) F ON A.uid = F.Airline;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (3 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 3799,
+    "estimated_cost_usd": 0.000111,
+    "meta": {
+      "hardness": "medium",
+      "split": "heldout",
+      "db_id": "flight_2",
+      "sampleRows": 0
+    }
+  },
+  {
+    "id": "spider_dev_0245",
+    "input": {
+      "question": "What are flight numbers of Airline \"United Airlines\"?",
+      "db_id": "flight_2"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To answer this question, we need to join the \"AIRLINES\" and \"FLIGHTS\" tables based on the \"uid\" and \"Airline\" columns, respectively. We then filter the results to include only the flights operated by \"United Airlines\". Finally, we select the \"FlightNo\" column to get the flight numbers.\n\n```sql\nSELECT F.FlightNo\nFROM FLIGHTS F\nJOIN AIRLINES A ON F.Airline = A.uid\nWHERE A.Airline = 'United Airlines';\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 2779,
+    "estimated_cost_usd": 9.8e-05,
+    "meta": {
+      "hardness": "medium",
+      "split": "heldout",
+      "db_id": "flight_2",
+      "sampleRows": 0
+    }
+  },
+  {
+    "id": "spider_dev_0264",
+    "input": {
+      "question": "Count the number of employees for each city.",
+      "db_id": "employee_hire_evaluation"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To answer this question, we first identify the relevant table and column. The `employee` table contains information about each employee, including their city. We can use the `City` column to count the number of employees for each city. We will use the `GROUP BY` clause to group employees by city and the `COUNT` function to count the number of employees in each group.\n\n```sql\nSELECT City, COUNT(Employee_ID) as num_employees\nFROM employee\nGROUP BY City;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (5 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 2805,
+    "estimated_cost_usd": 0.000101,
+    "meta": {
+      "hardness": "medium",
+      "split": "heldout",
+      "db_id": "employee_hire_evaluation",
+      "sampleRows": 0
+    }
+  },
+  {
+    "id": "spider_dev_0266",
+    "input": {
+      "question": "Find the cities that have more than one employee under age 30.",
+      "db_id": "employee_hire_evaluation"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To find the cities that have more than one employee under age 30, we need to filter the employees based on their age and then group them by their city. We can use the `GROUP BY` clause to group the employees by city and the `HAVING` clause to filter the cities that have more than one employee. \n\nWe will use the `employee` table as it contains the necessary information about the employees, including their age and city.\n\n```sql\nSELECT City\nFROM employee\nWHERE Age < 30\nGROUP BY City\nHAVING COUNT(Employee_ID) > 1;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 3511,
+    "estimated_cost_usd": 0.000109,
+    "meta": {
+      "hardness": "medium",
+      "split": "heldout",
+      "db_id": "employee_hire_evaluation",
+      "sampleRows": 0
+    }
+  },
+  {
+    "id": "spider_dev_0271",
+    "input": {
+      "question": "find the minimum and maximum number of products of all stores.",
+      "db_id": "employee_hire_evaluation"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To answer this question, we need to find the minimum and maximum number of products of all stores, which requires querying the `shop` table for the `Number_products` column. We can use the `MIN` and `MAX` aggregate functions to achieve this. Since we want both the minimum and maximum values, we can use a single query with both aggregations.\n\n```sql\nSELECT MIN(Number_products) AS min_products, MAX(Number_products) AS max_products\nFROM shop;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 4504,
+    "estimated_cost_usd": 0.000101,
+    "meta": {
+      "hardness": "medium",
+      "split": "heldout",
+      "db_id": "employee_hire_evaluation",
+      "sampleRows": 0
+    }
+  },
+  {
+    "id": "spider_dev_0355",
+    "input": {
+      "question": "What are the template ids with template type description \"Presentation\".",
+      "db_id": "cre_Doc_Template_Mgt"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To find the template IDs with a template type description of \"Presentation\", we need to join the \"Templates\" table with the \"Ref_Template_Types\" table based on the \"Template_Type_Code\". This will allow us to filter the templates by their type description. We select the \"Template_ID\" from the \"Templates\" table where the \"Template_Type_Description\" in the \"Ref_Template_Types\" table is \"Presentation\".\n\n```sql\nSELECT T.Template_ID\nFROM Templates T\nJOIN Ref_Template_Types RTT ON T.Template_Type_Code = RTT.Template_Type_Code\nWHERE RTT.Template_Type_Description = 'Presentation';\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (3 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 6119,
+    "estimated_cost_usd": 0.000116,
+    "meta": {
+      "hardness": "medium",
+      "split": "heldout",
+      "db_id": "cre_Doc_Template_Mgt",
+      "sampleRows": 0
+    }
+  },
+  {
+    "id": "spider_dev_0359",
+    "input": {
+      "question": "How many paragraphs for the document with name 'Summer Show'?",
+      "db_id": "cre_Doc_Template_Mgt"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To answer the question, we need to join the `Documents` table with the `Paragraphs` table based on the `Document_ID` column, and then filter the results to only include documents with the name 'Summer Show'. We will use the `COUNT` function to count the number of paragraphs for the specified document. \n\n```sql\nSELECT COUNT(p.Paragraph_ID) \nFROM Documents d \nJOIN Paragraphs p ON d.Document_ID = p.Document_ID \nWHERE d.Document_Name = 'Summer Show';\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 5658,
+    "estimated_cost_usd": 0.000109,
+    "meta": {
+      "hardness": "medium",
+      "split": "heldout",
+      "db_id": "cre_Doc_Template_Mgt",
+      "sampleRows": 0
+    }
+  },
+  {
+    "id": "spider_dev_0367",
+    "input": {
+      "question": "Show all document ids and the number of paragraphs in each document. Order by document id.",
+      "db_id": "cre_Doc_Template_Mgt"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To answer this question, we need to join the \"Documents\" and \"Paragraphs\" tables based on the \"Document_ID\" field. We can then use the COUNT() function to count the number of paragraphs in each document. Finally, we can order the results by document id. \n\n```sql\nSELECT D.Document_ID, COUNT(P.Paragraph_ID) as Number_of_Paragraphs\nFROM Documents D\nLEFT JOIN Paragraphs P ON D.Document_ID = P.Document_ID\nGROUP BY D.Document_ID\nORDER BY D.Document_ID;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": false,
+        "reason": "result differs from gold \u2014 11+ rows vs gold 10 (row order checked: gold has ORDER BY)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 4606,
+    "estimated_cost_usd": 0.000111,
+    "meta": {
+      "hardness": "medium",
+      "split": "heldout",
+      "db_id": "cre_Doc_Template_Mgt",
+      "sampleRows": 0
+    }
+  },
+  {
+    "id": "spider_dev_0625",
+    "input": {
+      "question": "List the Episode of all  TV series showed on TV Channel with series name \"Sky Radio\".",
+      "db_id": "tvshow"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To answer the question, we need to find the TV series episodes that belong to the TV channel with the series name \"Sky Radio\". We can achieve this by joining the \"TV_Channel\" table with the \"TV_series\" table on the \"Channel\" column, which is a foreign key in \"TV_series\" referencing the \"id\" column in \"TV_Channel\". Then, we can filter the results to only include rows where the \"series_name\" in \"TV_Channel\" is \"Sky Radio\".\n\n```sql\nSELECT T2.Episode \nFROM TV_Channel AS T1 \nJOIN TV_series AS T2 \nON T1.id = T2.Channel \nWHERE T1.series_name = 'Sky Radio';\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (2 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 4333,
+    "estimated_cost_usd": 0.000119,
+    "meta": {
+      "hardness": "medium",
+      "split": "heldout",
+      "db_id": "tvshow",
+      "sampleRows": 0
+    }
+  },
+  {
+    "id": "spider_dev_0630",
+    "input": {
+      "question": "What is the produdction code and channel of the most recent cartoon ?",
+      "db_id": "tvshow"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To answer this question, I will first identify the relevant tables and columns. The `cartoon` table contains the production code and channel information for cartoons. The `Original_air_date` column will be used to determine the most recent cartoon. I will use a `SELECT` statement with an `ORDER BY` clause to find the most recent cartoon and retrieve its production code and channel.\n\n```sql\nSELECT Production_code, Channel \nFROM cartoon \nORDER BY Original_air_date DESC \nLIMIT 1;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 13221,
+    "estimated_cost_usd": 0.000105,
+    "meta": {
+      "hardness": "medium",
+      "split": "heldout",
+      "db_id": "tvshow",
+      "sampleRows": 0
+    }
+  },
+  {
+    "id": "spider_dev_0639",
+    "input": {
+      "question": "find the pixel aspect ratio and nation of the tv channels that do not use English.",
+      "db_id": "tvshow"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To find the pixel aspect ratio and nation of the TV channels that do not use English, we need to filter the \"TV_Channel\" table based on the \"Language\" column, excluding channels that use English. We then select the \"Country\" and \"Pixel_aspect_ratio_PAR\" columns for the remaining channels. The \"TV_series\" and \"cartoon\" tables are not required for this query as the necessary information is available in the \"TV_Channel\" table.\n\n```sql\nSELECT Country, Pixel_aspect_ratio_PAR \nFROM TV_Channel \nWHERE Language!= 'English';\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (12 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 16792,
+    "estimated_cost_usd": 0.00011,
+    "meta": {
+      "hardness": "medium",
+      "split": "heldout",
+      "db_id": "tvshow",
+      "sampleRows": 0
+    }
+  },
+  {
+    "id": "spider_dev_0652",
+    "input": {
+      "question": "What are the final tables made and best finishes for all poker players?",
+      "db_id": "poker_player"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To answer this question, we need to find the final tables made and best finishes for all poker players. This information is stored in the `poker_player` table, which contains the `Final_Table_Made` and `Best_Finish` columns. We can retrieve this information with a simple `SELECT` query.\n\n```sql\nSELECT Final_Table_Made, Best_Finish FROM poker_player;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (5 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 3354,
+    "estimated_cost_usd": 8.3e-05,
+    "meta": {
+      "hardness": "medium",
+      "split": "heldout",
+      "db_id": "poker_player",
+      "sampleRows": 0
+    }
+  },
+  {
+    "id": "spider_dev_0672",
+    "input": {
+      "question": "Return the names of poker players sorted by their earnings descending.",
+      "db_id": "poker_player"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To answer this question, we need to join the \"people\" table with the \"poker_player\" table on the \"People_ID\" column, which will allow us to access both the player's name and their earnings. We can then sort the results by the \"Earnings\" column in descending order to get the desired output. The SQL query to achieve this is as follows:\n\n```sql\nSELECT p.Name\nFROM people p\nJOIN poker_player pp ON p.People_ID = pp.People_ID\nORDER BY pp.Earnings DESC;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (5 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 7335,
+    "estimated_cost_usd": 9.2e-05,
+    "meta": {
+      "hardness": "medium",
+      "split": "heldout",
+      "db_id": "poker_player",
+      "sampleRows": 0
+    }
+  },
+  {
+    "id": "spider_dev_0673",
+    "input": {
+      "question": "What are different nationalities of people and the corresponding number of people from each nation?",
+      "db_id": "poker_player"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To answer this question, we need to count the number of people from each nation. This involves selecting the `Nationality` column from the `people` table and using the `COUNT` function to count the number of rows for each nationality. We can use the `GROUP BY` clause to group the results by nationality.\n\n```sql\nSELECT Nationality, COUNT(People_ID) as Number_of_People\nFROM people\nGROUP BY Nationality;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (2 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 13364,
+    "estimated_cost_usd": 8.7e-05,
+    "meta": {
+      "hardness": "medium",
+      "split": "heldout",
+      "db_id": "poker_player",
+      "sampleRows": 0
+    }
+  },
+  {
+    "id": "spider_dev_0801",
+    "input": {
+      "question": "Return the names and surface areas of the 5 largest countries.",
+      "db_id": "world_1"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To find the names and surface areas of the 5 largest countries, we need to query the \"country\" table, sorting by the \"SurfaceArea\" column in descending order and limiting the results to 5 rows. Since the question asks for the names and surface areas, we will select the \"Name\" and \"SurfaceArea\" columns. \n\n```sql\nSELECT Name, SurfaceArea \nFROM country \nORDER BY SurfaceArea DESC \nLIMIT 5;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (5 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 10854,
+    "estimated_cost_usd": 0.000113,
+    "meta": {
+      "hardness": "medium",
+      "split": "heldout",
+      "db_id": "world_1",
+      "sampleRows": 0
+    }
+  },
+  {
+    "id": "spider_dev_0802",
+    "input": {
+      "question": "What are names of countries with the top 3 largest population?",
+      "db_id": "world_1"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To answer this question, we need to identify the table and column that stores the country names and population. The `country` table has a `Name` column for country names and a `Population` column for the population. We will use the `ORDER BY` and `LIMIT` clauses to get the top 3 countries with the largest population.\n\n```sql\nSELECT Name \nFROM country \nORDER BY Population DESC \nLIMIT 3;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (3 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 7678,
+    "estimated_cost_usd": 0.000112,
+    "meta": {
+      "hardness": "medium",
+      "split": "heldout",
+      "db_id": "world_1",
+      "sampleRows": 0
+    }
+  },
+  {
+    "id": "spider_dev_1008",
+    "input": {
+      "question": "Show the name of singers whose birth year is either 1948 or 1949?",
+      "db_id": "singer"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To find the names of singers born in either 1948 or 1949, we need to look at the \"singer\" table, which contains information about each singer including their name and birth year. We can use a simple `SELECT` statement with a `WHERE` clause to filter the singers based on their birth year. The `OR` operator in the `WHERE` clause will allow us to include singers born in both 1948 and 1949.\n\n```sql\nSELECT Name \nFROM singer \nWHERE Birth_Year = 1948 OR Birth_Year = 1949;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (2 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 6948,
+    "estimated_cost_usd": 9.5e-05,
+    "meta": {
+      "hardness": "medium",
+      "split": "heldout",
+      "db_id": "singer",
+      "sampleRows": 0
+    }
+  },
+  {
+    "id": "spider_dev_1021",
+    "input": {
+      "question": "what are the different names of the singers that have sales more than 300000?",
+      "db_id": "singer"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To answer this question, we need to join the \"singer\" and \"song\" tables based on the \"Singer_ID\" column, then filter the results to include only rows where the sales are more than 300000. We will use the `DISTINCT` keyword to get the different names of the singers.\n\n```sql\nSELECT DISTINCT s.Name\nFROM singer s\nJOIN song so ON s.Singer_ID = so.Singer_ID\nWHERE so.Sales > 300000\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (4 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 5735,
+    "estimated_cost_usd": 8.9e-05,
+    "meta": {
+      "hardness": "medium",
+      "split": "heldout",
+      "db_id": "singer",
+      "sampleRows": 0
+    }
+  },
+  {
+    "id": "spider_dev_1024",
+    "input": {
+      "question": "Show the names of singers and the total sales of their songs.",
+      "db_id": "singer"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To answer this question, we need to join the \"singer\" and \"song\" tables based on the \"Singer_ID\" column, which is the foreign key in the \"song\" table referencing the primary key in the \"singer\" table. We will use the `SUM` aggregation function to calculate the total sales of songs for each singer. We also need to handle the case where a singer does not have any songs.\n\n```sql\nSELECT s.Name, COALESCE(SUM(so.Sales), 0) AS Total_Sales\nFROM singer s\nLEFT JOIN song so ON s.Singer_ID = so.Singer_ID\nGROUP BY s.Name\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": false,
+        "reason": "result differs from gold \u2014 7+ rows vs gold 6"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 7659,
+    "estimated_cost_usd": 0.0001,
+    "meta": {
+      "hardness": "medium",
+      "split": "heldout",
+      "db_id": "singer",
+      "sampleRows": 0
+    }
+  },
+  {
+    "id": "spider_dev_1031",
+    "input": {
+      "question": "What is the feature type name of feature AirCon?",
+      "db_id": "real_estate_properties"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To answer this question, we need to find the feature type name of the feature 'AirCon'. This involves joining the `Other_Available_Features` table with the `Ref_Feature_Types` table on the `feature_type_code` column. We then filter the results to find the feature type name for the feature with the name 'AirCon'.\n\nWe will use a SQL query that joins these two tables and selects the `feature_type_name` column where the `feature_name` is 'AirCon'.\n\n```sql\nSELECT RFT.feature_type_name \nFROM Other_Available_Features OAF \nJOIN Ref_Feature_Types RFT \nON OAF.feature_type_code = RFT.feature_type_code \nWHERE OAF.feature_name = 'AirCon';\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 7104,
+    "estimated_cost_usd": 0.000161,
+    "meta": {
+      "hardness": "medium",
+      "split": "heldout",
+      "db_id": "real_estate_properties",
+      "sampleRows": 0
+    }
+  },
+  {
+    "id": "spider_dev_1032",
+    "input": {
+      "question": "Show the property type descriptions of properties belonging to that code.",
+      "db_id": "real_estate_properties"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To answer this question, we need to find the property type descriptions of properties belonging to a specific code. The relevant tables are `Properties` and `Ref_Property_Types`, which are connected by the `property_type_code` foreign key. We will use a `SELECT` statement to retrieve the `property_type_description` from `Ref_Property_Types` for the properties in `Properties`.\n\n```sql\nSELECT T1.property_type_description\nFROM Ref_Property_Types T1\nJOIN Properties T2 ON T1.property_type_code = T2.property_type_code;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": false,
+        "reason": "result differs from gold \u2014 6+ rows vs gold 5"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 6303,
+    "estimated_cost_usd": 0.000148,
+    "meta": {
+      "hardness": "medium",
+      "split": "heldout",
+      "db_id": "real_estate_properties",
+      "sampleRows": 0
+    }
+  },
+  {
+    "id": "spider_dev_0013",
+    "input": {
+      "question": "What are all the song names by singers who are older than average?",
+      "db_id": "concert_singer"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To find the song names by singers who are older than average, we need to first calculate the average age of all singers. Then, we can select the song names from singers who are older than this average age. We will use a subquery to calculate the average age.\n\n```sql\nSELECT Song_Name\nFROM singer\nWHERE Age > (SELECT AVG(Age) FROM singer);\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (3 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 2860,
+    "estimated_cost_usd": 0.0001,
+    "meta": {
+      "hardness": "hard",
+      "split": "heldout",
+      "db_id": "concert_singer",
+      "sampleRows": 0
+    }
+  },
+  {
+    "id": "spider_dev_0027",
+    "input": {
+      "question": "What is the year that had the most concerts?",
+      "db_id": "concert_singer"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To find the year with the most concerts, we need to analyze the \"concert\" table, specifically the \"Year\" column. We can use the COUNT() function in combination with the GROUP BY clause to count the number of concerts per year. Then, we can use the MAX() function with a subquery or ORDER BY and LIMIT to find the year with the highest count.\n\n```sql\nSELECT Year\nFROM concert\nGROUP BY Year\nORDER BY COUNT(concert_ID) DESC\nLIMIT 1;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 3708,
+    "estimated_cost_usd": 0.000107,
+    "meta": {
+      "hardness": "hard",
+      "split": "heldout",
+      "db_id": "concert_singer",
+      "sampleRows": 0
+    }
+  },
+  {
+    "id": "spider_dev_0029",
+    "input": {
+      "question": "What are the names of the stadiums without any concerts?",
+      "db_id": "concert_singer"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To find the names of the stadiums without any concerts, we need to identify the stadiums that do not have a corresponding concert in the \"concert\" table. This can be achieved by using a LEFT JOIN or a NOT IN clause to filter out stadiums with concerts. We will use a NOT IN clause for simplicity.\n\nWe will select the names of the stadiums from the \"stadium\" table where the Stadium_ID is not present in the \"concert\" table.\n\n```sql\nSELECT Name\nFROM stadium\nWHERE Stadium_ID NOT IN (SELECT Stadium_ID FROM concert);\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (4 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 5489,
+    "estimated_cost_usd": 0.000111,
+    "meta": {
+      "hardness": "hard",
+      "split": "heldout",
+      "db_id": "concert_singer",
+      "sampleRows": 0
+    }
+  },
+  {
+    "id": "spider_dev_0032",
+    "input": {
+      "question": "What are the names of all stadiums that did not have a concert in 2014?",
+      "db_id": "concert_singer"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To find the names of stadiums that did not have a concert in 2014, we need to identify stadiums that are not associated with any concert in the year 2014. We can do this by selecting all stadium names from the \"stadium\" table where the stadium ID does not appear in the \"concert\" table for the year 2014. This involves a subquery to filter out stadiums with concerts in 2014.\n\nWe will use a `SELECT` statement with a `WHERE` clause that utilizes a `NOT IN` condition to exclude stadiums that had concerts in 2014.\n\n```sql\nSELECT Name\nFROM stadium\nWHERE Stadium_ID NOT IN (\n  SELECT Stadium_ID\n  FROM concert\n  WHERE Year = '2014'\n);\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (6 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 8667,
+    "estimated_cost_usd": 0.000125,
+    "meta": {
+      "hardness": "hard",
+      "split": "heldout",
+      "db_id": "concert_singer",
+      "sampleRows": 0
+    }
+  },
+  {
+    "id": "spider_dev_0257",
+    "input": {
+      "question": "Find the name of airports which do not have any flight in and out.",
+      "db_id": "flight_2"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To answer this question, we need to find the airports that do not appear as either the source or destination airport in the FLIGHTS table. We can achieve this by using a SQL query that selects the AirportName from the AIRPORTS table where the AirportCode does not exist in the SourceAirport or DestAirport columns of the FLIGHTS table.\n\n```sql\nSELECT AirportName\nFROM AIRPORTS\nWHERE AirportCode NOT IN (\n  SELECT SourceAirport FROM FLIGHTS\n  UNION\n  SELECT DestAirport FROM FLIGHTS\n)\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (58 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 5591,
+    "estimated_cost_usd": 9.9e-05,
+    "meta": {
+      "hardness": "hard",
+      "split": "heldout",
+      "db_id": "flight_2",
+      "sampleRows": 0
+    }
+  },
+  {
+    "id": "spider_dev_0258",
+    "input": {
+      "question": "Which airports do not have departing or arriving flights?",
+      "db_id": "flight_2"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To answer this question, we need to find airports that do not appear in either the \"SourceAirport\" or \"DestAirport\" columns of the \"FLIGHTS\" table. This requires a query that selects all airports and then excludes those that have any association with flights.\n\nWe can use a `LEFT JOIN` or `NOT IN`/`NOT EXISTS` to identify airports without departing or arriving flights, but a more efficient approach would be to use a `NOT IN` clause with a `SELECT` statement that retrieves all airports involved in flights.\n\n```sql\nSELECT AirportCode \nFROM AIRPORTS \nWHERE AirportCode NOT IN (SELECT SourceAirport FROM FLIGHTS) \nAND AirportCode NOT IN (SELECT DestAirport FROM FLIGHTS);\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": false,
+        "reason": "result differs from gold \u2014 58 rows vs gold 58"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 8542,
+    "estimated_cost_usd": 0.000112,
+    "meta": {
+      "hardness": "hard",
+      "split": "heldout",
+      "db_id": "flight_2",
+      "sampleRows": 0
+    }
+  },
+  {
+    "id": "spider_dev_0275",
+    "input": {
+      "question": "Find the names of stores whose number products is more than the average number of products.",
+      "db_id": "employee_hire_evaluation"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To solve this problem, we first need to identify the relevant table, which is the \"shop\" table since it contains the information about the number of products in each store. Then, we calculate the average number of products across all stores. Finally, we select the names of stores where the number of products exceeds this average. \n\nWe will use the \"shop\" table to find the average number of products and then use this average to filter the stores.\n\n```sql\nSELECT Name \nFROM shop \nWHERE Number_products > (SELECT AVG(Number_products) FROM shop)\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (3 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 7317,
+    "estimated_cost_usd": 0.000107,
+    "meta": {
+      "hardness": "hard",
+      "split": "heldout",
+      "db_id": "employee_hire_evaluation",
+      "sampleRows": 0
+    }
+  },
+  {
+    "id": "spider_dev_0281",
+    "input": {
+      "question": "Find the names of employees who never won any award in the evaluation.",
+      "db_id": "employee_hire_evaluation"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To find the names of employees who never won any award in the evaluation, we need to identify employees who do not have any entries in the \"evaluation\" table. We can do this by using a `LEFT JOIN` or a `NOT IN` clause to find employees who do not have a matching record in the \"evaluation\" table. We will use a `NOT IN` clause for simplicity.\n\nWe will select the \"Name\" column from the \"employee\" table where the \"Employee_ID\" is not present in the \"evaluation\" table.\n\n```sql\nSELECT Name\nFROM employee\nWHERE Employee_ID NOT IN (SELECT Employee_ID FROM evaluation);\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (5 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 6218,
+    "estimated_cost_usd": 0.000112,
+    "meta": {
+      "hardness": "hard",
+      "split": "heldout",
+      "db_id": "employee_hire_evaluation",
+      "sampleRows": 0
+    }
+  },
+  {
+    "id": "spider_dev_0285",
+    "input": {
+      "question": "Find the name of the shops that do not hire any employee.",
+      "db_id": "employee_hire_evaluation"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To find the name of shops that do not hire any employees, we need to identify shops that do not have any corresponding records in the \"hiring\" table. This can be achieved by using a LEFT JOIN or a subquery to find shops without matches in the \"hiring\" table. We will use a subquery for this purpose.\n\nWe'll select the shop names from the \"shop\" table where the Shop_ID does not appear in the \"hiring\" table, indicating that no employees are hired by these shops.\n\n```sql\nSELECT Name \nFROM shop \nWHERE Shop_ID NOT IN (SELECT Shop_ID FROM hiring);\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (3 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 7144,
+    "estimated_cost_usd": 0.000111,
+    "meta": {
+      "hardness": "hard",
+      "split": "heldout",
+      "db_id": "employee_hire_evaluation",
+      "sampleRows": 0
+    }
+  },
+  {
+    "id": "spider_dev_0346",
+    "input": {
+      "question": "What are the codes of template types that are not used for any document?",
+      "db_id": "cre_Doc_Template_Mgt"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To find the codes of template types that are not used for any document, we need to identify the template types that do not have a corresponding record in the \"Templates\" table. This involves selecting all template types from the \"Ref_Template_Types\" table and excluding those that have a match in the \"Templates\" table. The approach involves using a LEFT JOIN or a subquery to filter out the used template types.\n\nWe will use a subquery to find the template types used in the \"Templates\" table and then select from \"Ref_Template_Types\" where the type code does not appear in the subquery's results.\n\n```sql\nSELECT Template_Type_Code \nFROM Ref_Template_Types \nWHERE Template_Type_Code NOT IN (\n  SELECT Template_Type_Code \n  FROM Templates\n);\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": false,
+        "reason": "result differs from gold \u2014 0 rows vs gold 1"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 10110,
+    "estimated_cost_usd": 0.000127,
+    "meta": {
+      "hardness": "hard",
+      "split": "heldout",
+      "db_id": "cre_Doc_Template_Mgt",
+      "sampleRows": 0
+    }
+  },
+  {
+    "id": "spider_dev_0375",
+    "input": {
+      "question": "What is the document id with least number of paragraphs?",
+      "db_id": "cre_Doc_Template_Mgt"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To find the document id with the least number of paragraphs, we first need to count the number of paragraphs for each document. This can be achieved by joining the \"Documents\" table with the \"Paragraphs\" table and grouping by \"Document_ID\". Then, we can use a subquery or an aggregate function like MIN to identify the document with the minimum count.\n\n```sql\nSELECT Document_ID\nFROM Paragraphs\nGROUP BY Document_ID\nORDER BY COUNT(Paragraph_ID) ASC\nLIMIT 1;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 5979,
+    "estimated_cost_usd": 0.000108,
+    "meta": {
+      "hardness": "hard",
+      "split": "heldout",
+      "db_id": "cre_Doc_Template_Mgt",
+      "sampleRows": 0
+    }
+  },
+  {
+    "id": "spider_dev_0380",
+    "input": {
+      "question": "What are the ids of documents that contain the paragraph text 'Brazil' and 'Ireland'?",
+      "db_id": "cre_Doc_Template_Mgt"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To solve this problem, we first identify the relevant tables and columns. The `Documents` table contains document information, and the `Paragraphs` table contains paragraph text for each document, with a foreign key referencing the `Document_ID` in the `Documents` table. We need to find the `Document_ID`s that have paragraphs containing both 'Brazil' and 'Ireland'. We can achieve this by using a subquery to filter the paragraphs and then selecting the distinct `Document_ID`s from the results.\n\n```sql\nSELECT DISTINCT D.Document_ID\nFROM Documents D\nJOIN Paragraphs P ON D.Document_ID = P.Document_ID\nWHERE P.Paragraph_Text IN ('Brazil', 'Ireland')\n```\nHowever, the above SQL only returns documents that have either 'Brazil' or 'Ireland' but does not guarantee that both are present in the same document. To achieve the correct result, we can modify the query as follows:\n\n```sql\nSELECT D.Document_ID\nFROM Documents D\nWHERE D.Document_ID IN (\n  SELECT P1.Document_ID\n  FROM Paragraphs P1\n  WHERE P1.Paragraph_Text = 'Brazil'\n)\nAND D.Document_ID IN (\n  SELECT P2.Document_ID\n  FROM Paragraphs P2\n  WHERE P2.Paragraph_Text = 'Ireland'\n)\n```\nThis query correctly returns the `Document_ID`s of documents that contain paragraphs with both 'Brazil' and 'Ireland'. However, the `IN` clause with subqueries might not be the most efficient way, especially for larger datasets. An alternative approach could utilize `GROUP BY` and `HAVING` to potentially improve performance by reducing the number of rows being processed:\n\n```sql\nSELECT P.Document_ID\nFROM Paragraphs P\nWHERE P.Paragraph_Text IN ('Brazil', 'Ireland')\nGROUP BY P.Document_ID\nHAVING COUNT(DISTINCT P.Paragraph_Text) = 2\n```\nThis version of the query groups paragraphs by `Document_ID`, filters for those containing either 'Brazil' or 'Ireland', and then selects only the groups that have exactly two distinct paragraph texts (i.e., both 'Brazil' and 'Ireland' are present).\n\n```sql\nSELECT P.Document_ID\nFROM Paragraphs P\nWHERE P.Paragraph_Text IN ('Brazil', 'Ireland')\nGROUP BY P.Document_ID\nHAVING COUNT(DISTINCT P.Paragraph_Text) = 2\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 25802,
+    "estimated_cost_usd": 0.000234,
+    "meta": {
+      "hardness": "hard",
+      "split": "heldout",
+      "db_id": "cre_Doc_Template_Mgt",
+      "sampleRows": 0
+    }
+  },
+  {
+    "id": "spider_dev_0605",
+    "input": {
+      "question": "List the language used least number of TV Channel. List language and number of TV Channel.",
+      "db_id": "tvshow"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To answer this question, we need to find the language with the least number of TV channels. We can achieve this by grouping the TV channels by language and counting the number of channels in each group. We will use the `TV_Channel` table, which contains the language information for each channel. \n\nWe will use the `GROUP BY` clause to group the channels by language, and the `COUNT` function to count the number of channels in each group. \n\nFinally, we will use the `ORDER BY` clause to sort the results by the count of channels in ascending order and `LIMIT 1` to get the language with the least number of TV channels.\n\n```sql\nSELECT Language, COUNT(id) as num_channels\nFROM TV_Channel\nGROUP BY Language\nORDER BY num_channels ASC\nLIMIT 1;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 6974,
+    "estimated_cost_usd": 0.000126,
+    "meta": {
+      "hardness": "hard",
+      "split": "heldout",
+      "db_id": "tvshow",
+      "sampleRows": 0
+    }
+  },
+  {
+    "id": "spider_dev_0644",
+    "input": {
+      "question": "What are the ids of the TV channels that do not have any cartoons directed by Ben Jones?",
+      "db_id": "tvshow"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To answer this question, we need to find the TV channels that do not have any cartoons directed by Ben Jones. We can achieve this by first identifying the channels that have cartoons directed by Ben Jones, and then selecting the channels that are not in this list. This involves joining the `TV_Channel` table with the `cartoon` table based on the `Channel` foreign key.\n\nWe will use a `NOT IN` or `NOT EXISTS` clause to filter out the channels that have cartoons directed by Ben Jones.\n\n```sql\nSELECT id \nFROM TV_Channel \nWHERE id NOT IN (\n  SELECT Channel \n  FROM cartoon \n  WHERE Directed_by = 'Ben Jones'\n)\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (11 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 5415,
+    "estimated_cost_usd": 0.000117,
+    "meta": {
+      "hardness": "hard",
+      "split": "heldout",
+      "db_id": "tvshow",
+      "sampleRows": 0
+    }
+  },
+  {
+    "id": "spider_dev_0646",
+    "input": {
+      "question": "What are the package options of all tv channels that are not playing any cartoons directed by Ben Jones?",
+      "db_id": "tvshow"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To answer this question, we first need to identify the TV channels that are not playing any cartoons directed by Ben Jones. This requires us to join the `cartoon` table with the `TV_Channel` table on the `Channel` field. We then need to exclude the channels that have cartoons directed by Ben Jones. Finally, we retrieve the package options of the remaining TV channels.\n\n```sql\nSELECT T1.Package_Option \nFROM TV_Channel T1 \nWHERE T1.id NOT IN (\n  SELECT T2.Channel \n  FROM cartoon T2 \n  WHERE T2.Directed_by = 'Ben Jones'\n)\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (11 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 4052,
+    "estimated_cost_usd": 0.000113,
+    "meta": {
+      "hardness": "hard",
+      "split": "heldout",
+      "db_id": "tvshow",
+      "sampleRows": 0
+    }
+  },
+  {
+    "id": "spider_dev_0668",
+    "input": {
+      "question": "Return the money rank of the poker player with the greatest height.",
+      "db_id": "poker_player"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To answer this question, we need to find the poker player with the greatest height, which involves joining the \"people\" table with the \"poker_player\" table based on the \"People_ID\" column. We then use the MAX function to find the greatest height and return the corresponding \"Money_Rank\". \n\n```sql\nSELECT T1.Money_Rank\nFROM poker_player T1\nINNER JOIN people T2 ON T1.People_ID = T2.People_ID\nORDER BY T2.Height DESC\nLIMIT 1;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 6009,
+    "estimated_cost_usd": 9.2e-05,
+    "meta": {
+      "hardness": "hard",
+      "split": "heldout",
+      "db_id": "poker_player",
+      "sampleRows": 0
+    }
+  },
+  {
+    "id": "spider_dev_0676",
+    "input": {
+      "question": "Give the nationality that is most common across all people.",
+      "db_id": "poker_player"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To find the most common nationality across all people, we need to count the occurrences of each nationality in the \"people\" table and then find the nationality with the highest count. This can be achieved by using the `COUNT` aggregation function and `GROUP BY` clause. We will use a subquery to get the maximum count and then select the nationality that corresponds to this maximum count.\n\n```sql\nSELECT Nationality\nFROM people\nGROUP BY Nationality\nORDER BY COUNT(Nationality) DESC\nLIMIT 1;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 4839,
+    "estimated_cost_usd": 9.1e-05,
+    "meta": {
+      "hardness": "hard",
+      "split": "heldout",
+      "db_id": "poker_player",
+      "sampleRows": 0
+    }
+  },
+  {
+    "id": "spider_dev_0684",
+    "input": {
+      "question": "What are the names of people who do not play poker?",
+      "db_id": "poker_player"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To answer this question, we need to find the names of people who do not have an entry in the \"poker_player\" table, which means they do not play poker. We can achieve this by selecting the names from the \"people\" table where the \"People_ID\" does not exist in the \"poker_player\" table. This can be done using a LEFT JOIN or a NOT IN/NOT EXISTS clause.\n\nWe will use a NOT IN clause to exclude people who have a \"People_ID\" in the \"poker_player\" table.\n\n```sql\nSELECT Name\nFROM people\nWHERE People_ID NOT IN (SELECT People_ID FROM poker_player);\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (2 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 10394,
+    "estimated_cost_usd": 0.0001,
+    "meta": {
+      "hardness": "hard",
+      "split": "heldout",
+      "db_id": "poker_player",
+      "sampleRows": 0
+    }
+  },
+  {
+    "id": "spider_dev_0759",
+    "input": {
+      "question": "What languages are only used by a single country with a republic government?",
+      "db_id": "world_1"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To answer this question, we need to find the languages that are only used by a single country and that country has a republic government. We can achieve this by joining the `countrylanguage` table with the `country` table on the `CountryCode` field, then filtering for countries with a government form that includes the word'republic'. We also need to count the number of countries that speak each language and only include languages that are spoken by one country.\n\n```sql\nSELECT Language\nFROM countrylanguage\nWHERE CountryCode IN (\n    SELECT Code\n    FROM country\n    WHERE GovernmentForm LIKE '%republic%'\n)\nGROUP BY Language\nHAVING COUNT(CountryCode) = 1\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": false,
+        "reason": "result differs from gold \u2014 259+ rows vs gold 258"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 9251,
+    "estimated_cost_usd": 0.000129,
+    "meta": {
+      "hardness": "hard",
+      "split": "heldout",
+      "db_id": "world_1",
+      "sampleRows": 0
+    }
+  },
+  {
+    "id": "spider_dev_0783",
+    "input": {
+      "question": "Return the codes of countries that do not speak English and do not have Republics for governments.",
+      "db_id": "world_1"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To answer this question, we need to find the codes of countries that do not speak English and do not have Republics for governments. We will use the `country` table for government information and the `countrylanguage` table to check for English language. We will select the codes from `country` where the government form is not a Republic and the country code does not exist in the `countrylanguage` table with English language.\n\n```sql\nSELECT Code \nFROM country \nWHERE GovernmentForm NOT LIKE '%Republic%' \nAND Code NOT IN (\n  SELECT CountryCode \n  FROM countrylanguage \n  WHERE Language = 'English'\n);\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": false,
+        "reason": "result differs from gold \u2014 49 rows vs gold 69"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 4475,
+    "estimated_cost_usd": 0.000125,
+    "meta": {
+      "hardness": "hard",
+      "split": "heldout",
+      "db_id": "world_1",
+      "sampleRows": 0
+    }
+  },
+  {
+    "id": "spider_dev_0815",
+    "input": {
+      "question": "Give the language that is spoken in the most countries.",
+      "db_id": "world_1"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To find the language that is spoken in the most countries, we need to analyze the \"countrylanguage\" table, which contains information about the languages spoken in each country. We will count the number of countries where each language is spoken and then select the language with the highest count. This can be achieved by using a GROUP BY statement to group the languages by name and then counting the number of countries for each language.\n\n```sql\nSELECT Language\nFROM countrylanguage\nGROUP BY Language\nORDER BY COUNT(CountryCode) DESC\nLIMIT 1;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 4865,
+    "estimated_cost_usd": 0.000119,
+    "meta": {
+      "hardness": "hard",
+      "split": "heldout",
+      "db_id": "world_1",
+      "sampleRows": 0
+    }
+  },
+  {
+    "id": "spider_dev_1014",
+    "input": {
+      "question": "Please show the most common citizenship of singers.",
+      "db_id": "singer"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To find the most common citizenship of singers, we need to count the occurrences of each citizenship and then find the one with the highest count. We can achieve this by using the `COUNT` function in combination with the `GROUP BY` clause to group the singers by their citizenship. Finally, we use the `ORDER BY` and `LIMIT` clauses to find the most common citizenship.\n\n```sql\nSELECT Citizenship\nFROM singer\nGROUP BY Citizenship\nORDER BY COUNT(Singer_ID) DESC\nLIMIT 1;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 5223,
+    "estimated_cost_usd": 8.9e-05,
+    "meta": {
+      "hardness": "hard",
+      "split": "heldout",
+      "db_id": "singer",
+      "sampleRows": 0
+    }
+  },
+  {
+    "id": "spider_dev_1015",
+    "input": {
+      "question": "What is the most common singer citizenship ?",
+      "db_id": "singer"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To find the most common singer citizenship, we need to count the occurrences of each citizenship in the `singer` table and then select the one with the highest count. The `song` table is not relevant to this question. We can use the `COUNT` aggregation function and `GROUP BY` clause to achieve this.\n\n```sql\nSELECT Citizenship \nFROM singer \nGROUP BY Citizenship \nORDER BY COUNT(Singer_ID) DESC \nLIMIT 1;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 5008,
+    "estimated_cost_usd": 8.5e-05,
+    "meta": {
+      "hardness": "hard",
+      "split": "heldout",
+      "db_id": "singer",
+      "sampleRows": 0
+    }
+  },
+  {
+    "id": "spider_dev_1028",
+    "input": {
+      "question": "Show the citizenship shared by singers with birth year before 1945 and after 1955.",
+      "db_id": "singer"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To find the citizenship shared by singers with birth year before 1945 and after 1955, we need to query the `singer` table for the relevant birth years and then find the intersection of citizenships. We can achieve this by using the `INTERSECT` operator in SQLite, which returns rows that are common to both queries.\n\nWe will first select the distinct citizenships for singers born before 1945, and then select the distinct citizenships for singers born after 1955, and use `INTERSECT` to find the common citizenships.\n\n```sql\nSELECT Citizenship FROM singer WHERE Birth_Year < 1945\nINTERSECT\nSELECT Citizenship FROM singer WHERE Birth_Year > 1955;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 5463,
+    "estimated_cost_usd": 0.000104,
+    "meta": {
+      "hardness": "hard",
+      "split": "heldout",
+      "db_id": "singer",
+      "sampleRows": 0
+    }
+  },
+  {
+    "id": "spider_dev_1033",
+    "input": {
+      "question": "What are the names of properties that are either houses or apartments with more than 1 room?",
+      "db_id": "real_estate_properties"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To answer this question, we first need to identify the relevant tables and columns in the provided schema. The question asks for property names that are either houses or apartments with more than 1 room. We can find the property type and room count in the `Properties` table. We will filter the properties based on their type (houses or apartments) and the number of rooms.\n\nWe then need to join the `Properties` table with the `Ref_Property_Types` table to get the property type description, but since the question only asks for property names, this join is not necessary.\n\n```sql\nSELECT property_name \nFROM Properties \nWHERE (property_type_code = 'hse' OR property_type_code = 'apt') \n  AND room_count > 1;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": false,
+        "reason": "result differs from gold \u2014 0 rows vs gold 8"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 8273,
+    "estimated_cost_usd": 0.000162,
+    "meta": {
+      "hardness": "hard",
+      "split": "heldout",
+      "db_id": "real_estate_properties",
+      "sampleRows": 0
+    }
+  },
+  {
+    "id": "spider_dev_0024",
+    "input": {
+      "question": "Show the stadium name and capacity with most number of concerts in year 2014 or after.",
+      "db_id": "concert_singer"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To answer this question, we need to join the `concert` table with the `stadium` table based on the `Stadium_ID` foreign key. We then filter the concerts to those that occurred in 2014 or later and group the results by stadium to count the number of concerts at each stadium. Finally, we sort the stadiums by concert count in descending order and select the stadium with the highest count.\n\nWe will use a subquery to first filter the concerts and then join with the stadium table to get the required information.\n\n```sql\nSELECT s.Name, s.Capacity\nFROM stadium s\nJOIN (\n  SELECT c.Stadium_ID, COUNT(*) as concert_count\n  FROM concert c\n  WHERE c.Year >= '2014'\n  GROUP BY c.Stadium_ID\n) c ON s.Stadium_ID = c.Stadium_ID\nORDER BY c.concert_count DESC\nLIMIT 1;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 9315,
+    "estimated_cost_usd": 0.000135,
+    "meta": {
+      "hardness": "extra",
+      "split": "heldout",
+      "db_id": "concert_singer",
+      "sampleRows": 0
+    }
+  },
+  {
+    "id": "spider_dev_0025",
+    "input": {
+      "question": "What is the name and capacity of the stadium with the most concerts after 2013 ?",
+      "db_id": "concert_singer"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To find the stadium with the most concerts after 2013, we need to join the `concert` and `stadium` tables on the `Stadium_ID` column and filter the concerts to only those that occurred after 2013. We then need to count the number of concerts for each stadium and select the stadium with the highest count.\n\n```sql\nSELECT s.Name, s.Capacity\nFROM stadium s\nJOIN concert c ON s.Stadium_ID = c.Stadium_ID\nWHERE c.Year > '2013'\nGROUP BY s.Name, s.Capacity\nORDER BY COUNT(c.concert_ID) DESC\nLIMIT 1;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 5222,
+    "estimated_cost_usd": 0.000117,
+    "meta": {
+      "hardness": "extra",
+      "split": "heldout",
+      "db_id": "concert_singer",
+      "sampleRows": 0
+    }
+  },
+  {
+    "id": "spider_dev_0041",
+    "input": {
+      "question": "Find the name and location of the stadiums which some concerts happened in the years of both 2014 and 2015.",
+      "db_id": "concert_singer"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To solve this, we first identify the relevant tables and columns: `concert` for concert information, `stadium` for stadium details, and the foreign key in `concert` that references `stadium`. We need to find stadiums that had concerts in both 2014 and 2015. This involves filtering concerts by year and then joining with stadiums to get their names and locations.\n\nWe use a subquery or an intersect operation to find the stadium IDs that appear in both years and then join this result with the `stadium` table to get the required details.\n\n```sql\nSELECT S.Name, S.Location\nFROM stadium S\nWHERE S.Stadium_ID IN (\n  SELECT C1.Stadium_ID\n  FROM concert C1\n  WHERE C1.Year = '2014'\n  AND C1.Stadium_ID IN (\n    SELECT C2.Stadium_ID\n    FROM concert C2\n    WHERE C2.Year = '2015'\n  )\n)\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 5425,
+    "estimated_cost_usd": 0.000139,
+    "meta": {
+      "hardness": "extra",
+      "split": "heldout",
+      "db_id": "concert_singer",
+      "sampleRows": 0
+    }
+  },
+  {
+    "id": "spider_dev_0042",
+    "input": {
+      "question": "What are the names and locations of the stadiums that had concerts that occurred in both 2014 and 2015?",
+      "db_id": "concert_singer"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To answer this question, we first need to identify the relevant tables and columns. The `concert` table contains information about concerts, including the year they occurred and the stadium where they were held. The `stadium` table contains information about the stadiums, including their names and locations. We can use the `Stadium_ID` column to join these two tables.\n\nWe will use a subquery to find the `Stadium_ID`s that had concerts in both 2014 and 2015, and then join this result with the `stadium` table to get the names and locations of these stadiums.\n\n```sql\nSELECT s.Name, s.Location\nFROM stadium s\nWHERE s.Stadium_ID IN (\n  SELECT c.Stadium_ID\n  FROM concert c\n  WHERE c.Year IN ('2014', '2015')\n  GROUP BY c.Stadium_ID\n  HAVING COUNT(DISTINCT c.Year) = 2\n)\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 5170,
+    "estimated_cost_usd": 0.000137,
+    "meta": {
+      "hardness": "extra",
+      "split": "heldout",
+      "db_id": "concert_singer",
+      "sampleRows": 0
+    }
+  },
+  {
+    "id": "spider_dev_0221",
+    "input": {
+      "question": "Which city has most number of arriving flights?",
+      "db_id": "flight_2"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To determine the city with the most arriving flights, we need to count the number of flights arriving at each city. This can be done by joining the `FLIGHTS` table with the `AIRPORTS` table on the `DestAirport` column, which represents the destination airport of each flight. We then group the results by city and count the number of rows in each group.\n\n```sql\nSELECT T1.City\nFROM AIRPORTS AS T1\nJOIN FLIGHTS AS T2 ON T1.AirportCode = T2.DestAirport\nGROUP BY T1.City\nORDER BY COUNT(*) DESC\nLIMIT 1;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 4925,
+    "estimated_cost_usd": 0.000105,
+    "meta": {
+      "hardness": "extra",
+      "split": "heldout",
+      "db_id": "flight_2",
+      "sampleRows": 0
+    }
+  },
+  {
+    "id": "spider_dev_0225",
+    "input": {
+      "question": "What is the code of airport that has the highest number of flights?",
+      "db_id": "flight_2"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To answer the question, we need to identify the airport with the highest number of flights, which involves counting the occurrences of each airport code in the `FLIGHTS` table. We can achieve this by using a subquery to count the occurrences of each airport code, then selecting the airport code with the maximum count. \n\nThe `FLIGHTS` table contains both `SourceAirport` and `DestAirport` fields, so we need to consider both when counting the occurrences of each airport code.\n\n```sql\nSELECT AirportCode\nFROM AIRPORTS\nWHERE AirportCode = (\n  SELECT AirportCode\n  FROM (\n    SELECT SourceAirport AS AirportCode\n    FROM FLIGHTS\n    UNION ALL\n    SELECT DestAirport AS AirportCode\n    FROM FLIGHTS\n  ) AS combined\n  GROUP BY AirportCode\n  ORDER BY COUNT(*) DESC\n  LIMIT 1\n)\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 7368,
+    "estimated_cost_usd": 0.000122,
+    "meta": {
+      "hardness": "extra",
+      "split": "heldout",
+      "db_id": "flight_2",
+      "sampleRows": 0
+    }
+  },
+  {
+    "id": "spider_dev_0229",
+    "input": {
+      "question": "Which airline has most number of flights?",
+      "db_id": "flight_2"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To find the airline with the most number of flights, we first need to join the `FLIGHTS` table with the `AIRLINES` table based on the `Airline` column. Then, we can use the `COUNT` function to count the number of flights for each airline and sort the results in descending order. Finally, we select the airline with the highest count.\n\n```sql\nSELECT A.Airline, COUNT(F.FlightNo) as num_flights\nFROM AIRLINES A\nJOIN FLIGHTS F ON A.uid = F.Airline\nGROUP BY A.Airline\nORDER BY num_flights DESC\nLIMIT 1\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": false,
+        "reason": "result differs from gold \u2014 1 rows vs gold 1; 2 columns vs gold 1 (row order checked: gold has ORDER BY)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 5631,
+    "estimated_cost_usd": 0.000107,
+    "meta": {
+      "hardness": "extra",
+      "split": "heldout",
+      "db_id": "flight_2",
+      "sampleRows": 0
+    }
+  },
+  {
+    "id": "spider_dev_0232",
+    "input": {
+      "question": "What is the abbreviation of the airilne has the fewest flights and what country is it in?",
+      "db_id": "flight_2"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To find the airline with the fewest flights and its country, we need to join the `FLIGHTS` and `AIRLINES` tables to count the number of flights per airline, then sort the results to find the airline with the minimum count. We also need to include the country of this airline in the output. \n\n```sql\nSELECT A.Abbreviation, A.Country\nFROM AIRLINES A\nJOIN (\n  SELECT Airline, COUNT(*) as num_flights\n  FROM FLIGHTS\n  GROUP BY Airline\n) F ON A.uid = F.Airline\nORDER BY F.num_flights\nLIMIT 1;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 4248,
+    "estimated_cost_usd": 0.000107,
+    "meta": {
+      "hardness": "extra",
+      "split": "heldout",
+      "db_id": "flight_2",
+      "sampleRows": 0
+    }
+  },
+  {
+    "id": "spider_dev_0239",
+    "input": {
+      "question": "Find all airlines that have flights from airport 'CVO' but not from 'APG'.",
+      "db_id": "flight_2"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To answer this question, we need to find the airlines that have flights from airport 'CVO' but not from 'APG'. We can start by finding the flights from 'CVO' and then exclude the airlines that also have flights from 'APG'. We will join the `FLIGHTS` table with the `AIRLINES` table to get the airline names.\n\n```sql\nSELECT A.Airline\nFROM AIRLINES A\nJOIN FLIGHTS F ON A.uid = F.Airline\nWHERE F.SourceAirport = 'CVO'\nAND A.uid NOT IN (\n  SELECT F.Airline\n  FROM FLIGHTS F\n  WHERE F.SourceAirport = 'APG'\n)\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 11325,
+    "estimated_cost_usd": 0.000111,
+    "meta": {
+      "hardness": "extra",
+      "split": "heldout",
+      "db_id": "flight_2",
+      "sampleRows": 0
+    }
+  },
+  {
+    "id": "spider_dev_0277",
+    "input": {
+      "question": "find the name of employee who was awarded the most times in the evaluation.",
+      "db_id": "employee_hire_evaluation"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To find the name of the employee who was awarded the most times in the evaluation, we need to join the \"employee\" and \"evaluation\" tables on the \"Employee_ID\" column. We then count the number of awards for each employee and select the employee with the maximum count. \n\n```sql\nSELECT T1.Name\nFROM employee T1\nJOIN (\n  SELECT Employee_ID, COUNT(*) as award_count\n  FROM evaluation\n  GROUP BY Employee_ID\n) T2\nON T1.Employee_ID = T2.Employee_ID\nORDER BY T2.award_count DESC\nLIMIT 1;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 9613,
+    "estimated_cost_usd": 0.000109,
+    "meta": {
+      "hardness": "extra",
+      "split": "heldout",
+      "db_id": "employee_hire_evaluation",
+      "sampleRows": 0
+    }
+  },
+  {
+    "id": "spider_dev_0278",
+    "input": {
+      "question": "Which employee received the most awards in evaluations? Give me the employee name.",
+      "db_id": "employee_hire_evaluation"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To find the employee who received the most awards in evaluations, we need to count the number of evaluations for each employee and then select the employee with the highest count. We can achieve this by joining the \"employee\" table with the \"evaluation\" table on the \"Employee_ID\" column, grouping by employee, and using the COUNT function to count the number of evaluations. We then select the employee with the maximum count.\n\nWe use a subquery to first find the maximum count of evaluations and then select the employee name from the subquery result.\n\n```sql\nSELECT Name\nFROM employee\nWHERE Employee_ID = (\n  SELECT Employee_ID\n  FROM evaluation\n  GROUP BY Employee_ID\n  ORDER BY COUNT(*) DESC\n  LIMIT 1\n)\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 16382,
+    "estimated_cost_usd": 0.000119,
+    "meta": {
+      "hardness": "extra",
+      "split": "heldout",
+      "db_id": "employee_hire_evaluation",
+      "sampleRows": 0
+    }
+  },
+  {
+    "id": "spider_dev_0283",
+    "input": {
+      "question": "What is the name of the shop that is hiring the largest number of employees?",
+      "db_id": "employee_hire_evaluation"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To find the shop that is hiring the largest number of employees, we first need to identify the table that stores information about hiring, which is the \"hiring\" table. Then, we join this table with the \"shop\" table to access the shop names. We use the COUNT() function to count the number of employees hired by each shop and the MAX() function or ORDER BY and LIMIT 1 to find the shop with the highest count.\n\n```sql\nSELECT s.Name \nFROM hiring h \nJOIN shop s ON h.Shop_ID = s.Shop_ID \nGROUP BY s.Name \nORDER BY COUNT(h.Employee_ID) DESC \nLIMIT 1;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 14437,
+    "estimated_cost_usd": 0.000113,
+    "meta": {
+      "hardness": "extra",
+      "split": "heldout",
+      "db_id": "employee_hire_evaluation",
+      "sampleRows": 0
+    }
+  },
+  {
+    "id": "spider_dev_0284",
+    "input": {
+      "question": "Which shop has the most employees? Give me the shop name.",
+      "db_id": "employee_hire_evaluation"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To answer the question, we need to join the \"hiring\" table with the \"shop\" table based on the \"Shop_ID\" foreign key. We then use the COUNT function to count the number of employees in each shop and use the MAX function to find the shop with the maximum number of employees.\n\n```sql\nSELECT s.Name\nFROM shop s\nJOIN hiring h ON s.Shop_ID = h.Shop_ID\nGROUP BY s.Name\nORDER BY COUNT(h.Employee_ID) DESC\nLIMIT 1\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 13209,
+    "estimated_cost_usd": 0.000104,
+    "meta": {
+      "hardness": "extra",
+      "split": "heldout",
+      "db_id": "employee_hire_evaluation",
+      "sampleRows": 0
+    }
+  },
+  {
+    "id": "spider_dev_0311",
+    "input": {
+      "question": "What is the id and type code for the template used by the most documents?",
+      "db_id": "cre_Doc_Template_Mgt"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To find the template used by the most documents, we first need to count the number of documents for each template, then find the template with the maximum count, and finally retrieve its id and type code. We can achieve this by joining the \"Documents\" table with the \"Templates\" table, grouping by template id, counting the number of documents for each template, and then ordering the results to find the template with the most documents.\n\n```sql\nSELECT T.Template_ID, T.Template_Type_Code\nFROM Templates T\nJOIN (\n  SELECT Template_ID, COUNT(*) as doc_count\n  FROM Documents\n  GROUP BY Template_ID\n) D ON T.Template_ID = D.Template_ID\nORDER BY D.doc_count DESC\nLIMIT 1;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": false,
+        "reason": "result differs from gold \u2014 1 rows vs gold 1 (row order checked: gold has ORDER BY)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 11264,
+    "estimated_cost_usd": 0.000124,
+    "meta": {
+      "hardness": "extra",
+      "split": "heldout",
+      "db_id": "cre_Doc_Template_Mgt",
+      "sampleRows": 0
+    }
+  },
+  {
+    "id": "spider_dev_0343",
+    "input": {
+      "question": "Which template type code is used by most number of documents?",
+      "db_id": "cre_Doc_Template_Mgt"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To answer the question, we need to find the template type code used by the most number of documents. This involves joining the \"Documents\" and \"Templates\" tables to get the template type code for each document, and then counting the occurrences of each template type code.\n\nWe will use a SQL query with a JOIN and GROUP BY to achieve this, and then use the MAX function with a subquery to get the template type code with the highest count.\n\n```sql\nSELECT Template_Type_Code\nFROM (\n  SELECT t.Template_Type_Code, COUNT(d.Document_ID) as count\n  FROM Documents d\n  JOIN Templates t ON d.Template_ID = t.Template_ID\n  GROUP BY t.Template_Type_Code\n)\nORDER BY count DESC\nLIMIT 1;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 8332,
+    "estimated_cost_usd": 0.000124,
+    "meta": {
+      "hardness": "extra",
+      "split": "heldout",
+      "db_id": "cre_Doc_Template_Mgt",
+      "sampleRows": 0
+    }
+  },
+  {
+    "id": "spider_dev_0344",
+    "input": {
+      "question": "Return the code of the template type that is most commonly used in documents.",
+      "db_id": "cre_Doc_Template_Mgt"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To find the code of the template type that is most commonly used in documents, we need to join the `Documents` table with the `Templates` table on the `Template_ID` column. Then, we join the `Templates` table with the `Ref_Template_Types` table on the `Template_Type_Code` column. Finally, we use the `COUNT` function to count the number of occurrences of each template type and return the one with the highest count.\n\nWe will use a subquery to count the occurrences of each template type and then select the one with the highest count.\n\n```sql\nSELECT Template_Type_Code\nFROM (\n  SELECT T.Template_Type_Code, COUNT(D.Document_ID) as count\n  FROM Documents D\n  JOIN Templates T ON D.Template_ID = T.Template_ID\n  GROUP BY T.Template_Type_Code\n)\nORDER BY count DESC\nLIMIT 1;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 7882,
+    "estimated_cost_usd": 0.000133,
+    "meta": {
+      "hardness": "extra",
+      "split": "heldout",
+      "db_id": "cre_Doc_Template_Mgt",
+      "sampleRows": 0
+    }
+  },
+  {
+    "id": "spider_dev_0373",
+    "input": {
+      "question": "What is the document id and name with greatest number of paragraphs?",
+      "db_id": "cre_Doc_Template_Mgt"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To find the document id and name with the greatest number of paragraphs, we need to join the \"Documents\" table with the \"Paragraphs\" table on the \"Document_ID\" field, count the number of paragraphs for each document, and then select the document with the maximum count. We can achieve this by using a subquery to count the paragraphs for each document and then selecting the document with the maximum count.\n\n```sql\nSELECT D.Document_ID, D.Document_Name\nFROM Documents D\nJOIN (\n  SELECT Document_ID, COUNT(*) as num_paragraphs,\n         ROW_NUMBER() OVER (ORDER BY COUNT(*) DESC) as row_num\n  FROM Paragraphs\n  GROUP BY Document_ID\n) P ON D.Document_ID = P.Document_ID\nWHERE P.row_num = 1;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 6654,
+    "estimated_cost_usd": 0.000127,
+    "meta": {
+      "hardness": "extra",
+      "split": "heldout",
+      "db_id": "cre_Doc_Template_Mgt",
+      "sampleRows": 0
+    }
+  },
+  {
+    "id": "spider_dev_0374",
+    "input": {
+      "question": "Return the id and name of the document with the most paragraphs.",
+      "db_id": "cre_Doc_Template_Mgt"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To find the document with the most paragraphs, we need to join the \"Documents\" table with the \"Paragraphs\" table on the \"Document_ID\" column, then group by the document and count the number of paragraphs. We then order the results in descending order by the count and limit the output to the top result. \n\nWe can achieve this by using a subquery to first calculate the paragraph count for each document, and then select the document with the maximum count.\n\n```sql\nSELECT d.Document_ID, d.Document_Name\nFROM Documents d\nJOIN (\n  SELECT Document_ID, COUNT(*) as paragraph_count\n  FROM Paragraphs\n  GROUP BY Document_ID\n) p ON d.Document_ID = p.Document_ID\nORDER BY p.paragraph_count DESC\nLIMIT 1;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 5835,
+    "estimated_cost_usd": 0.000126,
+    "meta": {
+      "hardness": "extra",
+      "split": "heldout",
+      "db_id": "cre_Doc_Template_Mgt",
+      "sampleRows": 0
+    }
+  },
+  {
+    "id": "spider_dev_0637",
+    "input": {
+      "question": "Find the series name and country of the tv channel that is playing some cartoons directed by Ben Jones and Michael Chang?",
+      "db_id": "tvshow"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To find the series name and country of the TV channel that is playing some cartoons directed by Ben Jones and Michael Chang, we need to join the `TV_Channel`, `cartoon`, and `TV_series` tables based on the foreign key relationships. We filter the cartoons by their directors and then retrieve the corresponding TV channel information. \n\n```sql\nSELECT DISTINCT T1.series_name, T1.Country \nFROM TV_Channel T1\nJOIN cartoon T2 ON T1.id = T2.Channel\nWHERE T2.Directed_by LIKE '%Ben Jones%' AND T2.Directed_by LIKE '%Michael Chang%';\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": false,
+        "reason": "result differs from gold \u2014 0 rows vs gold 1"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 4865,
+    "estimated_cost_usd": 0.000113,
+    "meta": {
+      "hardness": "extra",
+      "split": "heldout",
+      "db_id": "tvshow",
+      "sampleRows": 0
+    }
+  },
+  {
+    "id": "spider_dev_0638",
+    "input": {
+      "question": "What is the series name and country of all TV channels that are playing cartoons directed by Ben Jones and cartoons directed by Michael Chang?",
+      "db_id": "tvshow"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To answer this question, we need to find the TV channels that are playing cartoons directed by Ben Jones and Michael Chang. We can do this by joining the `cartoon` table with the `TV_Channel` table on the `Channel` column. We will select the `series_name` and `Country` columns from the `TV_Channel` table where the `Directed_by` column in the `cartoon` table matches either 'Ben Jones' or 'Michael Chang'.\n\n```sql\nSELECT DISTINCT T1.series_name, T1.Country \nFROM TV_Channel AS T1\nJOIN cartoon AS T2 ON T1.id = T2.Channel\nWHERE T2.Directed_by = 'Ben Jones' OR T2.Directed_by = 'Michael Chang'\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": false,
+        "reason": "result differs from gold \u2014 2+ rows vs gold 1"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 5569,
+    "estimated_cost_usd": 0.000123,
+    "meta": {
+      "hardness": "extra",
+      "split": "heldout",
+      "db_id": "tvshow",
+      "sampleRows": 0
+    }
+  },
+  {
+    "id": "spider_dev_0740",
+    "input": {
+      "question": "What is name of the country that speaks the largest number of languages?",
+      "db_id": "world_1"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To answer this question, we need to find the country with the largest number of languages. This requires joining the `country` and `countrylanguage` tables, counting the number of languages for each country, and then selecting the country with the highest count. We'll use a subquery to first count the languages per country and then select the country with the maximum count.\n\n```sql\nSELECT c.Name \nFROM country c \nJOIN (\n  SELECT CountryCode, COUNT(Language) as lang_count\n  FROM countrylanguage\n  GROUP BY CountryCode\n) cl ON c.Code = cl.CountryCode\nORDER BY cl.lang_count DESC\nLIMIT 1;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": false,
+        "reason": "result differs from gold \u2014 1 rows vs gold 1 (row order checked: gold has ORDER BY)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 5323,
+    "estimated_cost_usd": 0.000126,
+    "meta": {
+      "hardness": "extra",
+      "split": "heldout",
+      "db_id": "world_1",
+      "sampleRows": 0
+    }
+  },
+  {
+    "id": "spider_dev_0741",
+    "input": {
+      "question": "Give the name of the nation that uses the greatest amount of languages.",
+      "db_id": "world_1"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To find the nation that uses the greatest amount of languages, we need to analyze the \"countrylanguage\" table, which contains information about languages spoken in each country. We should count the number of languages for each country by grouping the rows by \"CountryCode\". \n\nThen, we will join this result with the \"country\" table to get the names of the countries. \n\nFinally, we will order the countries by the number of languages in descending order and limit the result to the top country.\n\n```sql\nSELECT c.Name\nFROM country c\nJOIN (\n  SELECT CountryCode, COUNT(Language) as num_languages\n  FROM countrylanguage\n  GROUP BY CountryCode\n) cl ON c.Code = cl.CountryCode\nORDER BY cl.num_languages DESC\nLIMIT 1;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": false,
+        "reason": "result differs from gold \u2014 1 rows vs gold 1 (row order checked: gold has ORDER BY)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 12419,
+    "estimated_cost_usd": 0.000134,
+    "meta": {
+      "hardness": "extra",
+      "split": "heldout",
+      "db_id": "world_1",
+      "sampleRows": 0
+    }
+  },
+  {
+    "id": "spider_dev_0746",
+    "input": {
+      "question": "What are the names of nations speak both English and French?",
+      "db_id": "world_1"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To find the names of nations that speak both English and French, we need to look at the `countrylanguage` table for countries that have both 'English' and 'French' languages. Then, we can join this information with the `country` table to get the names of these countries.\n\nWe will first filter the `countrylanguage` table to find countries with both languages and then use the `CountryCode` to get the names from the `country` table.\n\n```sql\nSELECT T1.Name \nFROM country AS T1 \nJOIN countrylanguage AS T2 \nON T1.Code = T2.CountryCode \nWHERE T2.Language = 'English' \nAND T1.Code IN (SELECT CountryCode FROM countrylanguage WHERE Language = 'French');\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (6 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 6393,
+    "estimated_cost_usd": 0.000132,
+    "meta": {
+      "hardness": "extra",
+      "split": "heldout",
+      "db_id": "world_1",
+      "sampleRows": 0
+    }
+  },
+  {
+    "id": "spider_dev_0747",
+    "input": {
+      "question": "Give the names of nations that speak both English and French.",
+      "db_id": "world_1"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To find the names of nations that speak both English and French, we need to join the `country` table with the `countrylanguage` table to filter countries that have both languages. We use the `countrylanguage` table to find countries with English and French, then join this result with the `country` table to get the country names.\n\n```sql\nSELECT c.Name\nFROM country c\nJOIN (\n  SELECT cl1.CountryCode\n  FROM countrylanguage cl1\n  JOIN countrylanguage cl2 ON cl1.CountryCode = cl2.CountryCode\n  WHERE cl1.Language = 'English' AND cl2.Language = 'French'\n) AS cl ON c.Code = cl.CountryCode;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (6 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 8341,
+    "estimated_cost_usd": 0.000129,
+    "meta": {
+      "hardness": "extra",
+      "split": "heldout",
+      "db_id": "world_1",
+      "sampleRows": 0
+    }
+  },
+  {
+    "id": "spider_dev_0756",
+    "input": {
+      "question": "Which language is the most popular on the Asian continent?",
+      "db_id": "world_1"
+    },
+    "provider": "hf-llama",
+    "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "output": "To find the most popular language on the Asian continent, we need to join the `country`, `countrylanguage`, and possibly `city` tables based on the continent and country codes. The `country` table provides the continent information, while the `countrylanguage` table contains the languages spoken in each country along with their respective percentages. \n\nSince the question asks for the most popular language, we will focus on the `country` and `countrylanguage` tables. We'll filter the countries by the continent 'Asia' and then find the language with the highest total percentage across all Asian countries.\n\n```sql\nSELECT Language\nFROM countrylanguage\nJOIN country ON countrylanguage.CountryCode = country.Code\nWHERE country.Continent = 'Asia'\nGROUP BY Language\nORDER BY SUM(Percentage) DESC\nLIMIT 1;\n```",
+    "rule_scores": [
+      {
+        "key": "readOnly",
+        "passed": true,
+        "reason": "single read-only query"
+      },
+      {
+        "key": "executes",
+        "passed": true,
+        "reason": "prediction executed"
+      },
+      {
+        "key": "executionAccuracy",
+        "passed": true,
+        "reason": "result matches gold (1 rows)"
+      }
+    ],
+    "judge_scores": [],
+    "error": null,
+    "latency_ms": 6407,
+    "estimated_cost_usd": 0.000136,
+    "meta": {
+      "hardness": "extra",
+      "split": "heldout",
+      "db_id": "world_1",
+      "sampleRows": 0
+    }
+  }
+]

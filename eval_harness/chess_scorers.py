@@ -369,7 +369,7 @@ def score_reason_faithfulness(output: str, case: dict) -> ScoreResult:
 # A scorer is only meaningful relative to the corpus it runs on.
 
 # Grade bound, calibrated 2026-08-02 against the 91 non-blank stored outputs in
-# scorecard-chess.json (29 zai-glm cases have no retained output).
+# runs/chess/2026-07-17.json (29 zai-glm cases have no retained output).
 #
 #   bound  overall fail   gemini  hf-llama  zai-glm
 #     6.0     62.6%         55%      72%      55%

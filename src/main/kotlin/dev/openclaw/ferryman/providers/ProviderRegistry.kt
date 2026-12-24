@@ -4,6 +4,7 @@ import dev.openclaw.ferryman.config.FerryConfig
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
+import java.util.concurrent.ConcurrentHashMap
 
 /**
  * Holds the configured providers, lazily instantiated. A provider is only live
@@ -15,11 +16,15 @@ class ProviderRegistry(
     private val factory: (dev.openclaw.ferryman.config.ProviderConfig, String) -> LlmProvider = LlmProviderFactory::create,
     private val envLookup: (String) -> String? = { System.getenv(it) },
 ) {
+    // One instance per provider: each owns an HTTP client, and creating one per
+    // request leaked sockets until `ferry serve` stopped answering.
+    private val live = ConcurrentHashMap<String, LlmProvider>()
+
     /** Returns the live provider for [id], or null if the env var is unset. */
     fun get(id: String): LlmProvider? {
         val cfg = config.providerById(id) ?: return null
         val key = envLookup(cfg.apiKeyEnv) ?: return null
-        return factory(cfg, key)
+        return live.computeIfAbsent(id) { factory(cfg, key) }
     }
 
     /** The default provider, or null if its env var isn't set. */

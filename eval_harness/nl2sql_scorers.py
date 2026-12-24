@@ -47,6 +47,7 @@ import os
 import random
 import re
 import sqlite3
+import threading
 import time
 from collections import defaultdict
 from dataclasses import dataclass
@@ -246,6 +247,11 @@ def _read_only_authorizer(action, *_args):
     return sqlite3.SQLITE_OK if action in _READ_ACTIONS else sqlite3.SQLITE_DENY
 
 
+# Each database has one shared connection, and execute() sets per-query state on
+# it (authorizer, timeout), so parallel scoring takes turns.
+_DB_LOCK = threading.RLock()
+
+
 @lru_cache(maxsize=None)
 def _connect(db_id: str) -> sqlite3.Connection:
     """
@@ -285,6 +291,11 @@ def execute(db_id: str, sql: str, *, max_rows: int | None = None,
     prediction with more rows than gold can never match, and an unbounded
     cross join should cost a comparison, not the harness's memory.
     """
+    with _DB_LOCK:
+        return _execute_locked(db_id, sql, max_rows, timeout_s)
+
+
+def _execute_locked(db_id: str, sql: str, max_rows: int | None, timeout_s: float) -> ExecResult:
     conn = _connect(db_id)
     deadline = time.monotonic() + timeout_s
     timed_out = False
@@ -458,19 +469,26 @@ def score_for_case(output: str, case: dict) -> list[ScoreResult]:
 # frozen while the representation changes.
 
 # Rows of example data to append under each CREATE TABLE ("CREATE TABLE +
-# SELECT 3", Rajkumar et al. 2022). 0 = schema only, the default.
+# SELECT 3", Rajkumar et al. 2022), so the model can see how values are
+# written. 0 = schema only, which is what the "before" runs used.
 SAMPLE_ROWS_ENV = "FERRY_NL2SQL_SAMPLE_ROWS"
+DEFAULT_SAMPLE_ROWS = 3
 
 
 def sample_rows_setting() -> int:
     try:
-        return max(int(os.environ.get(SAMPLE_ROWS_ENV, "0") or 0), 0)
+        return max(int(os.environ.get(SAMPLE_ROWS_ENV) or DEFAULT_SAMPLE_ROWS), 0)
     except ValueError:
-        return 0
+        return DEFAULT_SAMPLE_ROWS
 
 
 def render_schema(db_id: str, sample_rows: int = 0) -> str:
     """The database's CREATE TABLE statements, optionally with example rows."""
+    with _DB_LOCK:
+        return _render_schema_locked(db_id, sample_rows)
+
+
+def _render_schema_locked(db_id: str, sample_rows: int) -> str:
     conn = _connect(db_id)
     tables = conn.execute(
         "SELECT name, sql FROM sqlite_master WHERE type = 'table' "

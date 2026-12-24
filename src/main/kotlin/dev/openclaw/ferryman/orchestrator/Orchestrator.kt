@@ -90,7 +90,10 @@ class Orchestrator(
         var outcome = "ok"
         var error: String? = null
         try {
-            return ConnectedHost.use(host.connect()) { connected ->
+            // Starting the tool servers takes about a second per call and their
+            // descriptions cost thousands of input tokens, so skip both when unused.
+            val connection = if (skill.usesTools) host.connect() else ConnectedHost(emptyList(), emptyList())
+            return ConnectedHost.use(connection) { connected ->
                 val outcome = runLoop(skill.body, input, provider, connected, toolCallsMade)
                 SkillResult(
                     output = outcome.output,

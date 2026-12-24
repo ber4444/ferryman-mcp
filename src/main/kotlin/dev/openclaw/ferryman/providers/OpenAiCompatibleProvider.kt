@@ -24,8 +24,7 @@ import kotlinx.serialization.json.JsonPrimitive
 
 /**
  * OpenAI Chat Completions–shaped provider. Covers OpenAI itself plus every
- * compatible endpoint — z.ai GLM (`https://api.z.ai/api/coding/paas/v4`,
- * model `glm-5.2`), OpenRouter, Together, Fireworks, Ollama, vLLM. Repointing
+ * compatible endpoint — Gemini, DeepInfra, OpenRouter, Together, Fireworks, Ollama, vLLM. Repointing
  * the provider is a config-only change: that is the point of the abstraction.
  *
  * Only the `chat/completions` path is used. Tool calls come back in
@@ -170,10 +169,11 @@ class OpenAiCompatibleProvider(
                         },
                     )
                 }
-                // LLM completions with tool calls can take 30-60s per turn.
-                // The CIO default is too short for that.
+                // The CIO default is too short for LLM completions. A
+                // reasoning model has taken 52s for 2048 tokens, so a full 8192
+                // can take about 210s.
                 engine {
-                    requestTimeout = 120_000
+                    requestTimeout = 300_000
                 }
             }
     }
@@ -186,8 +186,8 @@ private data class ChatCompletionRequest(
     val messages: List<ChatMessage>,
     val tools: List<ToolDef>? = null,
     @SerialName("tool_choice") val toolChoice: String? = null,
-    // Covers hidden reasoning as well as the visible reply. At 2048, glm-5-turbo
-    // spent the whole limit reasoning and returned a blank reply on 29 of 40 cases.
+    // Covers hidden reasoning as well as the visible reply. At 2048, one
+    // reasoning model spent the whole limit reasoning and returned a blank reply on 29 of 40 cases.
     @EncodeDefault @SerialName("max_tokens") val maxTokens: Int = 8192,
 )
 
