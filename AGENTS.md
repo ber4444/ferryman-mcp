@@ -35,7 +35,7 @@ ferry run --skill nl2sql \
   --input '{"question":"How many pets are there?","schema":"CREATE TABLE pets (id INTEGER, name TEXT);"}'
 ```
 
-## Where things are (`src/main/kotlin/dev/openclaw/ferryman/`)
+## Where things are (`src/main/kotlin/io/github/ber4444/ferryman/`)
 
 | Package | What it does |
 |---|---|

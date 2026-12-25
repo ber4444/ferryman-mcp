@@ -8,11 +8,11 @@ plugins {
     id("io.gitlab.arturbosch.detekt") version "1.23.8"
 }
 
-group = "dev.openclaw"
+group = "io.github.ber4444"
 version = "0.1.0"
 
 application {
-    mainClass.set("dev.openclaw.ferryman.MainKt")
+    mainClass.set("io.github.ber4444.ferryman.MainKt")
     applicationName = "ferry"
 }
 
