@@ -19,7 +19,7 @@ model was right, how long it took and what it cost.
 |---|---|---|
 | **Is a phone's built-in AI good enough to ship?** It explains moves in my [chess app](https://github.com/ber4444/compose-multiplatform-chess) | Apple's model made 8 false claims in 100 answers the app would have shown. After a fix it made none, and a blind review preferred it to the app's own text 53 to 2, with 45 ties. Gemini Nano needed a fix too ([results](https://github.com/ber4444/compose-multiplatform-chess/blob/main/evals/scorecard.md#blind-reviews)) | Both held back, fixed, then shipped |
 | **Which engine should write live captions?** For my [video app](https://github.com/ber4444/kmp-videos) | Soniox v6 got 19.9% of words wrong, Deepgram Nova-3 got 27.6%. Deepgram was faster: 1.4 s against 6.1 s ([results](https://github.com/ber4444/kmp-videos/tree/main/eval)) | Soniox v6 |
-| **Should a newer, pricier Gemini replace the old one?** For the database questions below | 92.7% right against 94.0%, a gap that could be luck, at 39% more per question ([results](#changing-the-model-is-a-change-too)) | Yes, because Google guarantees the old one only until May 2027 |
+| **Should a newer, pricier Gemini replace the old one?** For the database questions below | 92.7% right against 94.0%, a gap that could be luck, at 39% more per question ([results](#your-ai-model-is-being-retired-is-the-replacement-any-good)) | Yes, because Google guarantees the old one only until May 2027 |
 
 The first two were tested in those apps' own repos, the third with the harness here.
 
@@ -104,10 +104,12 @@ Running it for real also found problems that no accuracy score shows:
 <sub>Run on 2026-12-23. Every reply is in [`eval_harness/runs/`](eval_harness/runs/nl2sql),
 and the [log](docs/plans/nl2sql-hillclimb.md#log) lists every version tried.</sub>
 
-## Changing the model is a change too
+## Your AI model is being retired. Is the replacement any good?
 
-Both models above were due for replacement, so the new ones were scored on the same
-100 questions, three runs each, with the prompt unchanged:
+AI companies retire old models, so sooner or later an app has to switch. The new one
+can be better, worse or just pricier, and the way to find out is to ask both the same
+questions. Here the job is turning a plain-English question into a database query.
+Each model answered 100 questions with known answers, three times, with the same prompt:
 
 | Change | Before | After | Could it be luck? | Average time | Average cost |
 |---|---|---|---|---|---|
@@ -120,10 +122,12 @@ guarantees that one only until May 2027.
 
 <sub>Run on 2026-12-23. [Details](docs/plans/nl2sql-hillclimb.md#model-change).</sub>
 
-## When the model is the wrong tool
+## Where AI is the wrong tool
 
-The old and new models were asked 40 chess questions with published answers: find
-the best move (20), and judge who is winning by picking one of five scores (20).
+Some jobs shouldn't go to an AI model at all, however well it writes. Four models,
+the two in use now and the two they replaced, got 40 chess questions with published
+answers: find the best move (20), and judge who is winning by picking one of five
+scores (20).
 Each number is the average of three runs.
 
 | Model | Best move | Who is winning | Average time | Average cost |
