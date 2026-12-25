@@ -13,12 +13,57 @@ harness* is a test suite built for that: it sends the model a fixed list of
 questions with known answers, checks every reply, and reports how often each
 model was right, how long it took and what it cost.
 
-This repo has two parts:
+## Three product decisions made by testing
+
+| Question | What the test showed | Decision |
+|---|---|---|
+| **Is a phone's built-in AI good enough to ship?** It explains moves in my [chess app](https://github.com/ber4444/compose-multiplatform-chess) | Apple's model made 8 false claims in 100 answers the app would have shown. After a fix it made none, and a blind review preferred it to the app's own text 53 to 2, with 45 ties. Gemini Nano needed a fix too ([results](https://github.com/ber4444/compose-multiplatform-chess/blob/main/evals/scorecard.md#blind-reviews)) | Both held back, fixed, then shipped |
+| **Which engine should write live captions?** For my [video app](https://github.com/ber4444/kmp-videos) | Soniox v6 got 19.9% of words wrong, Deepgram Nova-3 got 27.6%. Deepgram was faster: 1.4 s against 6.1 s ([results](https://github.com/ber4444/kmp-videos/tree/main/eval)) | Soniox v6 |
+| **Should a newer, pricier Gemini replace the old one?** For the database questions below | 92.7% right against 94.0%, a gap that could be luck, at 39% more per question ([results](#changing-the-model-is-a-change-too)) | Yes, because Google guarantees the old one only until May 2027 |
+
+The first two were tested in those apps' own repos, the third with the harness here.
+
+**What these tests don't prove.** Apple's model ran in the iPhone simulator, not on a
+phone, and both phone models were tested on opening moves only. The blind reviewer was
+another AI model, and no person checked its verdicts. The captions test used 21
+one-minute clips from one organization.
+
+## What's in this repo
 
 - **The evaluation harness** (Python, [`eval_harness/`](eval_harness/README.md)),
   which runs the questions and scores the replies.
 - **`ferry`** (Kotlin), a small command-line app and HTTP server that sends the
   same prompt to different AI providers, so they can be compared fairly.
+
+## Stop a worse model from shipping
+
+A report protects nobody unless a bad score can fail the build. Give the harness a
+minimum, and it does. Here the old Llama model misses an 85% minimum, and the DeepSeek
+model that replaced it passes:
+
+```console
+$ python3 eval_harness/run_scorecard.py --skill nl2sql --min-score executionAccuracy=85 \
+    --recheck eval_harness/runs/nl2sql/heldout-after-llama-2.json \
+              eval_harness/runs/nl2sql/heldout-deepseek-2.json
+
+heldout-after-llama-2.json: 100 replies, same verdicts as saved
+  executionAccuracy [hf-llama]: 83/100 = 83.0%, minimum 85%: TOO LOW
+heldout-deepseek-2.json: 100 replies, same verdicts as saved
+  executionAccuracy [deepinfra]: 89/100 = 89.0%, minimum 85%: ok
+
+$ echo $?
+1
+```
+
+`--recheck` scores replies saved from real runs (here, each model's middle run of
+three), so it is free and needs no API key. Leave it out, and the harness asks the
+model instead.
+
+[CI](.github/workflows/eval-harness.yml) checks 4,700 saved replies again on every
+change to the harness. It fails if a current model is below 85%, or if any verdict
+differs from the saved one, so loosening a check can't quietly raise a score. It can't
+judge a new prompt, because that takes new replies
+([guide](eval_harness/README.md#fail-a-build)).
 
 ## Find the problem, fix it, measure again
 
@@ -38,13 +83,13 @@ Each version ran three times, because a model's score changes from run to run:
 
 | Model | Before | After | Change | Could it be luck? |
 |---|---|---|---|---|
-| Gemini 3.1 Flash-Lite | 91.7% | 94.0% | +2.3 points | Yes (p = 0.29) |
-| Llama 3.3 70B | 80.7% | 83.7% | +3.0 points | Yes (p = 0.23) |
+| Gemini 3.1 Flash-Lite | 91.7% | 94.0% | +2.3 points | Yes |
+| Llama 3.3 70B | 80.7% | 83.7% | +3.0 points | Yes |
 
 Both models scored higher, but 100 questions are too few to prove a gain this
 small. On the practice questions Gemini went from 81% to 88%, which is unlikely to
-be luck (p = 0.01), and Llama didn't improve at all. Quoting only that 81% to 88%
-would have oversold the fix, which is why the second set of questions exists.
+be luck, and Llama didn't improve at all. Quoting only that 81% to 88% would have
+oversold the fix, which is why the second set of questions exists.
 
 Running it for real also found problems that no accuracy score shows:
 
@@ -66,12 +111,12 @@ Both models above were due for replacement, so the new ones were scored on the s
 
 | Change | Before | After | Could it be luck? | Average time | Average cost |
 |---|---|---|---|---|---|
-| Gemini 3.1 → 3.5 Flash-Lite | 94.0% | 92.7% | Yes (p = 0.64) | 1.0 s → 0.9 s | $0.00046 → $0.00064 |
-| Llama 3.3 70B → DeepSeek V4.1 Flash | 83.7% | 89.3% | Unlikely (p = 0.006) | 6.8 s → 0.9 s | $0.00017 → $0.00014 |
+| Gemini 3.1 → 3.5 Flash-Lite | 94.0% | 92.7% | Yes | 1.0 s → 0.9 s | $0.00046 → $0.00064 |
+| Llama 3.3 70B → DeepSeek V4.1 Flash | 83.7% | 89.3% | Unlikely | 6.8 s → 0.9 s | $0.00017 → $0.00014 |
 
 DeepSeek is a clear improvement on Llama here. The newer Gemini is not measurably
 better or worse, and costs 39% more per question. It replaces 3.1 because Google
-supports that one only until May 2027.
+guarantees that one only until May 2027.
 
 <sub>Run on 2026-12-23. [Details](docs/plans/nl2sql-hillclimb.md#model-change).</sub>
 
@@ -156,10 +201,16 @@ be added there without code changes.
 |---|---|---|
 | Chess coach | Same move or score as the published answer, plus checks for invented claims and hard-to-read prose | Run on four models |
 | Plain-English question to SQL | Both queries run on the same database, and the rows must match | Run on four models, and before and after a prompt fix |
-| On-device chess coach (Android) | The app saves its replies to a file, and the same checks run on that file | Scripts ready; needs a file from the [chess app](https://github.com/ber4444/compose-multiplatform-chess) |
+| On-device chess coach (iPhone and Android) | Code in the app rejects bad answers, and a blind review compares the rest with the app's own text | Run on Apple's model and Gemini Nano, in the [chess app's repo](https://github.com/ber4444/compose-multiplatform-chess/tree/main/evals) |
 
-For the on-device part, read my article [Why I Deleted Our On-Device LLM After
-Writing a CI Test for It](https://proandroiddev.com/testing-an-llm-agent-like-i-test-kotlin-code-50849842ead7).
+Testing also removed models. The phone models first lost to the app's own text, as I
+describe in [Why I Deleted Our On-Device LLM After Writing a CI Test for
+It](https://proandroiddev.com/testing-an-llm-agent-like-i-test-kotlin-code-50849842ead7).
+They came back only after winning a blind review:
+[Keeping On-Device AI Optional](https://proandroiddev.com/keeping-on-device-ai-optional-06dce64967aa).
+A small Qwen3 model in the desktop app contradicted the facts in at least 31 of the 81
+answers it would have shown, so I
+[removed it too](https://github.com/ber4444/compose-multiplatform-chess/blob/main/docs/benchmarks/on-device-ai/desktop-qwen3-coach-2026-11.md).
 
 ## The `ferry` app
 

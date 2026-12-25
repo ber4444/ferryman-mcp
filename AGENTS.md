@@ -20,6 +20,9 @@ prompts the app sends to a model.
 
 python3 -m venv .venv && .venv/bin/pip install -e '.[dev,chess]'   # once
 .venv/bin/python -m pytest eval_harness/ -q                        # no API key needed
+
+# After editing a check: do the saved replies still get the same verdicts?
+.venv/bin/python eval_harness/run_scorecard.py --skill nl2sql --recheck eval_harness/runs/nl2sql/*.json
 ```
 
 `./gradlew build` does **not** run the Python tests. Run them after changing
@@ -35,7 +38,7 @@ ferry run --skill nl2sql \
   --input '{"question":"How many pets are there?","schema":"CREATE TABLE pets (id INTEGER, name TEXT);"}'
 ```
 
-## Where things are (`src/main/kotlin/dev/openclaw/ferryman/`)
+## Where things are (`src/main/kotlin/io/github/ber4444/ferryman/`)
 
 | Package | What it does |
 |---|---|
@@ -61,7 +64,8 @@ Also:
 - **Editing a `SKILL.md` body changes what is being tested.** Re-run its
   evaluation, or say plainly that the old numbers no longer apply.
 - **Never invent or mock a published result.** Scorecards come from real runs.
-- **Never loosen a check to make a case pass.**
+- **Never loosen a check to make a case pass.** CI checks the saved replies again and
+  fails if a verdict changed.
 - **Don't build test sets that grade real companies or people.**
 
 ## Style

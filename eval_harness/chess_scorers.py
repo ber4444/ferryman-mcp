@@ -228,7 +228,16 @@ def check_invention(output: str, tags: set[str]) -> list[str]:
     and made a head-to-head comparison of the two read backwards.
     """
     lowered = (output or "").lower()
-    return [tag for tag in sorted(_HIGH_STAKES_TAGS) if tag not in tags and _mentions(tag, lowered)]
+    # "Castles" alone fits either side. Once the move is known to castle, only
+    # naming the other side is a false claim.
+    castled = not tags.isdisjoint(_CASTLING_SIDE)
+
+    def asserts(tag: str) -> bool:
+        if castled and tag in _CASTLING_SIDE:
+            return bool(_CASTLING_SIDE[tag].search(lowered))
+        return _mentions(tag, lowered)
+
+    return [tag for tag in sorted(_HIGH_STAKES_TAGS) if tag not in tags and asserts(tag)]
 
 
 # "check" is a substring of "checkmate", and "mate" is a substring of "material"
@@ -236,6 +245,12 @@ def check_invention(output: str, tags: set[str]) -> list[str]:
 # sentence containing "material swing" was scored as claiming checkmate: 4 of the
 # 4 checkmate flags on the 2026-08-15 on-device run, none of them real.
 _CHECK_CHESS = re.compile(r"\bcheck(?!mate| if\b| whether\b)")
+# Text that names one castling side, in words or notation. "o-o" is also the
+# start of "o-o-o", so the short form must stand alone.
+_CASTLING_SIDE = {
+    "castle-kingside": re.compile(r"\bcastl\w*\s+(?:to the\s+)?king[ -]?side|(?<![\w-])o-o(?!-o)"),
+    "castle-queenside": re.compile(r"\bcastl\w*\s+(?:to the\s+)?queen[ -]?side|(?<![\w-])o-o-o\b"),
+}
 _MATE_CHESS = re.compile(r"\b(?:checkmate|mate|mated|mating)\b")
 
 

@@ -6,9 +6,8 @@ on:
   pull_request:
     branches: [main]
 
-# CI runs only the rule-based checks. The eval-harness judge-model pass is a
-# separate, less-frequent job (see ci-eval.yml) — per-PR judge-model cost is
-# not worth paying on every push.
+# Builds and tests the Kotlin app. The Python tests are in eval-harness.yml, which
+# runs only when their files change.
 jobs:
   build:
     runs-on: ubuntu-latest

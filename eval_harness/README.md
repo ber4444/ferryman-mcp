@@ -31,6 +31,8 @@ JUDGE_API_KEY=... python eval_harness/run_scorecard.py --judge   # add the AI gr
 | `--split NAME` | Run only part of the question set |
 | `--jobs N` | Ask N questions at once. Faster, but measured times can rise |
 | `--rescore-judge` | Re-run only the AI grader on saved replies |
+| `--min-score CHECK=PERCENT` | [Fail](#fail-a-build) if any provider passes this check less often. Repeat it for more checks |
+| `--recheck FILE...` | Run today's checks on saved replies, without calling a model |
 | `--mode http` | Use a running `ferry serve` (set `FERRY_HTTP_TOKEN`) instead of the command line |
 
 Each run writes a Markdown scorecard and a JSON file with every reply. Time is
@@ -43,6 +45,39 @@ tokens were used: a high number means the model ran out of room while still
 "thinking". Set `reasoningEffort = "none"` for that provider in
 `ferryman/config.toml` if its API supports it, or raise `maxTokens` in
 `OpenAiCompatibleProvider.kt`.
+
+## Fail a build
+
+By default a run only reports: it succeeds even if every answer is wrong. A minimum
+score turns it into a test:
+
+```bash
+# Ask the model. Needs an API key
+python eval_harness/run_scorecard.py --skill nl2sql --split heldout --provider gemini \
+  --min-score executionAccuracy=85
+
+# Check replies saved from earlier runs. Free, takes a second, needs no key
+python eval_harness/run_scorecard.py --skill nl2sql --min-score executionAccuracy=85 \
+  --recheck eval_harness/runs/nl2sql/heldout-gemini35-*.json
+```
+
+Both exit with code 1 if a score is too low, which fails a CI job. Every provider
+must reach the minimum, and so must every file, because an average would let a good
+run hide a bad one. A timeout or a blank reply counts as a wrong answer.
+
+**Set the minimum a few points below the usual score.** The same prompt and model
+scored 87%, 89% and 92% on three runs, so a minimum of 90% would have failed two of
+them when nothing had changed.
+
+**After changing a prompt or a model, use the first command.** Only new replies can
+show whether it got better or worse. To keep the run, copy its JSON file into `runs/`
+and list it in the [CI workflow](../.github/workflows/eval-harness.yml).
+
+**The second command protects the checks.** It also fails if a verdict differs from
+the saved one, and lists each change. That happens when someone edits a check, on
+purpose or not. If the old verdict was right, undo the edit. If the new one is right,
+the scores published from that run are out of date: correct them, or run the model
+again. CI runs this command after every change to the harness.
 
 ## The test sets
 
@@ -86,7 +121,7 @@ The model also sees three example rows per table. Set `FERRY_NL2SQL_SAMPLE_ROWS=
 to leave them out, as the "before" runs did.
 
 `compare_runs.py BEFORE.json AFTER.json` shows which questions a change fixed or
-broke, and how likely the difference is to be luck. The same prompt can score 4
+broke, and how likely the difference is to be luck. The same prompt can score 6
 points apart on two runs, so for a result you want to quote, run each version three
 times and use `compare_repeats.py`:
 
@@ -107,16 +142,16 @@ python eval_harness/compare_repeats.py --key exactMove \
 
 ### Replies saved by a mobile app
 
-An on-device model can't be called from here, so the app saves its replies and
-these scripts score the file:
+An on-device model can't be called from here, so the app saves its replies and they
+are scored afterwards. The [chess app](https://github.com/ber4444/compose-multiplatform-chess/tree/main/evals)
+does most of that itself, in Kotlin, with the same checks it runs on the phone.
 
-| Script | Question it answers |
-|---|---|
-| `score_litert_outputs.py` | Does a [LiteRT-LM](https://github.com/google-ai-edge/LiteRT-LM) model's explanation stick to the facts it was given? |
-| `score_move_coach_run.py` | Does the on-device coach invent anything, compared with the fixed sentence it would replace? |
-| `judge_move_coach_run.py` | Which of the two does an AI grader prefer, without knowing which is which? |
+`judge_move_coach_run.py` adds a second opinion. It asks an AI grader two questions
+about each saved reply: does it say anything the facts don't support, and is it better
+than the fixed sentence it would replace? For the second question, the grader isn't
+told which text is which.
 
-The second question is the product question: a model is only worth shipping if it
+That second question is the product question: a model is only worth shipping if it
 beats the free, instant text you already have.
 
 ## Test the tests

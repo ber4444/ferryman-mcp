@@ -22,6 +22,8 @@ import statistics
 import sys
 from pathlib import Path
 
+import pytest
+
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent))
 
 from eval_harness import judge_scorer
@@ -103,46 +105,41 @@ def test_judge_variance_reports_zero_spread_on_consistent_stub():
         assert crit_stats["mean"] == 4.0
 
 
-def test_family_exclusion_rule_collides_on_same_family(monkeypatch):
-    """judge() raises JudgeFamilyConflict when judge and evaluated share a family."""
-    # Force the judge model to be a GLM model, and evaluate a GLM model.
-    monkeypatch.setattr(judge_scorer, "JUDGE_MODEL", "glm-5.2")
-    monkeypatch.setenv("JUDGE_API_KEY", "fake-key-for-test")
+def _glm_judge(monkeypatch) -> list[str]:
+    """A GLM judge whose API call is replaced, so no test touches the network.
+    Returns the list its prompts are added to."""
+    prompts: list[str] = []
 
-    try:
+    def fake_call(prompt: str, api_key: str) -> str:
+        prompts.append(prompt)
+        return "{}"
+
+    monkeypatch.setattr(judge_scorer, "JUDGE_MODEL", "glm-5.2")
+    monkeypatch.setattr(judge_scorer, "_call_judge", fake_call)
+    monkeypatch.setenv("JUDGE_API_KEY", "fake-key-for-test")
+    return prompts
+
+
+def test_family_exclusion_rule_collides_on_same_family(monkeypatch):
+    """judge() refuses, before any API call, when judge and evaluated share a family."""
+    prompts = _glm_judge(monkeypatch)
+    with pytest.raises(JudgeFamilyConflict, match="glm"):
         judge_scorer.judge("output", {"input": {}}, evaluated_model="glm-4.6")
-        assert False, "expected JudgeFamilyConflict"
-    except JudgeFamilyConflict as e:
-        assert "glm" in str(e).lower()
+    assert prompts == []
 
 
 def test_family_exclusion_rule_passes_on_cross_family(monkeypatch):
-    """judge() proceeds (to the network call) when families differ."""
-    monkeypatch.setattr(judge_scorer, "JUDGE_MODEL", "glm-5.2")
-    monkeypatch.setenv("JUDGE_API_KEY", "fake-key-for-test")
-
-    # Cross-family: GLM judging Claude. Should NOT raise JudgeFamilyConflict.
-    # It will fail at the network call (no real endpoint), which is fine — the
-    # exclusion rule itself passed.
-    try:
-        judge_scorer.judge("output", {"input": {}}, evaluated_model="claude-sonnet-4-5")
-    except JudgeFamilyConflict:
-        assert False, "cross-family judge should not raise JudgeFamilyConflict"
-    except Exception:
-        pass  # network error expected — the exclusion check already passed
+    """judge() goes on to call the judge model when the families differ."""
+    prompts = _glm_judge(monkeypatch)
+    judge_scorer.judge("output", {"input": {}}, evaluated_model="claude-sonnet-4-5")
+    assert len(prompts) == 1
 
 
 def test_family_exclusion_skipped_without_evaluated_model(monkeypatch):
     """judge() with no evaluated_model skips the exclusion check (back-compat)."""
-    monkeypatch.setattr(judge_scorer, "JUDGE_MODEL", "glm-5.2")
-    monkeypatch.setenv("JUDGE_API_KEY", "fake-key-for-test")
-
-    try:
-        judge_scorer.judge("output", {"input": {}}, evaluated_model=None)
-    except JudgeFamilyConflict:
-        assert False, "no evaluated_model means no exclusion check"
-    except Exception:
-        pass  # network error expected
+    prompts = _glm_judge(monkeypatch)
+    judge_scorer.judge("output", {"input": {}}, evaluated_model=None)
+    assert len(prompts) == 1
 
 
 # --- rubric-profile selection (domain-aware judge) -------------------------
@@ -165,8 +162,6 @@ def test_default_rubric_is_chess():
 def test_unknown_rubric_is_rejected():
     """A new skill must register a profile, not be graded with chess criteria."""
     from pathlib import Path
-
-    import pytest
 
     with pytest.raises(ValueError):
         judge_scorer._profile_for_rubric(Path("rubric-other.md"))

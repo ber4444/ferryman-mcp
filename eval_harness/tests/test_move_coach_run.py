@@ -1,7 +1,6 @@
 """
-Hermetic tests for the Move Coach device-run scripts. No network, no API keys —
-the judge call is the only networked part and is not exercised here; everything
-tested is a pure function over a row.
+Hermetic tests for judge_move_coach_run.py. No network, no API keys: the judge
+call is replaced where a test reaches it.
 
 The row shapes are verbatim from the 2026-08-15 Pixel 10 Pro XL run.
 """
@@ -13,13 +12,6 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent))
 
 from eval_harness import judge_move_coach_run as judge
-from eval_harness import score_move_coach_run as score
-
-
-_CASES = {
-    "opening-001": {"id": "opening-001", "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
-                    "bestMoveUci": "g1h3"},
-}
 
 
 def _row(**over):
@@ -54,28 +46,14 @@ def test_facts_block_says_no_reason_is_given_for_the_engines_move():
     assert "no reason for this preference is given" in judge._facts_block(_row())
 
 
-def test_placeholder_rows_are_never_scored():
-    """A placeholder run's rows read exactly like real ones — fluent text about a position the model
-    was told nothing about. The chess app marks them so this cannot happen by accident."""
-    report = score.score_run([_row(factsPopulated=False), _row(isFallbackGolden=True)], _CASES)
-    assert report["compared"] == 0
-    assert report["skipped"]["placeholder"] == 2
+def test_rows_with_nothing_to_compare_are_never_judged(monkeypatch):
+    """A placeholder run's rows read exactly like real ones: fluent text about a position the model
+    was told nothing about. The chess app marks them so they can't be graded by accident, and a row
+    with no answer has nothing to grade."""
 
+    def boom(prompt, api_key):
+        raise AssertionError("this row must not reach the judge")
 
-def test_a_row_with_no_answer_is_skipped_not_counted_as_a_failure():
-    report = score.score_run([_row(rawOutput=None), _row(rawOutput=" \n")], _CASES)
-    assert report["compared"] == 0
-    assert report["skipped"]["no answer"] == 2
-
-
-def test_coverage_is_reported_but_does_not_fail_a_candidate():
-    """Coverage — every supplied tag's concept mentioned — is a recall rule written for a
-    reasoning-length answer. The Move Coach panel is two sentences under a 300-char cap and is
-    handed up to five tags, so it fails coverage by construction: measured 81/100 for the model and
-    99/100 for the deterministic line, which is the shipping product."""
-    row = _row(motifs=["develops", "center-control", "threatens"],
-               rawOutput="Nh3 develops the knight.")
-    report = score.score_run([row], _CASES)
-    assert report["compared"] == 1
-    assert report["coverage"]["model"] == 0  # does not mention centre or threats
-    assert report["model_clear"] == 1  # …and is not failed for it
+    monkeypatch.setattr(judge, "_call_judge", boom)
+    for over in ({"factsPopulated": False}, {"isFallbackGolden": True}, {"rawOutput": None}, {"rawOutput": " \n"}):
+        assert judge.judge_row(_row(**over), "fake-key", 0) is None, over

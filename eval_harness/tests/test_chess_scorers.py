@@ -199,8 +199,8 @@ def test_score_for_case_unknown_format_surfaces():
 # support.
 #
 # These tests require python-chess (the optional [chess] extra) to build real
-# FEN cases. Skip the whole section gracefully when it's absent rather than
-# failing collection — CI runs without the [chess] extra installed.
+# FEN cases. CI installs it. Without it, skip the whole section rather than
+# failing collection.
 _chess = pytest.importorskip("chess")
 
 
@@ -415,3 +415,31 @@ def test_material_and_estimates_are_not_checkmate_claims():
 
 def test_a_supplied_high_stakes_tag_is_never_an_invention():
     assert chess_scorers.check_invention("That is checkmate.", {"checkmate"}) == []
+
+
+def test_check_is_only_a_claim_when_it_means_the_chess_move():
+    text = "Nf3 develops the knight. We can check whether the king is exposed later."
+    assert chess_scorers._check_faithfulness(text, {"develops"}).passed
+
+    gives_check = "Qb5 develops the queen and gives check to the king."
+    assert not chess_scorers._check_faithfulness(gives_check, {"develops"}).passed
+    assert chess_scorers._check_faithfulness(gives_check, {"develops", "check"}).passed
+
+
+def test_castling_as_played_is_not_an_invention():
+    """Both castling tags listed the bare word "castle", so every true sentence about castling was
+    flagged as a false claim about the other side."""
+    for text in ("It castles kingside, tucking the king to safety.", "O-O connects the rooks.", "White castles."):
+        assert chess_scorers.check_invention(text, {"castle-kingside"}) == [], text
+    for text in ("It castles to the queen side.", "O-O-O brings the rook to d1.", "White castles."):
+        assert chess_scorers.check_invention(text, {"castle-queenside"}) == [], text
+
+
+def test_castling_on_the_wrong_side_is_still_flagged():
+    """The fix must not turn the check off."""
+    assert chess_scorers.check_invention("It castles queenside.", {"castle-kingside"}) == ["castle-queenside"]
+    assert chess_scorers.check_invention("O-O-O brings the rook over.", {"castle-kingside"}) == ["castle-queenside"]
+    assert chess_scorers.check_invention("O-O tucks the king away.", {"castle-queenside"}) == ["castle-kingside"]
+    # A move that doesn't castle at all: any mention is still an invention.
+    both = ["castle-kingside", "castle-queenside"]
+    assert chess_scorers.check_invention("It castles.", {"develops"}) == both
