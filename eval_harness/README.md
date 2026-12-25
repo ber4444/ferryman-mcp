@@ -107,16 +107,16 @@ python eval_harness/compare_repeats.py --key exactMove \
 
 ### Replies saved by a mobile app
 
-An on-device model can't be called from here, so the app saves its replies and
-these scripts score the file:
+An on-device model can't be called from here, so the app saves its replies and they
+are scored afterwards. The [chess app](https://github.com/ber4444/compose-multiplatform-chess/tree/main/evals)
+does most of that itself, in Kotlin, with the same checks it runs on the phone.
 
-| Script | Question it answers |
-|---|---|
-| `score_litert_outputs.py` | Does a [LiteRT-LM](https://github.com/google-ai-edge/LiteRT-LM) model's explanation stick to the facts it was given? |
-| `score_move_coach_run.py` | Does the on-device coach invent anything, compared with the fixed sentence it would replace? |
-| `judge_move_coach_run.py` | Which of the two does an AI grader prefer, without knowing which is which? |
+`judge_move_coach_run.py` adds a second opinion. It asks an AI grader two questions
+about each saved reply: does it say anything the facts don't support, and is it better
+than the fixed sentence it would replace? For the second question, the grader isn't
+told which text is which.
 
-The second question is the product question: a model is only worth shipping if it
+That second question is the product question: a model is only worth shipping if it
 beats the free, instant text you already have.
 
 ## Test the tests
