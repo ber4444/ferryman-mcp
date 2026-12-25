@@ -9,6 +9,10 @@ Usage:
     python -m eval_harness.run_scorecard --skill nl2sql --split hillclimb --tag baseline
                                                               # one split, snapshot kept as
                                                               # scorecard-nl2sql.baseline.{md,json}
+    python -m eval_harness.run_scorecard --skill nl2sql --min-score executionAccuracy=85
+                                                              # exit 1 if a provider scores lower
+    python -m eval_harness.run_scorecard --skill nl2sql --recheck eval_harness/runs/nl2sql/*.json
+                                                              # check saved replies again, for free
 
 Output:
     eval_harness/scorecard-<skill>.md   — human-readable scorecard
@@ -206,6 +210,98 @@ def rescore_judge(results: list[CaseResult], spec: "SkillSpec | None" = None) ->
     return results
 
 
+def recheck(results: list[CaseResult], golden: list[dict], spec: SkillSpec) -> list[str]:
+    """Score saved replies again with today's checks, and describe what changed.
+
+    No model is called, so this is free and can run on every change. A verdict
+    that changed means a check was edited after the run, so the scores published
+    from that run no longer hold.
+    """
+    cases = {c["id"]: c for c in golden}
+    not_scored = {"passed": None}
+    verdict = {True: "pass", False: "fail", None: "not scored"}
+    changed = []
+    for r in results:
+        case = cases.get(r.id)
+        if case is None:
+            changed.append(f"{r.id}: not in this test set")
+            continue
+        if not r.error and is_blank_reply(r.output):
+            r.error = _blank_reply_error()
+        saved = {s["key"]: s for s in r.rule_scores}
+        r.rule_scores = _rule_scores(r.output, r.error, case, spec)
+        now = {s["key"]: s for s in r.rule_scores}
+        for key in sorted(saved.keys() | now.keys()):
+            old, new = saved.get(key, not_scored), now.get(key, not_scored)
+            if old["passed"] != new["passed"]:
+                was, is_now = verdict[old["passed"]], verdict[new["passed"]]
+                why = new.get("reason") or r.error or "no longer applies to this question"
+                changed.append(f"{r.id} [{r.provider}] {key}: {was} -> {is_now} ({why})")
+    return changed
+
+
+def recheck_file(path: Path, golden: list[dict], spec: SkillSpec, minimums: list[tuple[str, float]]) -> bool:
+    """Re-check one saved run and print the outcome. True if every verdict
+    stands and no score is below its minimum."""
+    results = load_results(path)
+    if not results:
+        print(f"{path.name}: no replies to check")
+        return False
+    changed = recheck(results, golden, spec)
+    outcome = f"{len(changed)} changed verdict(s)" if changed else "same verdicts as saved"
+    print(f"{path.name}: {len(results)} replies, {outcome}")
+    for line in changed[:10]:
+        print(f"    {line}")
+    if len(changed) > 10:
+        print(f"    ... and {len(changed) - 10} more")
+    too_low = below_minimum(results, minimums, golden, spec)
+    return not changed and not too_low
+
+
+def parse_minimum(text: str) -> tuple[str, float]:
+    """The value of --min-score: `exactMove=50` means at least 50%."""
+    key, _, value = text.partition("=")
+    try:
+        percent = float(value)
+    except ValueError:
+        percent = math.nan
+    # 0.9 is refused, not read as 0.9%, which would let every score through.
+    if not key or not 1 < percent <= 100:
+        raise argparse.ArgumentTypeError(f"{text!r} is not CHECK=PERCENT, such as executionAccuracy=90")
+    return key, percent
+
+
+def checks_per_question(golden: list[dict], spec: SkillSpec) -> dict[str, set[str]]:
+    """Which checks each question gets. Not every check applies to every
+    question, and a question whose reply errored has no scores to tell from."""
+    return {c["id"]: {s.key for s in spec.scorer("", c)} for c in golden}
+
+
+def below_minimum(
+    results: list[CaseResult], minimums: list[tuple[str, float]], golden: list[dict], spec: SkillSpec
+) -> bool:
+    """Print each provider's score on every --min-score check. True if any is too low.
+
+    An errored question counts as a miss, because the user saw no answer.
+    """
+    checks = checks_per_question(golden, spec)
+    # With no replies at all there is no provider to fail, so stand one in.
+    providers = sorted({r.provider for r in results}) or ["no replies"]
+    failed = False
+    for key, percent in minimums:
+        for provider in providers:
+            rows = [r for r in results if r.provider == provider and key in checks.get(r.id, ())]
+            passed = sum(headline_passed(r, key) for r in rows)
+            score = 100 * passed / len(rows) if rows else 0.0
+            too_low = score < percent
+            failed |= too_low
+            print(
+                f"  {key} [{provider}]: {passed}/{len(rows)} = {score:.1f}%, "
+                f"minimum {percent:g}%: {'TOO LOW' if too_low else 'ok'}"
+            )
+    return failed
+
+
 def _find_golden_case(golden_path: Path, case_id: str) -> dict | None:
     """Look up one golden case by id, to restore ground-truth fields the judge reads."""
     try:
@@ -309,9 +405,6 @@ def run_one(case: dict, provider: str | None, mode: str, spec: SkillSpec | None 
         error = result.output.strip() or "no model was called"
     if not error and is_blank_reply(result.output):
         error = _blank_reply_error(result.output_tokens)
-    # An errored row gets no rule scores: a check that looks for bad content
-    # (forbiddenPhrases) would otherwise "pass" on no content at all.
-    rule_scores = [] if error else [s.as_dict() for s in spec.scorer(result.output, case)]
     pricing = load_pricing()
     return CaseResult(
         id=case["id"],
@@ -319,12 +412,18 @@ def run_one(case: dict, provider: str | None, mode: str, spec: SkillSpec | None 
         provider=result.provider,
         model=result.model,
         output=result.output,
-        rule_scores=rule_scores,
+        rule_scores=_rule_scores(result.output, error, case, spec),
         error=error,
         latency_ms=result.latency_ms,
         estimated_cost_usd=estimate_cost(result, pricing),
         meta=_case_meta(case, spec),
     )
+
+
+def _rule_scores(output: str, error: str | None, case: dict, spec: SkillSpec) -> list[dict[str, object]]:
+    """An errored row gets no rule scores: a check that looks for bad content
+    (forbiddenPhrases) would otherwise "pass" on no content at all."""
+    return [] if error else [s.as_dict() for s in spec.scorer(output, case)]
 
 
 def _blank_reply_error(output_tokens: int | None = None) -> str:
@@ -406,7 +505,14 @@ def run_all(
     for provider in providers:
         # map() keeps golden-set order whatever order the cases finish in.
         with ThreadPoolExecutor(max_workers=jobs) as pool:
-            results.extend(pool.map(lambda case, p=provider: run_case(p, case), golden))
+            batch = list(pool.map(lambda case, p=provider: run_case(p, case), golden))
+        # With no --provider, only a reply says which one ferry picked. Give its
+        # name to the rows that timed out, so they count against it.
+        picked = next((r.provider for r in batch if r.provider != "unknown"), "unknown")
+        for r in batch:
+            if r.provider == "unknown":
+                r.provider = picked
+        results.extend(batch)
         # Incremental save: write whatever's accumulated after each provider.
         if on_provider_done is not None:
             on_provider_done(results)
@@ -651,9 +757,32 @@ def main(argv: list[str] | None = None) -> int:
         help="cases to run at once per provider (default 1; higher is faster but can raise "
         "measured latency and hit rate limits)",
     )
+    parser.add_argument(
+        "--min-score",
+        type=parse_minimum,
+        action="append",
+        default=[],
+        metavar="CHECK=PERCENT",
+        help="exit with 1 if any provider passes this check less often, e.g. executionAccuracy=90 "
+        "(repeat for more checks)",
+    )
+    parser.add_argument(
+        "--recheck",
+        type=Path,
+        nargs="+",
+        metavar="RUN.json",
+        help="check the replies in saved runs again instead of calling a model; exit with 1 if "
+        "a verdict changed. Free, needs no API key",
+    )
     args = parser.parse_args(argv)
     if args.jobs < 1:
         parser.error("--jobs must be at least 1")
+    if args.recheck:
+        if args.provider or args.all_providers or args.judge or args.rescore_judge or args.split or args.tag:
+            parser.error("--recheck only works with --skill, --golden and --min-score")
+        for path in args.recheck:
+            if not path.is_file():
+                parser.error(f"--recheck: {path} not found")
 
     spec = get_skill_spec(args.skill)
     golden_path = args.golden or spec.golden_path
@@ -672,6 +801,16 @@ def main(argv: list[str] | None = None) -> int:
             print(f"error: no golden cases have split {args.split!r}", file=sys.stderr)
             return 1
         print(f"--split {args.split}: {len(golden)} cases")
+    # Before any model is paid for: a misspelled check must not pass or waste a run.
+    known = sorted(set().union(*checks_per_question(golden, spec).values())) if args.min_score else []
+    for key, _ in args.min_score:
+        if key not in known:
+            parser.error(f"--min-score: no question here has a check named {key!r} (use {', '.join(known)})")
+
+    if args.recheck:
+        print("Checking saved replies again (no model is called)...")
+        passed = [recheck_file(path, golden, spec, args.min_score) for path in args.recheck]
+        return 0 if all(passed) else 1
 
     # --rescore-judge short-circuits: load the existing captured outputs and
     # re-judge them only. Zero provider re-spend — just N judge calls. The rule
@@ -689,7 +828,7 @@ def main(argv: list[str] | None = None) -> int:
         results = load_results(captured)
         results = rescore_judge(results, spec=spec)
         write_scorecard(results, use_judge=True, spec=spec, tag=args.tag)
-        return 0
+        return 1 if below_minimum(results, args.min_score, golden, spec) else 0
 
     if args.all_providers:
         providers: list[str | None] = order_providers(enumerate_providers())
@@ -716,7 +855,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     write_scorecard(results, use_judge=args.judge, spec=spec, tag=args.tag)
     print_headline(results, spec)
-    return 0
+    return 1 if below_minimum(results, args.min_score, golden, spec) else 0
 
 
 if __name__ == "__main__":

@@ -12,10 +12,12 @@ import time
 from dataclasses import asdict
 from pathlib import Path
 
+import pytest
+
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent))
 
 from eval_harness import invoke as invoke_mod
-from eval_harness import run_scorecard
+from eval_harness import run_scorecard, tag_derivation
 from eval_harness.run_scorecard import CaseResult
 
 
@@ -357,8 +359,6 @@ def test_output_paths_tag_keeps_snapshot_beside_default():
 
 
 def test_output_paths_rejects_path_like_tags():
-    import pytest
-
     with pytest.raises(ValueError):
         run_scorecard.output_paths(run_scorecard.get_skill_spec("nl2sql"), "../escape")
 
@@ -464,3 +464,235 @@ def test_a_missing_provider_is_an_error_not_an_answer(monkeypatch):
     case = {"id": "t1", "input": {"fen": "..."}, "correctAnswer": "e2e4", "answerFormat": "uci"}
     r = run_scorecard.run_one(case, provider="gemini", mode="subprocess")
     assert r.error.startswith("No provider available") and r.rule_scores == []
+
+
+# --- failing a build: --min-score and --recheck ------------------------------
+
+
+_SQL_CASES = [
+    {
+        "id": case_id,
+        "input": {"question": "How many pets are there?", "db_id": "pets_1"},
+        "goldSql": "SELECT count(*) FROM pets",
+        "split": "heldout",
+    }
+    for case_id in ("q1", "q2", "q3", "q4")
+]
+_RIGHT, _WRONG = "```sql\nSELECT count(*) FROM pets\n```", "```sql\nSELECT 'wrong'\n```"
+
+
+def _sql_golden(tmp_path) -> str:
+    path = tmp_path / "golden.json"
+    path.write_text(json.dumps(_SQL_CASES))
+    return str(path)
+
+
+def _saved_run(tmp_path, name: str, *outputs: str) -> Path:
+    """A run saved by the harness: today's verdicts on these replies."""
+    spec = run_scorecard.get_skill_spec("nl2sql")
+    rows = [
+        CaseResult(
+            id=case["id"], input=case["input"], provider="gemini", model="m", output=output,
+            rule_scores=[s.as_dict() for s in spec.scorer(output, case)],
+        )
+        for case, output in zip(_SQL_CASES, outputs)
+    ]
+    path = tmp_path / name
+    path.write_text(json.dumps([asdict(r) for r in rows]))
+    return path
+
+
+def test_a_model_that_is_always_wrong_fails_the_build(monkeypatch):
+    reply = invoke_mod.InvocationResult(output="The rook wins. FINAL ANSWER: a1a1", provider="gemini", model="m")
+    monkeypatch.setattr(invoke_mod, "invoke", lambda *a, **k: reply)
+    monkeypatch.setattr(run_scorecard, "write_scorecard", lambda *a, **k: None)
+    # Without a minimum it is a report, not a gate.
+    assert run_scorecard.main(["--provider", "gemini"]) == 0
+    assert run_scorecard.main(["--provider", "gemini", "--min-score", "exactMove=50"]) == 1
+
+
+def test_a_score_exactly_at_the_minimum_passes(tmp_path, capsys):
+    run = _saved_run(tmp_path, "run.json", _RIGHT, _RIGHT, _RIGHT, _WRONG)
+    args = ["--skill", "nl2sql", "--golden", _sql_golden(tmp_path), "--recheck", str(run), "--min-score"]
+    assert run_scorecard.main([*args, "executionAccuracy=75"]) == 0
+    assert run_scorecard.main([*args, "executionAccuracy=76"]) == 1
+    assert "executionAccuracy [gemini]: 3/4 = 75.0%, minimum 76%: TOO LOW" in capsys.readouterr().out
+
+
+def test_every_provider_and_every_named_check_must_reach_its_minimum():
+    spec = run_scorecard.get_skill_spec("nl2sql")
+
+    def row(provider, case, output):
+        return CaseResult(
+            id=case["id"], input={}, provider=provider, model="m", output=output,
+            rule_scores=[s.as_dict() for s in spec.scorer(output, case)],
+        )
+
+    good = [row("gemini", c, _RIGHT) for c in _SQL_CASES]
+    bad = [row("deepinfra", c, _WRONG) for c in _SQL_CASES]
+    accuracy, runs = ("executionAccuracy", 50.0), ("executes", 50.0)
+    assert not run_scorecard.below_minimum(good, [accuracy, runs], _SQL_CASES, spec)
+    assert run_scorecard.below_minimum(good + bad, [accuracy], _SQL_CASES, spec)
+    # The wrong queries do run, so only the accuracy minimum fails.
+    assert not run_scorecard.below_minimum(bad, [runs], _SQL_CASES, spec)
+    assert run_scorecard.below_minimum(bad, [runs, accuracy], _SQL_CASES, spec)
+
+
+def test_an_errored_question_is_a_miss_on_the_checks_it_would_have_had(capsys):
+    """It has no scores, so leaving it out would let a model that times out on
+    half the questions pass. Counting it on a check it never gets would be as wrong."""
+    move = {"input": {}, "correctAnswer": "e2e4", "answerFormat": "uci"}
+    judgment = {"input": {}, "correctAnswer": "200", "answerFormat": "centipawn-band"}
+    cases = [{"id": "m1", **move}, {"id": "m2", **move}, {"id": "j1", **judgment}]
+    results = [
+        CaseResult(id="m1", input={}, provider="gemini", model="m", output="x",
+                   rule_scores=[{"key": "exactMove", "passed": True, "reason": ""}]),
+        CaseResult(id="m2", input={}, provider="gemini", model="m", output="", error="timed out"),
+        CaseResult(id="j1", input={}, provider="gemini", model="m", output="", error="timed out"),
+    ]
+    spec = run_scorecard.get_skill_spec("chess-opening-coach")
+    run_scorecard.below_minimum(results, [("exactMove", 50.0), ("evalBand", 50.0)], cases, spec)
+    out = capsys.readouterr().out
+    assert "exactMove [gemini]: 1/2 = 50.0%" in out and "evalBand [gemini]: 0/1 = 0.0%" in out
+
+
+def test_a_misspelled_check_is_refused_before_any_model_is_called(monkeypatch, capsys):
+    def boom(*a, **k):
+        raise AssertionError("no model call should be paid for")
+
+    monkeypatch.setattr(invoke_mod, "invoke", boom)
+    with pytest.raises(SystemExit) as stop:
+        run_scorecard.main(["--skill", "nl2sql", "--min-score", "accuracy=90"])
+    assert stop.value.code == 2
+    assert "use executes, executionAccuracy, readOnly" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize("text", ["executionAccuracy", "=90", "executionAccuracy=ninety", "executionAccuracy=101",
+                                  "executionAccuracy=0.9", "executionAccuracy=1", "executionAccuracy=nan"])
+def test_a_minimum_must_be_a_percentage(text, capsys):
+    """0.9 meant as 90% would otherwise be read as 0.9% and let everything through."""
+    with pytest.raises(SystemExit):
+        run_scorecard.main(["--skill", "nl2sql", "--min-score", text])
+    assert f"{text!r} is not CHECK=PERCENT" in capsys.readouterr().err
+
+
+def test_recheck_confirms_saved_verdicts_and_changes_nothing(tmp_path, monkeypatch, capsys):
+    run = _saved_run(tmp_path, "run.json", _RIGHT, _WRONG, _RIGHT)
+    before = run.read_bytes()
+    golden = _sql_golden(tmp_path)
+
+    def boom(*a, **k):
+        raise AssertionError("re-checking must not call a model or write a scorecard")
+
+    monkeypatch.setattr(invoke_mod, "invoke", boom)
+    monkeypatch.setattr(run_scorecard, "write_scorecard", boom)
+    assert run_scorecard.main(["--skill", "nl2sql", "--golden", golden, "--recheck", str(run)]) == 0
+    assert "run.json: 3 replies, same verdicts as saved" in capsys.readouterr().out
+    assert run.read_bytes() == before
+
+
+def test_recheck_flags_a_blank_reply_that_was_saved_with_scores(tmp_path, capsys):
+    """Runs from before blank replies counted as errors gave them a pass on some checks."""
+    run = _saved_run(tmp_path, "run.json", _RIGHT, "")
+    assert run_scorecard.main(["--skill", "nl2sql", "--golden", _sql_golden(tmp_path), "--recheck", str(run)]) == 1
+    assert "q2 [gemini] readOnly: pass -> not scored" in capsys.readouterr().out
+
+
+def test_recheck_fails_when_a_check_no_longer_agrees_with_a_published_verdict(tmp_path, monkeypatch, capsys):
+    """Loosening a check to make a case pass moves published numbers, so it can't go unnoticed."""
+    run = _saved_run(tmp_path, "run.json", _RIGHT, _WRONG)
+    spec = run_scorecard.get_skill_spec("nl2sql")
+    strict = spec.scorer
+
+    def loosened(output, case):
+        scores = strict(output, case)
+        for s in scores:
+            s.passed = True
+        return scores
+
+    monkeypatch.setattr(spec, "scorer", loosened)
+    args = ["--skill", "nl2sql", "--golden", _sql_golden(tmp_path), "--min-score", "executionAccuracy=50"]
+    assert run_scorecard.main([*args, "--recheck", str(run)]) == 1
+    out = capsys.readouterr().out
+    assert "2/2 = 100.0%" in out  # today's verdicts, not the saved ones
+    assert "run.json: 2 replies, 1 changed verdict(s)" in out
+    assert "q2 [gemini] executionAccuracy: fail -> pass" in out
+
+
+def test_recheck_says_when_a_verdict_moved_only_because_a_library_is_missing(tmp_path, monkeypatch, capsys):
+    """Without python-chess one check can't run. That must not read like an edited check."""
+    monkeypatch.setattr(tag_derivation, "_CHESS_AVAILABLE", False)
+    spec = run_scorecard.get_skill_spec("chess-opening-coach")
+    case = json.loads(spec.golden_path.read_text())[0]
+    row = CaseResult(id=case["id"], input={}, provider="gemini", model="m", output="It is a good move.",
+                     rule_scores=[s.as_dict() for s in spec.scorer("It is a good move.", case)])
+    next(s for s in row.rule_scores if s["key"] == "reasonFaithfulness")["passed"] = True
+    run = tmp_path / "run.json"
+    run.write_text(json.dumps([asdict(row)]))
+    assert run_scorecard.main(["--recheck", str(run)]) == 1
+    assert "reasonFaithfulness: pass -> fail (skip: python-chess not installed" in capsys.readouterr().out
+
+
+def test_recheck_holds_every_file_to_the_minimum(tmp_path):
+    """An average would let a good run hide a bad one."""
+    good = _saved_run(tmp_path, "good.json", _RIGHT, _RIGHT, _RIGHT, _RIGHT)
+    bad = _saved_run(tmp_path, "bad.json", _RIGHT, _WRONG, _WRONG, _WRONG)
+    args = ["--skill", "nl2sql", "--golden", _sql_golden(tmp_path), "--min-score", "executionAccuracy=50", "--recheck"]
+    assert run_scorecard.main([*args, str(good)]) == 0
+    assert run_scorecard.main([*args, str(bad), str(good)]) == 1
+
+
+def test_recheck_never_passes_on_replies_it_could_not_check(tmp_path, capsys):
+    golden = _sql_golden(tmp_path)
+    empty = tmp_path / "empty.json"
+    empty.write_text("[]")
+    assert run_scorecard.main(["--skill", "nl2sql", "--golden", golden, "--recheck", str(empty)]) == 1
+    # Replies to another skill's questions.
+    run = _saved_run(tmp_path, "run.json", _RIGHT)
+    assert run_scorecard.main(["--skill", "chess-opening-coach", "--recheck", str(run)]) == 1
+    assert "q1: not in this test set" in capsys.readouterr().out
+    # A minimum on a check that none of the saved questions get.
+    spec = run_scorecard.get_skill_spec("chess-opening-coach")
+    case = next(c for c in json.loads(spec.golden_path.read_text()) if c["answerFormat"] == "uci")
+    row = CaseResult(id=case["id"], input={}, provider="gemini", model="m", output="FINAL ANSWER: e2e4",
+                     rule_scores=[s.as_dict() for s in spec.scorer("FINAL ANSWER: e2e4", case)])
+    run.write_text(json.dumps([asdict(row)]))
+    assert run_scorecard.main(["--recheck", str(run)]) == 0
+    assert run_scorecard.main(["--recheck", str(run), "--min-score", "evalBand=50"]) == 1
+    with pytest.raises(SystemExit):
+        run_scorecard.main(["--skill", "nl2sql", "--recheck", str(tmp_path / "missing.json")])
+
+
+def test_the_minimum_also_applies_when_only_the_ai_grader_is_run_again(tmp_path, monkeypatch):
+    run = _saved_run(tmp_path, "scorecard-nl2sql.json", _RIGHT, _WRONG)
+    monkeypatch.setattr(run_scorecard, "output_paths", lambda *a: (run.with_suffix(".md"), run))
+    monkeypatch.setattr(run_scorecard, "rescore_judge", lambda results, spec: results)
+    monkeypatch.setattr(run_scorecard, "write_scorecard", lambda *a, **k: None)
+    args = ["--skill", "nl2sql", "--golden", _sql_golden(tmp_path), "--rescore-judge", "--min-score"]
+    assert run_scorecard.main([*args, "executionAccuracy=50"]) == 0
+    assert run_scorecard.main([*args, "executionAccuracy=51"]) == 1
+    run.write_text("[]")  # nothing was answered, so nothing reached the minimum
+    assert run_scorecard.main([*args, "executionAccuracy=50"]) == 1
+
+
+@pytest.mark.parametrize("extra", [["--provider", "gemini"], ["--all-providers"], ["--judge"], ["--rescore-judge"],
+                                   ["--split", "heldout"], ["--tag", "x"]])
+def test_recheck_refuses_options_it_would_ignore(tmp_path, extra, capsys):
+    run = _saved_run(tmp_path, "run.json", _RIGHT)
+    with pytest.raises(SystemExit):
+        run_scorecard.main(["--skill", "nl2sql", "--recheck", str(run), *extra])
+    assert "--recheck only works with" in capsys.readouterr().err
+
+
+def test_a_timeout_counts_against_the_provider_that_was_asked(monkeypatch):
+    """With no --provider, only a reply says which provider ferry picked. A row that
+    timed out would otherwise form an "unknown" provider of its own that scores 0%."""
+
+    def one_timeout(case, provider, mode, spec=None):
+        if case["id"] == "c1":
+            raise TimeoutError("too slow")
+        return _stub_result(case["id"], "gemini")
+
+    monkeypatch.setattr(run_scorecard, "run_one", one_timeout)
+    results = run_scorecard.run_all([{"id": f"c{i}"} for i in range(3)], providers=[None], mode="x")
+    assert [r.provider for r in results] == ["gemini"] * 3 and results[1].error
