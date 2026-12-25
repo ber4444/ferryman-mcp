@@ -1,11 +1,11 @@
 name: eval-harness
 
-# Runs the eval harness's rule scorers on changes to skill prompts or the
-# harness itself. Rule scorers are deterministic and need no API key, so they
-# run on every PR cheaply.
+# Tests the checks that score AI replies, then runs those checks again on the
+# replies saved in eval_harness/runs/. No model is called, so this is free and
+# needs no API key.
 #
-# The LLM-judge pass is a separate, less-frequent job (ci-eval-judge.yml, not
-# yet wired) — per-PR judge-model cost is not worth paying on every push.
+# It can't tell whether a changed prompt is better: that needs new replies. See
+# "Fail a build" in eval_harness/README.md.
 
 on:
   push:
@@ -13,11 +13,15 @@ on:
     paths:
       - "ferryman/skills/**"
       - "eval_harness/**"
+      - "pyproject.toml"
+      - ".github/workflows/eval-harness.yml"
   pull_request:
     branches: [main]
     paths:
       - "ferryman/skills/**"
       - "eval_harness/**"
+      - "pyproject.toml"
+      - ".github/workflows/eval-harness.yml"
 
 jobs:
   rule-scorers:
@@ -27,11 +31,24 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install harness (dev deps)
-        # Package metadata (pyproject.toml) lives at the repo root, not inside
-        # eval_harness/ — install from "." with the dev extra. (Earlier form
-        # `pip install -e eval_harness[dev]` failed: "does not appear to be a
-        # Python project".)
-        run: pip install -e '.[dev]'
-      - name: Run rule-scorer tests
+      - name: Install the harness
+        # The chess extra matters: without it, some chess tests are skipped and
+        # one chess check can't run.
+        run: pip install -e '.[dev,chess]'
+      - name: Test the checks
         run: python -m pytest eval_harness/ -q
+      - name: Check the saved SQL replies again
+        run: python eval_harness/run_scorecard.py --skill nl2sql --recheck eval_harness/runs/nl2sql/*.json
+      - name: Check the saved chess replies again
+        # Leaves out 2026-07-17.json: its scorecard is marked out of date.
+        run: >
+          python eval_harness/run_scorecard.py --skill chess-opening-coach --recheck
+          eval_harness/runs/chess/2026-12-23-run?.json
+          eval_harness/runs/chess/deepseek-*.json
+          eval_harness/runs/chess/gemini35-*.json
+      - name: Fail if a current model is below 85% on SQL
+        run: >
+          python eval_harness/run_scorecard.py --skill nl2sql
+          --min-score executionAccuracy=85 --recheck
+          eval_harness/runs/nl2sql/heldout-gemini35-*.json
+          eval_harness/runs/nl2sql/heldout-deepseek-[123].json

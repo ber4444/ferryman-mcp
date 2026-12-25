@@ -199,8 +199,8 @@ def test_score_for_case_unknown_format_surfaces():
 # support.
 #
 # These tests require python-chess (the optional [chess] extra) to build real
-# FEN cases. Skip the whole section gracefully when it's absent rather than
-# failing collection — CI runs without the [chess] extra installed.
+# FEN cases. CI installs it. Without it, skip the whole section rather than
+# failing collection.
 _chess = pytest.importorskip("chess")
 
 
