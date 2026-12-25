@@ -1,6 +1,6 @@
 # Project status
 
-Updated 2026-12-23. For what the project is, see the [README](README.md).
+Updated 2026-12-25. For what the project is, see the [README](README.md).
 
 ## Works today
 
@@ -10,17 +10,15 @@ Updated 2026-12-23. For what the project is, see the [README](README.md).
 - Chess evaluation: 40 questions, run three times on each current model and the two they replaced
 - SQL evaluation: 200 questions, scored before and after a prompt fix, and before and
   after changing models. The checker itself is tested against 205 deliberately broken queries
-- Scripts that score replies saved by an Android app
+- A minimum score that can fail a build. CI checks 4,700 saved replies again on every
+  change to the harness, without calling a model
+- A script that gets an AI grader's opinion on replies saved by a phone app
 
 ## Not done yet
 
-- **The SQL prompt gain isn't proven.** Both models used then scored 2 to 3 points higher on the
-  held-out questions, which 100 questions can't tell apart from luck. Proving a
-  gain that small needs more held-out questions, from databases not used yet.
-- **The chess questions come from a public dataset.** Building a set from real
-  games, checked with a chess engine, is
-  [planned](docs/plans/chess-lichess-curation.md).
-- **The AI grader runs by hand, not in CI,** because each run costs money.
+- **CI never calls a model,** because each run costs money. It protects the checks and
+  the published scores, but after a prompt change someone has to run the harness by
+  hand. The AI grader is run by hand too.
 
 ## Known problems
 
